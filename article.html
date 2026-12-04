@@ -40,7 +40,7 @@
 
 <footer class="foot">
   <div class="wrap foot-row">
-    <p>收藏整期或单条新闻，填了令牌后自动同步到你的私有仓</p>
+    <p>逐条收藏你要的新闻，填了令牌后自动同步到你的私有仓</p>
     <p class="credit"><a href="sync.html">同步设置</a> · <a href="favorites.html">收藏夹</a></p>
   </div>
 </footer>
@@ -50,6 +50,7 @@
 <script src="js/md.js"></script>
 <script src="js/core.js"></script>
 <script src="js/favorites.js"></script>
+<script src="js/progress.js"></script>
 <script src="register-sw.js"></script>
 <script>
 (function () {
@@ -74,16 +75,8 @@
     var root = $('article-root');
     root.innerHTML = M.renderIssue(iss, { favSlot: true });
 
-    // 整期收藏按钮插在标题下方
-    var head = root.querySelector('.a-head');
-    if (head && FavUI) {
-      var slot = document.createElement('div');
-      slot.id = 'issue-fav-slot';
-      slot.style.margin = '12px 0';
-      head.appendChild(slot);
-      FavUI.mountIssueButton(slot, date);
-      FavUI.mountAllItemButtons(root);
-    }
+    // 每条新闻卡片自带收藏按钮，整期收藏已停用
+    if (FavUI) FavUI.mountAllItemButtons(root);
 
     document.title = iss.title + ' · 每日AI日报';
     renderNav(date);

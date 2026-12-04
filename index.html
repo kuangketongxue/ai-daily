@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>每日AI日报 · 一天一页，把 AI 圈的事读完</title>
-<meta name="description" content="每天汇总 AI 圈要闻：模型发布、开发生态、产品应用、行业动态。可按板块速览、全文检索、收藏整期或单条新闻，收藏自动同步到你的私有仓。">
+<meta name="description" content="每天汇总 AI 圈要闻：模型发布、开发生态、产品应用、行业动态。可按板块速览、全文检索，逐条收藏单条新闻，收藏自动同步到你的私有仓。">
 <meta name="theme-color" content="#061a33">
 <link rel="canonical" href="https://kuangketongxue.github.io/ai-daily/">
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
   <div class="wrap hero-in">
     <p class="hero-kicker">AI Daily · 每天一期</p>
     <h1 class="hero-title">每日AI日报<span class="en">Read the whole AI day, in one page</span></h1>
-    <p class="hero-sub">把当天 AI 圈的事一次读完：先有一张整期卡，下面按板块列出全部要闻。<br class="br-wide">点进去看每条的正文和原始出处，喜欢的可以收藏。</p>
+    <p class="hero-sub">把当天 AI 圈的事一次读完：先有一张整期卡，下面按板块列出全部要闻。<br class="br-wide">点进去看每条的正文和原始出处，喜欢哪条就收藏哪条。</p>
     <div class="hero-fav">
       <a class="hero-fav-link" href="archive.html">往期回顾（最近 7 期）</a>
       <a class="hero-fav-link" href="favorites.html">☆ 我的收藏夹</a>
@@ -59,7 +59,6 @@
     <div class="today-tags" id="t-tags"></div>
     <div class="today-actions">
       <a class="read-btn" id="t-link" href="article.html">阅读全文<span class="go" aria-hidden="true">→</span></a>
-      <span id="t-fav"></span>
     </div>
   </article>
 
@@ -95,6 +94,7 @@
 <script src="js/md.js"></script>
 <script src="js/core.js"></script>
 <script src="js/favorites.js"></script>
+<script src="js/progress.js"></script>
 <script src="register-sw.js"></script>
 <script>
 (function () {
@@ -123,7 +123,6 @@
     $('t-title').textContent = 'AI 早报 ' + latest.date;
     $('t-oneliner').textContent = latest.description || '正在读取本期正文…';
     $('t-link').href = 'article.html?d=' + encodeURIComponent(latest.date);
-    if (FavUI) FavUI.mountIssueButton($('t-fav'), latest.date);
 
     // 不能把旧一期冒充成今天的
     var today = D.beijingToday();

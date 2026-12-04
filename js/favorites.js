@@ -1,7 +1,7 @@
 /* ==========================================================================
    收藏界面组件 · 基于 shared/cloud-favorites.js
    --------------------------------------------------------------------------
-   收藏粒度两层：整期（issues）与单条新闻（items）。
+   收藏粒度只有单条新闻（items）；整期（issues）已停用，历史数据保留但不再展示。
    本机点一下立即生效，云端同步在后台进行；断网时改动排队，联网后自动补传。
    ========================================================================== */
 (function (root) {
@@ -61,7 +61,6 @@
     return btn;
   }
 
-  function mountIssueButton(container, date) { return mountButton(container, 'issues', date, '收藏这一期'); }
   function mountItemButton(container, itemId) { return mountButton(container, 'items', itemId, '收藏这条'); }
 
   // 页面上所有 data-fav-slot 一次性装好（文章页的新闻卡片）
@@ -108,29 +107,20 @@
       + '</div></div></article>';
   }
 
-  function issueCard(date, summary) {
-    return '<article class="fav-item" data-fav-issue="' + esc(date) + '">'
-      + '<div class="fav-head"><div class="fav-main">'
-      + '<p class="fav-date">' + esc(date) + ' · 整期</p>'
-      + '<h3 class="fav-title">AI 早报 ' + esc(date) + '</h3>'
-      + (summary ? '<p class="fav-one">' + esc(summary) + '</p>' : '')
-      + '</div><div class="fav-actions">'
-      + '<a class="fav-goto" href="article.html?d=' + encodeURIComponent(date) + '">看全文</a>'
-      + '<button type="button" class="fav-drop" data-kind="issues" data-id="' + esc(date) + '">取消收藏</button>'
-      + '</div></div></article>';
-  }
-
   function initFavoritesPage(rootEl, countEl) {
     if (!rootEl || !ready()) return;
     var doc = CF.localDoc().sites['ai-daily'];
-    var issues = doc.issues.slice(), items = doc.items.slice();
-    if (countEl) countEl.textContent = '共 ' + (issues.length + items.length) + ' 项收藏';
+    var items = doc.items.slice();
+    var legacyIssues = doc.issues.length;
+    if (countEl) countEl.textContent = '共 ' + items.length + ' 条收藏';
 
-    if (!issues.length && !items.length) {
+    if (!items.length) {
       rootEl.innerHTML = '<div class="empty"><p class="big" aria-hidden="true">☆</p>'
         + '<p>收藏夹还是空的。</p>'
-        + '<p class="empty-hint">在首页收藏整期，或在文章页收藏单条新闻，它们会出现在这里。</p>'
-        + '<p class="empty-hint">收藏先存本机，填了令牌后会自动同步到你的私有仓；换电脑也能取回。</p></div>';
+        + '<p class="empty-hint">在文章页每条新闻右下角点「收藏这条」，它们会出现在这里。</p>'
+        + '<p class="empty-hint">收藏先存本机，填了令牌后会自动同步到你的私有仓；换电脑也能取回。</p>'
+        + (legacyIssues ? '<p class="empty-hint">另有 ' + legacyIssues + ' 期旧版整期收藏不再展示，云端数据仍保留。</p>' : '')
+        + '</div>';
       return;
     }
 
@@ -165,9 +155,6 @@
     });
 
     html += '<div class="fav-list">';
-    for (var a = 0; a < issues.length; a++) {
-      html += issueCard(issues[a], summaries[issues[a]] ? summaries[issues[a]].description : '');
-    }
     for (var b = 0; b < items.length; b++) html += itemCard(items[b]);
     html += '</div>';
     rootEl.innerHTML = html;
@@ -234,7 +221,7 @@
 
   root.FavUI = {
     ready: ready, toast: toast,
-    mountIssueButton: mountIssueButton, mountItemButton: mountItemButton,
+    mountItemButton: mountItemButton,
     mountAllItemButtons: mountAllItemButtons, mountStatusBar: mountStatusBar,
     initFavoritesPage: initFavoritesPage, initSyncPanel: initSyncPanel
   };

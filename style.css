@@ -442,3 +442,9 @@ main.wrap{padding-top:0;padding-bottom:72px;max-width:780px}
 .cloud-link{display:none}
 main.wrap{padding-top:44px}
 .ov-title{letter-spacing:.2em}
+
+/* ---------- 顶部阅读进度条 ---------- */
+.read-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;background:rgba(6,26,51,.06)}
+.read-progress-fill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--teal) 60%,var(--navy2));box-shadow:0 0 12px rgba(34,211,238,.55);transition:width .12s linear}
+.read-progress.is-full .read-progress-fill{background:linear-gradient(90deg,var(--teal),var(--navy2))}
+@media (prefers-reduced-motion:reduce){.read-progress-fill{transition:none}}
