@@ -35,8 +35,12 @@ jobs:
       - name: 生成日期索引与首屏轻量索引
         run: python scripts/build-dates.py
 
-      - name: 拉 AI 热点（AIHOT）
-        run: python scripts/build-aihot.py
+      - name: 拉 AI 热点（AIHOT）并按主题处理
+        env:
+          AI_API_KEY: ${{ secrets.AIHOT_AI_KEY }}
+          AI_BASE_URL: ${{ secrets.AIHOT_AI_BASE }}
+          AI_MODEL: ${{ secrets.AIHOT_AI_MODEL }}
+        run: python scripts/process-aihot.py
 
       - name: 有变化才提交
         run: |
