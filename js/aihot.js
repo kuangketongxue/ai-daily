@@ -85,7 +85,7 @@
       box.id = 'aihot';
       var head = document.createElement('div');
       head.className = 'ah-head';
-      head.innerHTML = '<h2>AI 热点</h2><span class="ah-sub">已按主题归类 · 重复合并 · 按你的评分排序</span>'
+      head.innerHTML = '<h2>今日 AI 汇总</h2><span class="ah-sub">汇总 AIHOT 与橘鸦早报 · 去重归类 · 按你的评分排序</span>'
         + '<span class="ah-sync" id="ah-sync">' + (hasToken() ? '' : '评分已存本机；配令牌后自动同步') + '</span>';
       box.appendChild(head);
       var $sync = head.querySelector('#ah-sync');
@@ -134,8 +134,16 @@
         box.appendChild(wrap);
       });
 
-      var foot = document.querySelector('footer.foot') || document.body;
-      foot.parentNode.insertBefore(box, foot);
+      /* 2026-12-07：不再插到页脚前另起一块 —— 那样和上方「AI 早报」重复成两个区块。
+         现在放到 #today 的位置当主内容，外部日报的重复卡片由 CSS 隐藏（见 index.html）。 */
+      var anchor = document.querySelector('#today') || document.querySelector('main.wrap') || document.body;
+      anchor.parentNode.insertBefore(box, anchor);
     })
-    .catch(function () {});
+    .catch(function () {
+      /* aihot 读不到时，把被隐藏的外部日报放回来，别让首页空着 */
+      ['#today', '#overview-slot'].forEach(function (sel) {
+        var el = document.querySelector(sel);
+        if (el) el.style.setProperty('display', 'block', 'important');
+      });
+    });
 })();
