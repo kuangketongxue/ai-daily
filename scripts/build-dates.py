@@ -32,11 +32,21 @@ DEFAULT_LIMIT = 7
 
 
 def fetch(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "ai-daily-index-builder/1.0"})
+    # 2026-12-07：daily.juya.uk / AIHOT 只回压缩内容，不带 Accept-Encoding 就 406，
+    # 这曾是 refresh-index 连续几天失败、往期索引停在 11-28 的根因。
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "ai-daily-index-builder/1.0",
+        "Accept-Encoding": "gzip",
+        "Accept": "application/rss+xml,application/xml,text/xml,*/*",
+    })
     with urllib.request.urlopen(req, timeout=30) as resp:
         if resp.status != 200:
             raise RuntimeError(f"HTTP {resp.status} for {url}")
-        return resp.read().decode("utf-8", "replace")
+        raw = resp.read()
+        if (resp.headers.get("Content-Encoding") or "").lower() == "gzip":
+            import gzip
+            raw = gzip.decompress(raw)
+        return raw.decode("utf-8", "replace")
 
 
 def valid_date(s: str) -> bool:
