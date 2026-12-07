@@ -24,11 +24,20 @@ SEEN_MAX = 1500
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "ai-daily-aihot/1.0"})
+    # 2026-12-07：AIHOT 只回压缩内容，不带 Accept-Encoding 会 406（此前 items 一直为空即因此）。
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "ai-daily-aihot/1.0",
+        "Accept-Encoding": "gzip",
+        "Accept": "application/rss+xml,application/xml,text/xml,*/*",
+    })
     with urllib.request.urlopen(req, timeout=30) as r:
         if r.status != 200:
             raise RuntimeError(f"HTTP {r.status}")
-        return r.read().decode("utf-8", "replace")
+        raw = r.read()
+        if (r.headers.get("Content-Encoding") or "").lower() == "gzip":
+            import gzip
+            raw = gzip.decompress(raw)
+        return raw.decode("utf-8", "replace")
 
 
 def norm(s):
