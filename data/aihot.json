@@ -1,6 +1,267 @@
 {
-  "generated": "2026-11-28",
-  "source": "https://aihot.news/",
-  "count": 0,
-  "items": []
+ "generated": "2026-12-07T13:14:18.000Z",
+ "source": "AIHOT（AI 聚类整理）",
+ "count": 30,
+ "themes": [
+  {
+   "name": "AI安全与前沿",
+   "items": [
+    {
+     "id": "4795802553",
+     "title": "Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点",
+     "link": "https://aihot.news/items/ujdegcwcs84zpwby1npilkvrb",
+     "brief": "Anthropic 与 OpenAI 联合声明，称测试模型独立发现互联网密码学长期存在的底层弱点，但不构成即时威胁。",
+     "importance": "高"
+    },
+    {
+     "id": "6596577459",
+     "title": "Anthropic 首席科学家回应 OpenAI 前沿限速提案，公开预训练损失曲线并指出损失指标的三个缺陷",
+     "link": "https://aihot.news/items/gy26m1p5q53urk3m8f1sef2oy",
+     "brief": "Anthropic 科学家公开预训练损失曲线，指出以损失作为前沿限速度量的三个缺陷，回应 OpenAI 相关提案。",
+     "importance": "中"
+    },
+    {
+     "id": "3605691799",
+     "title": "国内首起 AI 服务提供者涉黄案二审宣判：罪名改为制作、传播淫秽物品牟利罪，刑期不变",
+     "link": "https://aihot.news/items/cixfia95kxof1q17n10fzpls1",
+     "brief": "国内首起 AI 涉黄案二审宣判，罪名改为制作传播淫秽物品牟利罪，刑期维持四年和一年半不变。",
+     "importance": "高"
+    },
+    {
+     "id": "105432496",
+     "title": "Anthropic 可解释性团队更新研究优先级：转向白盒监控与对齐调查",
+     "link": "https://aihot.news/items/o9epz1qd7r5pnyofxefkmab9f",
+     "brief": "Anthropic 可解释性团队调整优先级，转向白盒监控与对齐调查，认为黑盒监控随模型能力增强面临失效风险。",
+     "importance": "中"
+    }
+   ]
+  },
+  {
+   "name": "后量子密码安全",
+   "items": [
+    {
+     "id": "5672855879",
+     "title": "NSA 要求国家安全系统立即迁移后量子密码，前沿实验室密码学传闻获证实",
+     "link": "https://aihot.news/items/ad61oe340jk6j3nh81x1591d0",
+     "brief": "NSA 要求国家安全系统立即迁移至后量子密码，回应前沿 AI 实验室披露的密码学弱点传闻。",
+     "importance": "高"
+    },
+    {
+     "id": "8744740136",
+     "title": "Factory 开源 migrate-post-quantum 技能，用 AI Agent 审计并迁移到后量子密码",
+     "link": "https://aihot.news/items/rqewu49razhy8anz26keaq4s8",
+     "brief": "Factory 开源迁移技能，利用 AI 智能体自动审计系统中的旧密码算法并生成后量子密码修复代码。",
+     "importance": "中"
+    }
+   ]
+  },
+  {
+   "name": "Qwen开源模型发布",
+   "items": [
+    {
+     "id": "5779964201",
+     "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文",
+     "link": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa",
+     "brief": "阿里发布 Qwen4-35B-A3B 开源模型，原生支持多模态输入与百万上下文，Hugging Face 获首日支持。",
+     "importance": "高"
+    },
+    {
+     "id": "264564177",
+     "title": "Artificial Analysis 评测：Qwen4-35B-A3B 成为 150B 参数以下最智能模型",
+     "link": "https://aihot.news/items/nd9c2jktrnbqzcybrwsp9wqhz",
+     "brief": "评测显示 Qwen4-35B-A3B 成为 150B 参数以下最智能模型，采用 Apache 2.0 协议免费开放。",
+     "importance": "中"
+    },
+    {
+     "id": "7901131405",
+     "title": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s",
+     "link": "https://aihot.news/items/kpfau9nz82dhl4016wab9t01u",
+     "brief": "官方确认 Qwen4-35B-A3B 支持 SGLang 本地运行，在 RTX 5090 显卡上解码速度超 500 token/s。",
+     "importance": "中"
+    },
+    {
+     "id": "8278987918",
+     "title": "Unsloth 发布 Qwen4-35B-A3B 动态 GGUF 量化，18GB 内存即可本地运行",
+     "link": "https://aihot.news/items/r5lkdmfkd21ij28hz1grhotyu",
+     "brief": "Unsloth 发布量化方案，使 Qwen4-35B-A3B 仅需 18GB 内存即可本地运行，降低部署门槛。",
+     "importance": "中"
+    },
+    {
+     "id": "4865404559",
+     "title": "Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持",
+     "link": "https://aihot.news/items/bqy7fgy3szg6ibqtwh6df2eap",
+     "brief": "vLLM 框架实现 Qwen4-35B-A3B 的 Day-0 支持，覆盖 NVIDIA 和 AMD 等多种主流推理加速硬件。",
+     "importance": "中"
+    }
+   ]
+  },
+  {
+   "name": "MiniMax模型更新",
+   "items": [
+    {
+     "id": "8464783845",
+     "title": "MiniMax 发布 M4：2.74T 总参数、66B 激活、100 万 token 上下文",
+     "link": "https://aihot.news/items/ggjutsnq1o0mtfu2i441hgt6i",
+     "brief": "MiniMax 发布旗舰模型 M4，总参数达 2.74 万亿，激活 66B，支持百万上下文并即将开源。",
+     "importance": "高"
+    },
+    {
+     "id": "8249347003",
+     "title": "实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现",
+     "link": "https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1",
+     "brief": "实测显示 MiniMax M4 利用华为昇腾芯片实现高吞吐，依赖稀疏注意力机制大幅降低显存需求。",
+     "importance": "中"
+    },
+    {
+     "id": "7444186863",
+     "title": "MiniMax M4 上线 OpenRouter 并支持视频输入",
+     "link": "https://aihot.news/items/sa7x3ajy0luf53t3idq928zru",
+     "brief": "MiniMax M4 上线 OpenRouter 平台，新增视频输入支持，视觉编码器采用跨帧注意力机制。",
+     "importance": "中"
+    }
+   ]
+  },
+  {
+   "name": "OpenAI 动态",
+   "items": [
+    {
+     "id": "9788485412",
+     "title": "据 WSJ 报道 OpenAI 年化收入 500 亿美元，较内部预测低近 20%",
+     "link": "https://aihot.news/items/ba11d27bcgmgsm9xksm1x4zhm",
+     "brief": "OpenAI 年化收入达 500 亿美元但低于内部预期，主因最新模型 GPT-6.2 推出后市场反响平淡。",
+     "importance": "高"
+    },
+    {
+     "id": "9649825884",
+     "title": "OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise",
+     "link": "https://aihot.news/items/o8y09hlmr0s8g7j8bce9lnqhg",
+     "brief": "OpenAI 与加州政府合作，向公共部门免费提供 ChatGPT Enterprise 并享受用量折扣优惠。",
+     "importance": "中"
+    }
+   ]
+  },
+  {
+   "name": "图像视频生成",
+   "items": [
+    {
+     "id": "9152813258",
+     "title": "Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑模型",
+     "link": "https://aihot.news/items/tjd9bbn0m2du6kv0uu4lx4hcs",
+     "brief": "Black Forest Labs 发布 FLUX 3.1 Image 模型，生成速度显著提升且第三方排名超越竞品。",
+     "importance": "中"
+    },
+    {
+     "id": "6407682468",
+     "title": "Recraft 实测 FLUX 3.1 Image：与 FLUX 3 Image 和 Recraft V4.1 Pro 对比",
+     "link": "https://aihot.news/items/oc3bmsuf0nogeb0ov3mvxmhha",
+     "brief": "Recraft 平台上线 FLUX 3.1 Image 并进行实测，对比其与前代及自家模型在图像编辑上的差异。",
+     "importance": "低"
+    },
+    {
+     "id": "7763548341",
+     "title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟",
+     "link": "https://aihot.news/items/l1hqmz7nuxxq8l3uj5v269hbx",
+     "brief": "Apple 发布 FastFrames 视频扩散模型，通过优化解码环节实现交互级延迟且不牺牲生成质量。",
+     "importance": "中"
+    }
+   ]
+  },
+  {
+   "name": "端侧与多模态",
+   "items": [
+    {
+     "id": "2261746903",
+     "title": "面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型",
+     "link": "https://aihot.news/items/uoe9i1e84aptoxgf8nhk6zp68",
+     "brief": "面壁智能开源 MiniCPM5-15B 端侧智能体模型，激活参数仅 2.5B，适合在资源受限设备上运行。",
+     "importance": "中"
+    },
+    {
+     "id": "2747988577",
+     "title": "Ai2 发布开源视觉语言模型 Molmo 3，带来 3D 理解与空间定位能力",
+     "link": "https://aihot.news/items/dkcn21py7fowx9fcu7elnyfor",
+     "brief": "Ai2 发布 Molmo 3 视觉语言模型家族，新增场景几何理解与 3D 空间定位能力，权重全面开放。",
+     "importance": "中"
+    },
+    {
+     "id": "1412899769",
+     "title": "Google 发布 MedGemma 2 开源医疗模型，基于 Gemma 4 原生支持工具调用",
+     "link": "https://aihot.news/items/naglf45177cbsywvvtc98aeq8",
+     "brief": "Google 发布医疗专用开源模型 MedGemma 2，基于 Gemma 4 架构，原生支持结构化工具调用。",
+     "importance": "中"
+    },
+    {
+     "id": "6450251166",
+     "title": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言",
+     "link": "https://aihot.news/items/p9wcv8c5kykn1w3ua1xu01ij0",
+     "brief": "Microsoft 推出 MAI Transcribe 2.5 语音识别模型，覆盖 65 种语言且能在一小时内处理一小时音频。",
+     "importance": "中"
+    }
+   ]
+  },
+  {
+   "name": "智能体开发工具",
+   "items": [
+    {
+     "id": "7855665967",
+     "title": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省",
+     "link": "https://aihot.news/items/ih2qaor2jm39ytx1whcloy0cc",
+     "brief": "OpenRouter 发布编码智能体排名，Claude Code 居首，研究指出更换模型比更换智能体框架更省成本。",
+     "importance": "中"
+    },
+    {
+     "id": "9239477013",
+     "title": "OpenRouter 实测 4 种 Agent 跨会话记忆设计：摘要笔记以不到 1% 的 token 追平全量历史",
+     "link": "https://aihot.news/items/g7wvhko57mnad1e9ywaio0he8",
+     "brief": "OpenRouter 测试四种智能体记忆设计，发现摘要笔记法以不到 1% 的 token 成本追平全量历史效果。",
+     "importance": "中"
+    },
+    {
+     "id": "7757712252",
+     "title": "Grok Bot 工程负责人分享仓库智能体文本审计提示词",
+     "link": "https://aihot.news/items/f6a8lbw8efzb36x3cnqzbpvz5",
+     "brief": "Grok 工程团队分享提示词工具，用于审计仓库中面向智能体的文本并转化为可执行的代码或测试。",
+     "importance": "低"
+    },
+    {
+     "id": "174199184",
+     "title": "Linear 推出 Documents 文档功能",
+     "link": "https://aihot.news/items/umsqqc2wuh2pgsuzsb9xurilm",
+     "brief": "Linear 推出独立文档功能，基于 Markdown 并支持通过 MCP 智能体进行自动化查找、读取和更新。",
+     "importance": "低"
+    }
+   ]
+  },
+  {
+   "name": "模型评估基准",
+   "items": [
+    {
+     "id": "9916205328",
+     "title": "UC Berkeley 团队发布 FantasticML 基准，专家验证 48 项任务评测智能体 ML 研究能力",
+     "link": "https://aihot.news/items/chy1pqqfkaza4gi6mqhzrbuaj",
+     "brief": "伯克利团队发布 FantasticML 基准，包含 48 个专家验证任务，用于评估智能体在机器学习领域的研究能力。",
+     "importance": "中"
+    }
+   ]
+  },
+  {
+   "name": "行业监管动态",
+   "items": [
+    {
+     "id": "9449192698",
+     "title": "Nvidia CEO 黄仁勋在参议院听证会遭两党质询，信誉受挫",
+     "link": "https://aihot.news/items/dc1hnvve5qwfme72tu6bjuwdh",
+     "brief": "英伟达 CEO 黄仁勋在参议院听证会遭两党质询芯片出口问题，并确认与前高管 Alice Huang 的关系。",
+     "importance": "高"
+    },
+    {
+     "id": "4226785876",
+     "title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver",
+     "link": "https://aihot.news/items/m9d6jt4ft6bvmh6x21eopef12",
+     "brief": "腾讯混元开放 Hy4 数学模型权重，发布 140 题数学评测集及开源多智能体证明系统 HyProver。",
+     "importance": "中"
+    }
+   ]
+  }
+ ]
 }
