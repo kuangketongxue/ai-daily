@@ -1,30 +1,141 @@
-/* AI 热点：读同域 data/aihot.json（由 scripts/build-aihot.py 现场生成）。
-   来源与摘要只作索引，点击跳原站。渲染在页脚之前，不依赖首页原有逻辑。 */
+/* AI 热点：读「AI 处理过」的 data/aihot.json（scripts/process-aihot.py 生成）。
+   2026-12-07 重做：不再原样罗列 RSS 标题，而是按主题聚类、每条一句话提炼；每条可评分，
+   评分存本机并（配了令牌时）自动同步到私有仓；每个主题内按评分从高到低排，喂给选品偏好。 */
 (function () {
-  const css = document.createElement('style');
+  'use strict';
+  var LS_RATE = 'ai-daily:aihot-ratings';
+  var REPO = { owner: 'kuangketongxue', repo: 'kuangketongxue', path: 'data/aihot-ratings.json', branch: 'main' };
+  var API = 'https://api.github.com';
+  var syncTimer = null, syncing = null;
+
+  var css = document.createElement('style');
   css.textContent = `
-  #aihot{margin:40px auto 8px;max-width:760px;padding:0 16px}
-  #aihot h2{font-size:18px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-  #aihot h2 span{font-size:11px;font-weight:400;opacity:.55;letter-spacing:.5px}
+  #aihot{margin:48px auto 10px;max-width:var(--wrap,1080px);padding:0 16px}
+  #aihot .ah-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+  #aihot h2{font-size:19px;margin:0;color:var(--ink)}
+  #aihot .ah-sub{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+  #aihot .ah-sync{margin-left:auto;font-size:11.5px;color:var(--muted)}
+  #aihot .ah-sync b{color:var(--accent);font-weight:600}
+  #aihot .ah-theme{margin-top:22px}
+  #aihot .ah-tname{font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.03em;margin:0 0 6px;
+    display:flex;align-items:center;gap:8px}
+  #aihot .ah-tname::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
   #aihot ul{list-style:none;margin:0;padding:0}
-  #aihot li{padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
-  #aihot a{color:inherit;text-decoration:none;font-size:15px;line-height:1.5;display:block}
-  #aihot a:hover{opacity:.72}
-  #aihot p{margin:4px 0 0;font-size:12.5px;opacity:.55;line-height:1.6}
+  #aihot li{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+  #aihot .ah-body{flex:1;min-width:0}
+  #aihot .ah-title{font-size:15px;line-height:1.5;color:var(--ink);text-decoration:none;display:block}
+  #aihot .ah-title:hover{color:var(--accent)}
+  #aihot .ah-brief{margin:4px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted)}
+  #aihot .ah-imp{display:inline-block;font-size:10px;padding:1px 6px;border-radius:999px;margin-left:6px;
+    vertical-align:1px;font-weight:600}
+  #aihot .ah-imp.高{color:#b42318;background:#fef2f2}
+  #aihot .ah-imp.中{color:#8a6a34;background:#fdf8ec}
+  #aihot .ah-imp.低{color:var(--muted);background:var(--soft)}
+  #aihot .ah-rate{flex:0 0 auto;display:flex;gap:3px;padding-top:2px}
+  #aihot .ah-dot{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);background:transparent;
+    cursor:pointer;padding:0;transition:.12s}
+  #aihot .ah-dot:hover{border-color:var(--accent)}
+  #aihot .ah-dot.on{background:var(--accent);border-color:var(--accent)}
+  @media(max-width:600px){#aihot li{flex-wrap:wrap}#aihot .ah-rate{order:-1}}
   `;
   document.head.appendChild(css);
 
+  function hasToken() { return !!(window.CloudFavorites && window.CloudFavorites.getToken && window.CloudFavorites.getToken()); }
+  function token() { return window.CloudFavorites && window.CloudFavorites.getToken ? window.CloudFavorites.getToken() : ''; }
+  function loadRates() { try { return JSON.parse(localStorage.getItem(LS_RATE) || '{}'); } catch (e) { return {}; } }
+  function saveRates(o) { try { localStorage.setItem(LS_RATE, JSON.stringify(o)); } catch (e) {} }
+
+  /* 同步评分到私有仓（只存 id→分数，不含任何隐私） */
+  function pushRates() {
+    if (!token()) return Promise.resolve(false);
+    var url = API + '/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + REPO.path;
+    var h = { 'Authorization': 'Bearer ' + token(), 'Accept': 'application/vnd.github+json' };
+    return fetch(url + '?ref=' + REPO.branch, { headers: h, cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cur) {
+        var remote = {};
+        if (cur && cur.content) { try { remote = JSON.parse(decodeURIComponent(escape(atob(cur.content.replace(/\n/g, ''))))) || {}; } catch (e) { remote = {}; } }
+        var merged = Object.assign({}, remote, loadRates());
+        var payload = { message: 'update aihot ratings', content: btoa(unescape(encodeURIComponent(JSON.stringify(merged)))), branch: REPO.branch };
+        if (cur && cur.sha) payload.sha = cur.sha;
+        return fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, h), body: JSON.stringify(payload) });
+      })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return true; });
+  }
+  function scheduleSync($s) {
+    if (!hasToken()) { if ($s) $s.textContent = '评分已存本机；配令牌后自动同步'; return; }
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () {
+      if (syncing) return;
+      if ($s) $s.innerHTML = '正在同步…';
+      syncing = pushRates().then(function () { if ($s) $s.innerHTML = '✓ 已同步'; })
+        .catch(function (e) { if ($s) $s.textContent = '同步失败：' + (e.message || ''); })
+        .then(function () { syncing = null; });
+    }, 700);
+  }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
   fetch('data/aihot.json?t=' + Date.now())
-    .then(r => r.ok ? r.json() : null)
-    .then(d => {
-      if (!d || !d.items || !d.items.length) return;
-      const box = document.createElement('section');
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.themes || !d.themes.length) return;
+      var rates = loadRates();
+      var box = document.createElement('section');
       box.id = 'aihot';
-      box.innerHTML = '<h2>AI 热点 <span>AIHOT · 每日更新</span></h2><ul>' +
-        d.items.map(i => `<li><a href="${i.link}" target="_blank" rel="noopener">${i.title}</a>` +
-          (i.summary ? `<p>${i.summary}</p>` : '') + '</li>').join('') + '</ul>';
-      const foot = document.querySelector('footer.foot') || document.body;
+      var head = document.createElement('div');
+      head.className = 'ah-head';
+      head.innerHTML = '<h2>AI 热点</h2><span class="ah-sub">已按主题归类 · 重复合并 · 按你的评分排序</span>'
+        + '<span class="ah-sync" id="ah-sync">' + (hasToken() ? '' : '评分已存本机；配令牌后自动同步') + '</span>';
+      box.appendChild(head);
+      var $sync = head.querySelector('#ah-sync');
+
+      var byTheme = {};
+      d.themes.forEach(function (th) {
+        var list = (th.items || []).map(function (it, ii) { return { it: it, ii: ii, sc: Number(rates[it.id] || 0) }; });
+        list.sort(function (a, b) { return (b.sc - a.sc) || (a.ii - b.ii); });
+        byTheme[th.name] = list;
+      });
+
+      Object.keys(byTheme).forEach(function (name) {
+        var wrap = document.createElement('div');
+        wrap.className = 'ah-theme';
+        wrap.innerHTML = '<div class="ah-tname">' + esc(name) + '</div>';
+        var ul = document.createElement('ul');
+        byTheme[name].forEach(function (x) {
+          var it = x.it;
+          var li = document.createElement('li');
+          li.innerHTML = '<div class="ah-body">'
+            + '<a class="ah-title" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title)
+            + (it.importance ? '<span class="ah-imp ' + esc(it.importance) + '">' + esc(it.importance) + '</span>' : '') + '</a>'
+            + (it.brief ? '<p class="ah-brief">' + esc(it.brief) + '</p>' : '') + '</div><div class="ah-rate"></div>';
+          var rate = li.querySelector('.ah-rate');
+          for (var k = 1; k <= 5; k++) {
+            (function (score) {
+              var b = document.createElement('button');
+              b.className = 'ah-dot' + (score <= x.sc ? ' on' : '');
+              b.type = 'button';
+              b.setAttribute('aria-label', '给这条打 ' + score + ' 分');
+              b.addEventListener('click', function () {
+                var all = loadRates();
+                var cur = Number(all[it.id] || 0);
+                var next = cur === score ? 0 : score;
+                if (next > 0) all[it.id] = next; else delete all[it.id];
+                saveRates(all);
+                rate.querySelectorAll('.ah-dot').forEach(function (d, i2) { d.classList.toggle('on', i2 < next); });
+                scheduleSync($sync);
+              });
+              rate.appendChild(b);
+            })(k);
+          }
+          ul.appendChild(li);
+        });
+        wrap.appendChild(ul);
+        box.appendChild(wrap);
+      });
+
+      var foot = document.querySelector('footer.foot') || document.body;
       foot.parentNode.insertBefore(box, foot);
     })
-    .catch(() => {});
+    .catch(function () {});
 })();
