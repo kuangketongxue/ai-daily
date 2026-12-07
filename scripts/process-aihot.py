@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""process-aihot.py —— 把 AIHOT 原始 RSS 改成「处理过再展示」的结构。
+"""process-aihot.py —— 汇总多个 AI 资讯源，用 AI 统一处理后输出一份。
 
 用户要求（2026-12-07 原话）：
   「不要根据 RSS 的规则来，不要列出来而是要处理过才给我看」
   「重复内容只留一个」
+  「不应该要 AI 日报、AI 热点，而是汇总所有信息用 AI 处理」
 
-所以这一步不是照搬 feed，而是用 AI 做三件事：
-  ① 按事件聚类：同一件事的多条报道合并成一条（去重）；
-  ② 每类起一个主题名；
-  ③ 每条给一句话提炼「发生了什么」——不是抄 RSS 摘要。
+所以这一步做三件事：
+  ① 汇总两个源：AIHOT 精选 RSS + 橘鸦 AI 早报（daily.juya.uk）最新一期；
+  ② 跨源按事件聚类去重、起主题名、每条一句话提炼「发生了什么」（不是抄摘要）；
+  ③ 输出一份结构，前端只读这一份 —— 页面上不再有「AI 日报 / AI 热点」两个并存的块。
 
 输出 data/aihot.json：{ generated, source, themes:[{name, items:[{id,title,link,brief,importance}]}] }
-前端只读这份处理后的结构，原始 50 条不再直接铺给用户。
 
 AI 在构建期调用，key 只在环境变量里，不进前端、不进仓库。
 """
@@ -48,7 +48,8 @@ def norm(s):
     return re.sub(r"[\s\W_]+", "", (s or "").lower())
 
 
-def collect():
+def collect_aihot():
+    """AIHOT 精选 RSS：取最新一批原始条目。"""
     xml = fetch(FEED)
     root = ET.fromstring(xml)
     ch = root.find("channel")
@@ -67,8 +68,60 @@ def collect():
             dup += 1
             continue
         local.add(k)
-        items.append({"title": title, "link": link, "desc": desc[:180]})
+        items.append({"title": title, "link": link, "desc": desc[:180], "src": "AIHOT"})
     return items, dup
+
+
+JY_FEED = "https://daily.juya.uk/rss.xml"
+
+
+def collect_juya():
+    """橘鸦 AI 早报（daily.juya.uk）最新一期：从 content:encoded 的概览区提取每条新闻。
+    结构：<h3>板块名</h3><ul><li>标题 <a href=链接>↗</a> <code>#N</code></li></ul>"""
+    xml = fetch(JY_FEED)
+    root = ET.fromstring(xml)
+    ch = root.find("channel")
+    if ch is None:
+        return [], 0
+    it = ch.findall("item")[0] if ch.findall("item") else None
+    if it is None:
+        return [], 0
+    c = it.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
+    items = []
+    # 按 <h3>板块</h3> 分段，提取其后 <li>标题 <a href> 链接 </li>
+    for m in re.finditer(r"<h3[^>]*>(.*?)</h3>\s*<ul>(.*?)</ul>", c, re.S):
+        section = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        for li in re.finditer(r"<li>(.*?)</li>", m.group(2), re.S):
+            block = li.group(1)
+            a = re.search(r'<a href="([^"]+)"', block)
+            if not a:
+                continue
+            link = a.group(1).strip()
+            title = re.sub(r"<[^>]+>", "", block)
+            title = re.sub(r"#\d+\s*$", "", title).strip()
+            title = re.sub(r"\s+", " ", title).replace("↗", "").strip()
+            if title and link:
+                items.append({"title": title, "link": link, "desc": section, "src": "橘鸦早报"})
+    return items, 0
+
+
+def collect():
+    """汇总两源，按规范化标题跨源去重。"""
+    a, da = collect_aihot()
+    try:
+        j, _ = collect_juya()
+    except Exception as e:  # noqa: BLE001
+        print(f"  橘鸦源读取失败（{e}），仅用 AIHOT", flush=True)
+        j = []
+    merged, seen = [], set()
+    for x in j + a:  # 橘鸦是人工精选，优先在前
+        k = norm(x["title"]) or x["link"]
+        if k in seen:
+            continue
+        seen.add(k)
+        merged.append(x)
+    print(f"  汇总：AIHOT {len(a)} 条 + 橘鸦 {len(j)} 条 → 去重后 {len(merged)} 条", flush=True)
+    return merged, da
 
 
 def ai_process(raw_items):
@@ -77,12 +130,14 @@ def ai_process(raw_items):
         return None
     payload_items = [{"i": n, "t": x["title"], "d": x["desc"]} for n, x in enumerate(raw_items)]
     prompt = (
-        "下面是一批 AI 新闻（编号 i、标题 t、摘要 d）。请把它们整理成给用户看的日报，规则：\n"
+        "下面是一批 AI 新闻（编号 i、标题 t、摘要 d，可能来自多个资讯源）。"
+        "请把它们汇总整理成一份给用户看的日报，规则：\n"
         "1) 按事件聚类：同一件事的多条报道合并成一条，只保留信息最全的一条；不同事件分开；\n"
-        "2) 每个主题给一个不超过 8 字的中文主题名；\n"
+        "2) 分组只用这四个固定板块，板块名必须原样使用：『开发生态』『产品应用』『技术与洞察』『前瞻与传闻』；"
+        "无法归入的放『技术与洞察』；\n"
         "3) 每条写一句话提炼『发生了什么』，20~40 字，不要照抄标题或摘要；\n"
         "4) importance 取 高/中/低；\n"
-        "5) 只输出 JSON：{\"themes\":[{\"name\":\"\",\"items\":[{\"i\":编号,\"brief\":\"\",\"importance\":\"中\"}]}]}。\n\n"
+        "5) 只输出 JSON：{\"themes\":[{\"name\":\"开发生态\",\"items\":[{\"i\":编号,\"brief\":\"\",\"importance\":\"中\"}]}]}。\n\n"
         "数据：\n" + json.dumps(payload_items, ensure_ascii=False)
     )
     body = json.dumps({
@@ -159,7 +214,7 @@ def main():
 
     out = {
         "generated": time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime()),
-        "source": "AIHOT（AI 聚类整理）",
+        "source": "AIHOT + 橘鸦早报（AI 汇总归类）",
         "count": sum(len(t["items"]) for t in themes),
         "themes": themes,
     }
