@@ -48,14 +48,30 @@ def norm(s):
     return re.sub(r"[\s\W_]+", "", (s or "").lower())
 
 
+def _is_today(pubdate, tz_hours=8):
+    """RFC822 pubDate 是否等于「北京时间的今天」。解析不出来时返回 True（宁可多留不误杀）。"""
+    try:
+        from email.utils import parsedate_to_datetime
+        from datetime import datetime, timedelta, timezone
+        dt = parsedate_to_datetime(pubdate)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        bj = dt.astimezone(timezone(timedelta(hours=tz_hours)))
+        today = datetime.now(timezone(timedelta(hours=tz_hours))).date()
+        return bj.date() == today
+    except Exception:
+        return True
+
+
 def collect_aihot():
-    """AIHOT 精选 RSS：取最新一批原始条目。"""
+    """AIHOT 精选 RSS：取最新一批原始条目（只保留当天的，见下方日期过滤）。"""
     xml = fetch(FEED)
     root = ET.fromstring(xml)
     ch = root.find("channel")
     if ch is None:
         raise RuntimeError("缺少 channel")
     items, local, dup = [], set(), 0
+    old = 0
     for it in ch.findall("item"):
         title = (it.findtext("title") or "").strip()
         link = (it.findtext("link") or "").strip()
@@ -63,12 +79,19 @@ def collect_aihot():
         desc = re.sub(r"\s+", " ", desc).strip()
         if not title or not link:
             continue
+        # 2026-12-07：用户要求「只要当天的」。feed 里混着几天前的条目，按 pubDate 过滤掉。
+        pd = (it.findtext("pubDate") or "").strip()
+        if pd and not _is_today(pd):
+            old += 1
+            continue
         k = norm(title) or link
         if k in local:
             dup += 1
             continue
         local.add(k)
         items.append({"title": title, "link": link, "desc": desc[:180], "src": "AIHOT"})
+    if old:
+        print(f"  按日期过滤掉 {old} 条非当天条目", flush=True)
     return items, dup
 
 
@@ -83,7 +106,13 @@ def collect_juya():
     ch = root.find("channel")
     if ch is None:
         return [], 0
-    it = ch.findall("item")[0] if ch.findall("item") else None
+    # 只取当天的期；最新一期若是昨天/更早，就跳过（用户要求「只要当天的」）
+    it = None
+    for cand in ch.findall("item"):
+        pd = (cand.findtext("pubDate") or "").strip()
+        if not pd or _is_today(pd):
+            it = cand
+            break
     if it is None:
         return [], 0
     c = it.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
@@ -191,8 +220,12 @@ def main():
                 for th in res["themes"]:
                     items = []
                     for it in (th.get("items") or []):
-                        idx = it.get("i")
-                        if not isinstance(idx, int) or idx < 0 or idx >= len(pool):
+                        # AI 偶尔把编号写成字符串（"3"），统一转 int 再越界判断
+                        try:
+                            idx = int(it.get("i"))
+                        except (TypeError, ValueError):
+                            continue
+                        if idx < 0 or idx >= len(pool):
                             continue
                         src = pool[idx]
                         items.append({
