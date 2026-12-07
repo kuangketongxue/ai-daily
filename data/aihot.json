@@ -1,45 +1,34 @@
 {
- "generated": "2026-12-07T14:29:39.000Z",
+ "generated": "2026-12-07T15:01:21.000Z",
  "source": "AIHOT + 橘鸦早报（AI 汇总归类）",
- "count": 13,
+ "count": 11,
  "themes": [
   {
    "name": "开发生态",
    "items": [
     {
-     "id": "4923090951",
+     "id": "1137389571",
      "title": "OpenCode 上线 SubQ Savant 1.4，支持 400 万上下文",
      "link": "https://x.com/opencode/status/2129650503659483168",
-     "brief": "OpenCode发布SubQ Savant 1.4版本，新增支持四百万长度上下文功能。",
-     "importance": "中"
+     "brief": "OpenCode 升级至 SubQ Savant 1.4，新增支持 400 万超长上下文能力。",
+     "importance": "中",
+     "junya_body": "OpenCode 宣布，Subquadratic 的 　SubQ Savant 1.4　 现已在 OpenCode 上线，支持 　400 万　上下文和多模态输入，未来几天可免费使用。　\n　OpenCode 宣布，Subquadratic 的模型 　SubQ Savant 1.4　 现已在其平台上线，支持 　400 万　上下文，接受文本、图像和 PDF 输入，并称该模型不使用数据进行训练。　\n　模型未来几天在 OpenCode 上免费。"
     },
     {
-     "id": "2162221970",
-     "title": "OpenCode 合并 Google AI Ultra 登录功能，仅限开发构建",
-     "link": "https://x.com/EvanOtero/status/2129387587781673245",
-     "brief": "OpenCode合并了Google AI Ultra登录功能，目前该功能仅面向开发构建提供。",
-     "importance": "低"
-    },
-    {
-     "id": "7537709866",
-     "title": "Anthropic 员工讲解 Claude 聊天内交互式可视化的用法",
-     "link": "https://aihot.news/items/meyifrvongrxyvq6jmpjyxhtx",
-     "brief": "Anthropic员工演示如何在聊天中生成可交互的HTML可视化图表及数据展示。",
-     "importance": "中"
-    },
-    {
-     "id": "9504233281",
+     "id": "2522250546",
      "title": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成",
      "link": "https://aihot.news/items/esdmdcb323qh4itvayb0zzlpp",
-     "brief": "Anthropic员工实测Claude Code的/goal功能，通过Stop hook驱动目标检查。",
-     "importance": "中"
+     "brief": "Anthropic 员工演示 Claude Code 的 /goal 功能，通过 Hook 机制驱动目标检查直至达成。",
+     "importance": "中",
+     "junya_body": ""
     },
     {
-     "id": "6180557153",
-     "title": "Hugging Face CEO Clément Delangue 分享 CBS Face the Nation 采访视频",
-     "link": "https://aihot.news/items/xxoh229389ls5p4v77o8sx32a",
-     "brief": "Hugging Face CEO在CBS采访中提及公司正处于被Nvidia收购的进程中。",
-     "importance": "高"
+     "id": "9055418873",
+     "title": "Anthropic 员工讲解 Claude 聊天内交互式可视化的用法",
+     "link": "https://aihot.news/items/meyifrvongrxyvq6jmpjyxhtx",
+     "brief": "Anthropic 官方指导用户如何在聊天中利用 Claude 生成可交互的 HTML 可视化图表。",
+     "importance": "低",
+     "junya_body": ""
     }
    ]
   },
@@ -47,18 +36,20 @@
    "name": "产品应用",
    "items": [
     {
-     "id": "3697878537",
+     "id": "5740103626",
      "title": "MiniMax 推出 AI 助手 Bunny，已在 MiniMax Code 开放",
      "link": "https://x.com/MiniMax_Code/status/2129555398558634484",
-     "brief": "MiniMax推出AI助手Bunny，并已在MiniMax Code产品中开放使用。",
-     "importance": "中"
+     "brief": "MiniMax 推出 AI 助手 Bunny，并正式在 MiniMax Code 平台中开放使用。",
+     "importance": "中",
+     "junya_body": "MiniMax　 推出 AI 助手 　Bunny　，已在 　MiniMax　 　Code　 中向所有用户开放。　Bunny　 可分配任务、跟踪进度并检查结果，还能连接微信远程使用。　\n　MiniMax　 推出 　AI 助手 Bunny　，已在 　MiniMax Code　 向所有用户开放，可使用最新的 　M4　 模型，目前处于早期 beta 阶段。　\n　据 　MiniMax Code　 官网介绍，这款产品可连接本地文件、工具和浏览器，帮助处理编程与办公任务，内置的 　Bunny　 担任 　AI Chief　，管理用户的所有会话，分配任务、跟踪进度并检查结果。　\n　用户还可将 　Bunny　 连接到微信远程使用。"
     },
     {
-     "id": "1270605854",
+     "id": "5245766893",
      "title": "YouTube 宣布不再为纯 AI 生成曲目支付音乐订阅分成",
      "link": "https://aihot.news/items/t8i5y93eswhnsvizx4fpohrm6",
-     "brief": "YouTube宣布停止为纯AI生成曲目支付订阅分成，收益将流向真人创作者。",
-     "importance": "高"
+     "brief": "YouTube 宣布停止为纯 AI 生成曲目支付订阅分成，优先推广真人创作者及音乐。",
+     "importance": "高",
+     "junya_body": ""
     }
    ]
   },
@@ -66,32 +57,28 @@
    "name": "技术与洞察",
    "items": [
     {
-     "id": "379333419",
-     "title": "MiniMax 创始人：M3 失败后全公司转向大模型，M4 或为国内最好模型",
-     "link": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A",
-     "brief": "MiniMax创始人透露M3失败后公司全转向大模型，M4或为国内最佳模型。",
-     "importance": "中"
-    },
-    {
-     "id": "6321567722",
-     "title": "微软 CEO 纳德拉发文：AI 落地别只追最强模型，要按任务算性价比",
-     "link": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
-     "brief": "微软CEO纳德拉建议AI落地应注重任务性价比，而非盲目追求最强模型。",
-     "importance": "高"
-    },
-    {
-     "id": "9358710262",
+     "id": "2345140415",
      "title": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量",
      "link": "https://aihot.news/items/xia13y0ms9jadbm3mq2zyy0rp",
-     "brief": "OpenRouter对比测试显示DeepSeek V4.1 Flash在编码成本上显著低于Claude系列。",
-     "importance": "中"
+     "brief": "OpenRouter 实测对比显示 DeepSeek V4.1 Flash 编码成本远低于 Claude 系列模型。",
+     "importance": "中",
+     "junya_body": ""
     },
     {
-     "id": "4472117366",
-     "title": "AI与密码学危机始末梳理：OpenAI与Anthropic发布联合声明，比特币跌破42000美元",
-     "link": "https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5",
-     "brief": "梳理AI与密码学危机时间线，OpenAI与Anthropic发布联合声明，比特币大跌。",
-     "importance": "中"
+     "id": "6777180406",
+     "title": "微软 CEO 纳德拉发文：AI 落地别只追最强模型，要按任务算性价比",
+     "link": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
+     "brief": "微软 CEO 纳德拉主张 AI 落地应关注任务性价比，而非盲目追求最强模型性能。",
+     "importance": "中",
+     "junya_body": "微软 CEO 　Satya Nadella　 发文称，企业用 　AI　 不能一味堆最强模型，而要按任务难度分配算力和工具，用可验证的业务结果算清性价比。他还提醒，模型进入网络、密码学和生物等敏感领域后，安全与对齐问题正变得越来越突出。　\n　微软 CEO 　Satya Nadella　 发表长文《　The Two Frontiers of Intelligence　》，指出人工智能除了继续推高模型能力上限，更要打通以成本换成果的经济效用。　\n　他强调，企业落地 AI 的关键不是给每项任务配最强模型，而是按任务难度合理搭配大模型、小模型、决策引擎与上下文工具，并以可验证的业务成果来写 　evals　 衡量系统表现。他在文中以 　GitHub Copilot Fusion　 多模型编排和 　联合利华　 微调开源模型处理贸易索赔为例，说明用对组合能在大幅降本的同时保持前沿级效果；随着智能成本下降，企业竞争壁垒将来自围绕模型沉淀的评测与反馈回路。　\n　此外，　Nadella　 也提醒，目前业界仍缺乏在扩展模型的同时确保安全对齐的充分技术理解，随着模型深入网络、密码学与生物等双用途领域，这一挑战正变得愈发突出。"
+    },
+    {
+     "id": "8619904091",
+     "title": "MiniMax 创始人：M3 失败后全公司转向大模型，M4 或为国内最好模型",
+     "link": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A",
+     "brief": "MiniMax 创始人透露 M3 模型失败后公司全面转向大模型研发，预计 M4 表现强劲。",
+     "importance": "中",
+     "junya_body": "MiniMax　 创始人兼 CEO 　闫俊杰　在伙伴日表示，　M3　 表现不佳后公司重构组织与基础设施，全公司投入大语言模型研发。他认为近期发布的 　M4　 可能是目前国内最好的模型，并将很快开源一款降低前沿模型推理成本的 　Harness　。　\n　MiniMax　 创始人兼 CEO 　闫俊杰　在伙伴日表示，　M3　 表现不佳是因为当时只有一个部门在做语言模型，此后公司重构组织、技术与基础设施，全公司投入大语言模型研发。　\n　他认为近期发布的 　M4　 可能是目前国内最好的模型，该模型基于 　2.7T　 的 base，预训练完成后又做了　两个月　强化学习，期间构建了二十几个专家模型再整合到一起。　\n　针对有人反馈 　M4　 价格偏高，他称公司将很快开源自研 　Harness　，通过 　ToolSearch　、　Prefix-Cache　、　PTC　 等技术降低前沿模型的推理成本。"
     }
    ]
   },
@@ -99,18 +86,28 @@
    "name": "前瞻与传闻",
    "items": [
     {
-     "id": "6075771981",
-     "title": "美国国家安全局据报考虑广泛限制 AI 企业借助 AI 开展密码学研究",
-     "link": "https://reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06",
-     "brief": "据报美国NSA考虑广泛限制AI企业借助AI开展密码学研究，影响行业方向。",
-     "importance": "高"
-    },
-    {
-     "id": "5963073772",
+     "id": "5826782885",
      "title": "消息称 NSA 拟大范围限制 AI 密码学研究，谷歌、OpenAI 及 Anthropic 已暂停相关研究",
      "link": "https://aihot.news/items/grgwbls2gm409v4vnzh5el8g9",
-     "brief": "NSA拟限制AI密码学研究，谷歌、OpenAI及Anthropic已暂停相关研究活动。",
-     "importance": "高"
+     "brief": "传 NSA 拟大范围限制 AI 密码学研究，谷歌、OpenAI 及 Anthropic 已暂停相关探索。",
+     "importance": "高",
+     "junya_body": ""
+    },
+    {
+     "id": "8534487698",
+     "title": "OpenCode 合并 Google AI Ultra 登录功能，仅限开发构建",
+     "link": "https://x.com/EvanOtero/status/2129387587781673245",
+     "brief": "OpenCode 合并 Google AI Ultra 登录功能，该特性目前仅限开发构建版本可用。",
+     "importance": "低",
+     "junya_body": "有用户在 　OpenCode　 桌面端发现 　Google AI Ultra　 选项，　Google AI Studio　 成员也转帖暗示。另有用户实测可跳转授权页但授权失败，　Google　 与 　OpenCode　 均未正式宣布这一功能。　\n　有用户发现 　OpenCode　 桌面应用里出现 　Google AI Ultra　 选项，　Google AI Studio　 成员 　Evan Otero　 随后转帖暗示。　\n　OpenCode　 已合并通过 Google 账号登录使用 　Ultra　 套餐的代码，用量计入套餐额度。另有用户实测，正式版 　2.4.5　 没有该提供商，登录命令提示找不到集成，Google 授权页则可正常打开。　\n　上线 pull request 仍是草稿，文档称这项功能是试点，　Google　 与 　OpenCode　 均未正式宣布这一功能。"
+    },
+    {
+     "id": "6101909369",
+     "title": "Hugging Face CEO Clément Delangue 分享 CBS Face the Nation 采访视频",
+     "link": "https://aihot.news/items/xxoh229389ls5p4v77o8sx32a",
+     "brief": "Hugging Face CEO 受访提及公司正被 Nvidia 收购过程，未能充分讨论开源议题。",
+     "importance": "中",
+     "junya_body": ""
     }
    ]
   }
