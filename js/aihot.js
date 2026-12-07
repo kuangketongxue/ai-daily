@@ -26,11 +26,17 @@
   #aihot .ah-title{font-size:15px;line-height:1.5;color:var(--ink);text-decoration:none;display:block}
   #aihot .ah-title:hover{color:var(--accent)}
   #aihot .ah-brief{margin:4px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted)}
-  #aihot .ah-imp{display:inline-block;font-size:10px;padding:1px 6px;border-radius:999px;margin-left:6px;
-    vertical-align:1px;font-weight:600}
-  #aihot .ah-imp.高{color:#b42318;background:#fef2f2}
-  #aihot .ah-imp.中{color:#8a6a34;background:#fdf8ec}
-  #aihot .ah-imp.低{color:var(--muted);background:var(--soft)}
+  #aihot .ah-toggle{cursor:pointer}
+  #aihot .ah-toggle::after{content:"▾";font-size:9px;opacity:.45;margin-left:4px}
+  #aihot .ah-detail{margin:8px 0 0;padding:10px 12px;border-left:2px solid var(--accent);
+    background:var(--soft);border-radius:0 6px 6px 0}
+  #aihot .ah-detail p{margin:0;font-size:13px;line-height:1.75;color:var(--ink-2,var(--ink));white-space:pre-wrap}
+  #aihot .ah-src{display:inline-block;margin-top:8px;font-size:12px;color:var(--accent);text-decoration:none}
+  #aihot .ah-src:hover{text-decoration:underline}
+  #aihot .ah-imp{display:inline-block;font-size:11px;margin-left:6px;vertical-align:1px;letter-spacing:1px}
+  #aihot .ah-imp.高{color:#d97706}
+  #aihot .ah-imp.中{color:#c99a3d}
+  #aihot .ah-imp.低{color:#b8b2a6}
   #aihot .ah-rate{flex:0 0 auto;display:flex;gap:3px;padding-top:2px}
   #aihot .ah-dot{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);background:transparent;
     cursor:pointer;padding:0;transition:.12s}
@@ -46,21 +52,35 @@
   function saveRates(o) { try { localStorage.setItem(LS_RATE, JSON.stringify(o)); } catch (e) {} }
 
   /* 同步评分到私有仓（只存 id→分数，不含任何隐私） */
-  function pushRates() {
-    if (!token()) return Promise.resolve(false);
-    var url = API + '/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + REPO.path;
+  /* 写一份 JSON 到指定仓的文件：先 GET 现有 sha，再 PUT（带 sha 才能覆盖） */
+  function putJson(owner, repo, path, obj, branch) {
+    var url = API + '/repos/' + owner + '/' + repo + '/contents/' + path;
     var h = { 'Authorization': 'Bearer ' + token(), 'Accept': 'application/vnd.github+json' };
-    return fetch(url + '?ref=' + REPO.branch, { headers: h, cache: 'no-store' })
+    return fetch(url + '?ref=' + branch, { headers: h, cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (cur) {
         var remote = {};
         if (cur && cur.content) { try { remote = JSON.parse(decodeURIComponent(escape(atob(cur.content.replace(/\n/g, ''))))) || {}; } catch (e) { remote = {}; } }
-        var merged = Object.assign({}, remote, loadRates());
-        var payload = { message: 'update aihot ratings', content: btoa(unescape(encodeURIComponent(JSON.stringify(merged)))), branch: REPO.branch };
+        var merged = Object.assign({}, remote, obj);
+        var payload = { message: 'update aihot ratings', content: btoa(unescape(encodeURIComponent(JSON.stringify(merged)))), branch: branch };
         if (cur && cur.sha) payload.sha = cur.sha;
         return fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, h), body: JSON.stringify(payload) });
       })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return true; });
+  }
+
+  function pushRates() {
+    if (!token()) return Promise.resolve(false);
+    var local = loadRates();
+    // 1) 私有仓：隐私备份（必须成功）
+    return putJson(REPO.owner, REPO.repo, REPO.path, local, REPO.branch)
+      .then(function () {
+        // 2) 本仓公开镜像：只存 id→分数（无隐私），供每日构建按板块均分做「长期倾斜」。
+        //    令牌没勾这个仓也不影响：失败了静默跳过。
+        return putJson('kuangketongxue', 'ai-daily', 'data/aihot-ratings.json', local, 'main')
+          .catch(function () {});
+      })
+      .then(function () { return true; });
   }
   function scheduleSync($s) {
     if (!hasToken()) { if ($s) $s.textContent = '评分已存本机；配令牌后自动同步'; return; }
@@ -74,6 +94,7 @@
     }, 700);
   }
 
+  function impStars(v) { return v === '高' ? '★ ★ ★' : (v === '中' ? '★ ★' : '★'); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   function restoreOld() {
@@ -113,10 +134,23 @@
         byTheme[name].forEach(function (x) {
           var it = x.it;
           var li = document.createElement('li');
-          li.innerHTML = '<div class="ah-body">'
-            + '<a class="ah-title" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title)
-            + (it.importance ? '<span class="ah-imp ' + esc(it.importance) + '">' + esc(it.importance) + '</span>' : '') + '</a>'
-            + (it.brief ? '<p class="ah-brief">' + esc(it.brief) + '</p>' : '') + '</div><div class="ah-rate"></div>';
+          var imp = it.importance ? '<span class="ah-imp ' + esc(it.importance) + '">' + impStars(it.importance) + '</span>' : '';
+          var hasBody = !!it.junya_body;
+          /* 有橘鸦介绍：点标题先展开正文；没有：直接开原文（新窗口） */
+          var titleHtml = hasBody
+            ? '<a class="ah-title ah-toggle" href="javascript:void(0)">' + esc(it.title) + imp + '</a>'
+            : '<a class="ah-title" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title) + imp + '</a>';
+          li.innerHTML = '<div class="ah-body">' + titleHtml
+            + (it.brief ? '<p class="ah-brief">' + esc(it.brief) + '</p>' : '')
+            + (hasBody ? '<div class="ah-detail" hidden><p>' + esc(it.junya_body) + '</p>'
+                + '<a class="ah-src" href="' + esc(it.link) + '" target="_blank" rel="noopener">查看原文 ↗</a></div>' : '')
+            + '</div><div class="ah-rate"></div>';
+          if (hasBody) {
+            li.querySelector('.ah-toggle').addEventListener('click', function () {
+              var d = li.querySelector('.ah-detail');
+              if (d) d.hidden = !d.hidden;
+            });
+          }
           var rate = li.querySelector('.ah-rate');
           for (var k = 1; k <= 5; k++) {
             (function (score) {
