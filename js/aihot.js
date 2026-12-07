@@ -76,10 +76,18 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
+  function restoreOld() {
+    /* 汇总读不到 / 当天没有内容时，把被隐藏的外部日报放回来，别让首页空着 */
+    ['#today', '#overview-slot'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.style.setProperty('display', 'block', 'important');
+    });
+  }
+
   fetch('data/aihot.json?t=' + Date.now())
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
-      if (!d || !d.themes || !d.themes.length) return;
+      if (!d || !d.themes || !d.themes.length) { restoreOld(); return; }
       var rates = loadRates();
       var box = document.createElement('section');
       box.id = 'aihot';
@@ -139,11 +147,5 @@
       var anchor = document.querySelector('#today') || document.querySelector('main.wrap') || document.body;
       anchor.parentNode.insertBefore(box, anchor);
     })
-    .catch(function () {
-      /* aihot 读不到时，把被隐藏的外部日报放回来，别让首页空着 */
-      ['#today', '#overview-slot'].forEach(function (sel) {
-        var el = document.querySelector(sel);
-        if (el) el.style.setProperty('display', 'block', 'important');
-      });
-    });
+    .catch(function () { restoreOld(); });
 })();
