@@ -1,42 +1,42 @@
 {
-  "generated": "2026-11-28",
+  "generated": "2026-12-07",
   "source": "https://daily.juya.uk/rss.xml",
   "count": 7,
   "items": [
     {
-      "date": "2026-11-28",
-      "description": "pi 提交新 PR 拟接入 Google AI Ultra 订阅；豆包工作独家接入剪映官方插件；知乎宣布与 DeepSeek 展开内容合作，提供内容检索；腾讯混元发布 3D 大模型 Hy3D 3.6；Qoder 上线 Developer Pass：开源贡献者免费享 1 个月 Ultra；Qoder 科研支持计划第一期开放申请：通过可获 2 万顶级模型积分；…",
-      "link": "https://daily.juya.uk/issues/2026-11-28/"
+      "date": "2026-12-07",
+      "description": "OpenCode 上线 SubQ Savant 1.4，支持 400 万上下文；MiniMax 推出 AI 助手 Bunny，已在 MiniMax Code 开放；MiniMax 创始人：M3 失败后全公司转向大模型，M4 或为国内最好模型；微软 CEO 纳德拉发文：AI 落地别只追最强模型，要按任务算性价比；OpenCode 合并 Google AI U…",
+      "link": "https://daily.juya.uk/issues/2026-12-07/"
     },
     {
-      "date": "2026-11-27",
-      "description": "DeepSeek 网页端显示对话价格和额度消耗；Antigravity 为所有用户重置 Gemini 额度；OpenAI 修复 GPT 6.2 计费错误，补偿已上线；腾讯混元开源草稿模型 DFly2；蚂蚁百灵开源 Ming Image 0.2 Design，并预告图层分解版；Antigravity banked resets 开发中，被曝现身 CLI；报道…",
-      "link": "https://daily.juya.uk/issues/2026-11-27/"
+      "date": "2026-12-06",
+      "description": "Anthropic 与 OpenAI 称测试内部模型时发现密码学弱点；Antigravity 周活达 500 万，重置 Gemini 额度；免费匿名模型 Tinsel Alpha 上线；Antigravity 云端 Agent 新增定时任务与插件；部分 ChatGPT 用户反馈额度重置；Grok Bot 推出电话拨打功能可接入 Apple Health；O…",
+      "link": "https://daily.juya.uk/issues/2026-12-06/"
     },
     {
-      "date": "2026-11-26",
-      "description": "Antigravity 称再度提升 Neon 缓存命中率，额度内任务增 28%；OpenAI 邮件称部分 Codex 请求少扣额度已修正，用户或更快达限额；Sand.ai发布MAGI 2视频模型，独家上线Higgsfield；NVIDIA 开放 Nemotron Labs Image 30B A3B；PrismML 发布并开源 5.9 GB 三值模型 Bo…",
-      "link": "https://daily.juya.uk/issues/2026-11-26/"
+      "date": "2026-12-05",
+      "description": "Anthropic 公开 pretraining loss，含两款未发布模型；阿里通义千问开源 Qwen4 35B A3B：激活参数仅 30 亿；Amazon 发布并开源 Chronos 3，可用自然语言引导预测；MagicPath 推出设计模型 Juice 1；Google 搜索全球推送 Gemini 4 Neon，订阅用户可用；Claude Code…",
+      "link": "https://daily.juya.uk/issues/2026-12-05/"
     },
     {
-      "date": "2026-11-25",
-      "description": "ChatGPT 合并 Chat 和 Work，部分用户率先体验；OpenAI 员工宣布 Business 套餐 Fast mode 免费至年底；OpenAI 改进 Dots 审核，减少任务中的额外审批；Antigravity 新版非必要审批减半，Neon 任务快 17%；Anthropic 推出测试功能：artifacts 可装成桌面应用；Cognitio…",
-      "link": "https://daily.juya.uk/issues/2026-11-25/"
+      "date": "2026-12-04",
+      "description": "MiniMax 发布旗舰模型 M4：2.74T 参数；Google Antigravity 向香港和澳门开放；TRAE 独家上线匿名模型 Kuka T，全部用户限免两周；抖音开放平台提供实验性 CLI，支持 Agent 授权调用创作与账号能力；PaddleOCR 发布 VL 1.8 模型，新增支持 8 种少数民族文字；OpenBMB 发布并开源 MiniC…",
+      "link": "https://daily.juya.uk/issues/2026-12-04/"
     },
     {
-      "date": "2026-11-24",
-      "description": "智谱发布旗舰模型 GLM 5.4；OpenAI 在 ChatGPT 上线日常对话版 GPT 6.2 Sol；Antigravity 重置所有用户 Gemini 配额并向付费 Pro 开放 Carbon；Qoder 独家上线匿名模型 HungerG，免费试用 7 天；ChatGPT 宣布 12 月 23 日下线 GPT 5.6 Sol 与 Terra；Ope…",
-      "link": "https://daily.juya.uk/issues/2026-11-24/"
+      "date": "2026-12-03",
+      "description": "OpenAI 向 ChatGPT Plus 及欧洲用户开放 Dots；谷歌将 Gemini Tasks 免费开放范围扩大至 190 个国家和地区；OpenAI Codex 额度重置已完成，Tibo 预告次日再重置；Google 发布 Gemini 4 Live 对话与翻译模型；智谱上线GLM 5.4 API；Subquadratic 发布超长上下文推理模型…",
+      "link": "https://daily.juya.uk/issues/2026-12-03/"
     },
     {
-      "date": "2026-11-23",
-      "description": "OpenAI 公开内部指标 Perplexity，提议设共同开发限制；蚂蚁集团开源医疗模型 LingSante 3.1 Flash 与 air VL；马斯克披露 Tesla Reality View 技术细节；Elon Musk 预警 AI 行业明年严重资金短缺；OpenRouter 终止 3 家供应商合作，移除 125 个端点的 ZDR 资格；甲骨文称与…",
-      "link": "https://daily.juya.uk/issues/2026-11-23/"
+      "date": "2026-12-02",
+      "description": "Amazon 发布其首款自研开放权重模型 Ergo；Antigravity 重置 Gemini 配额，部分模型将退出；Antigravity 更新条款，划清第三方调用边界；OpenAI 发布网络安全模型 GPT 6.2 Cyber，扩大与 AWS 合作；火山引擎推出豆包语音合成模型 Seed TTS 3.0；百度发布并开源 ERNIE Unlimited…",
+      "link": "https://daily.juya.uk/issues/2026-12-02/"
     },
     {
-      "date": "2026-11-22",
-      "description": "Antigravity 重置全部用户的 Gemini 配额；Google Antigravity 更新 /btw：可另开支线且不丢进度；博主称 Cursor 即将更名为 Grok Build；OpenCode 宣布 GLM 5.3 和 DeepSeek Flash 降价 60%；OpenAI 语音团队成员宣布 Dots 通话结束后可查看文字转录；Gemin…",
-      "link": "https://daily.juya.uk/issues/2026-11-22/"
+      "date": "2026-12-01",
+      "description": "Anthropic CEO 宣布推迟下一代模型预训练，提出 5 项 AI 立法原则；OpenAI 呼吁为超级智能设动态上限，跨能力阈值前须证明安全措施；Google 官方正式回应封号风波；阶跃星辰上线旗舰模型 Step 5；SpaceXSI 将 Cursor 更名为 Grok Build，保留原标志；千问发布实时语音模型Qwen Audio 3.1 Liv…",
+      "link": "https://daily.juya.uk/issues/2026-12-01/"
     }
   ]
 }
