@@ -16,6 +16,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
+<style>
+/* 2026-12-07：AI 热点（AIHOT 经 AI 归类处理后）取代外部日报卡片作为首页主内容，
+   避免「AI 早报」和「AI 热点」两处讲同一批新闻。往期回顾(#recent)保留。 */
+#today, #overview-slot, #stale, #empty { display: none !important; }
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -35,7 +40,7 @@
   <div class="wrap hero-in">
     <p class="hero-kicker">AI Daily · 每天一期</p>
     <h1 class="hero-title">每日AI日报<span class="en">Read the whole AI day, in one page</span></h1>
-    <p class="hero-sub">把当天 AI 圈的事一次读完：先有一张整期卡，下面按板块列出全部要闻。<br class="br-wide">点进去看每条的正文和原始出处，喜欢哪条就收藏哪条。</p>
+    <p class="hero-sub">汇总 AIHOT 与橘鸦早报，按板块归类、合并重复，每条一句话讲清发生了什么。<br class="br-wide">右侧给每条打分，分数越高，以后这类越优先推给你。</p>
     <div class="hero-fav">
       <a class="hero-fav-link" href="archive.html">往期回顾（最近 7 期）</a>
       <a class="hero-fav-link" href="favorites.html">☆ 我的收藏夹</a>
