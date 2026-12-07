@@ -48,6 +48,14 @@ def norm(s):
     return re.sub(r"[\s\W_]+", "", (s or "").lower())
 
 
+def stable_id(link):
+    """链接 → 稳定的数字 id。
+    🔴 不能用内置 hash()：Python 每次进程 hash 种子随机，同一链接每期算出不同 id，
+    导致历史评分永远关联不上、板块倾斜形同虚设（2026-12-07 实测发现）。"""
+    import hashlib
+    return str(int(hashlib.md5((link or "").encode("utf-8")).hexdigest(), 16) % 10**10)
+
+
 def _is_today(pubdate, tz_hours=8):
     """RFC822 pubDate 是否等于「北京时间的今天」。解析不出来时返回 True（宁可多留不误杀）。"""
     try:
@@ -131,7 +139,41 @@ def collect_juya():
             title = re.sub(r"\s+", " ", title).replace("↗", "").strip()
             if title and link:
                 items.append({"title": title, "link": link, "desc": section, "src": "橘鸦早报"})
+    # 正文区（<hr> 之后）：每条新闻的「介绍」——点标题先给用户看这段，而不是直接跳原文
+    body_map = _juya_bodies(c)
+    for it2 in items:
+        b = body_map.get(norm(it2["title"]))
+        if b:
+            it2["junya_body"] = b
     return items, 0
+
+
+def _juya_bodies(content):
+    """从正文区提取 {规范化标题: 介绍文本}。
+    结构：<hr>\n<h2>板块</h2>\n<h3><a>标题</a> <code>#N</code></h3>\n<blockquote>摘要</blockquote><p>正文</p>…\n<hr>"""
+    out = {}
+    idx = content.find("<hr>")
+    if idx < 0:
+        return out
+    zone = content[idx:]
+    for seg in zone.split("<hr>"):
+        m = re.search(r"<h3[^>]*>(.*?)</h3>", seg, re.S)
+        if not m:
+            continue
+        raw_h = m.group(1)
+        title = re.sub(r"<[^>]+>", "", raw_h)
+        title = re.sub(r"#\d+", "", title).strip()
+        body_html = seg[m.end():]
+        # 去图片、去「相关链接」段与链接列表，只留摘要+正文
+        body_html = re.sub(r"<img[^>]*>", "", body_html)
+        body_html = re.sub(r"<ul>.*?</ul>", "", body_html, flags=re.S)
+        body_html = re.sub(r"<p[^>]*>\s*相关链接[：:]\s*</p>", "", body_html)
+        text = re.sub(r"<[^>]+>", "\u3000", body_html)
+        text = re.sub(r"[\u3000]{2,}", "\u3000", text)
+        text = re.sub(r"[ \t]+", " ", text).strip()
+        if title and text:
+            out[norm(title)] = text[:1200]
+    return out
 
 
 def collect():
@@ -193,6 +235,33 @@ def ai_process(raw_items):
         return None
 
 
+def theme_affinity():
+    """按历史评分给板块算均分，用于「长期往你打高分的主题倾斜」。
+    评分来源：本仓镜像 data/aihot-ratings.json（前端每次打分同步写入，{id:分数}）。
+    id 是链接哈希、跨期稳定，所以用上一期 aihot.json 的 id→板块映射算板块均分。
+    数据不足或没文件时返回 {}，不干预排序。"""
+    try:
+        prev = json.loads((DATA / "aihot.json").read_text(encoding="utf-8"))
+        id2theme = {}
+        for t in prev.get("themes") or []:
+            for it in t.get("items") or []:
+                if it.get("id"):
+                    id2theme[str(it["id"])] = t.get("name")
+        rates = json.loads((DATA / "aihot-ratings.json").read_text(encoding="utf-8"))
+        agg = {}
+        for k, v in (rates or {}).items():
+            try:
+                sc = float(v)
+            except (TypeError, ValueError):
+                continue
+            th = id2theme.get(str(k))
+            if th:
+                agg.setdefault(th, []).append(sc)
+        return {th: sum(x) / len(x) for th, x in agg.items() if x}
+    except Exception:
+        return {}
+
+
 def main():
     DATA.mkdir(parents=True, exist_ok=True)
     raw, dup = collect()
@@ -229,9 +298,11 @@ def main():
                             continue
                         src = pool[idx]
                         items.append({
-                            "id": str(abs(hash(src["link"])) % 10**10),
+                            "id": stable_id(src["link"]),
                             "title": src["title"], "link": src["link"],
                             "brief": it.get("brief", ""), "importance": it.get("importance", "中"),
+                            # 橘鸦有正文本期介绍的带上；前端点标题先展示这段，没有才跳原文
+                            "junya_body": src.get("junya_body", ""),
                         })
                     if items:
                         themes.append({"name": th.get("name", "未分类"), "items": items})
@@ -242,8 +313,14 @@ def main():
     if not themes:
         # 退化：不做 AI 时按原顺序分组，仍然只保留前 20 条，且 brief 用截断摘要
         themes = [{"name": "最新", "items": [
-            {"id": str(abs(hash(x["link"])) % 10**10), "title": x["title"], "link": x["link"],
+            {"id": stable_id(x["link"]), "title": x["title"], "link": x["link"],
              "brief": x["desc"][:60], "importance": "中"} for x in pool[:20]]}]
+
+    # 长期倾斜：按你历史打分的板块均分，高分的板块排前面（无数据时保持原序）
+    aff = theme_affinity()
+    if aff:
+        themes.sort(key=lambda t: -aff.get(t.get("name", ""), 0))
+        print("  板块偏好排序：" + " > ".join(t["name"] for t in themes), flush=True)
 
     out = {
         "generated": time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime()),
