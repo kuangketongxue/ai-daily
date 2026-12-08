@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>每日AI日报 · 一天一页，把 AI 圈的事读完</title>
 <meta name="description" content="每天汇总 AI 圈要闻：模型发布、开发生态、产品应用、行业动态。可按板块速览、全文检索，逐条收藏单条新闻，收藏自动同步到你的私有仓。">
-<meta name="theme-color" content="#061a33">
+<meta name="theme-color" content="#1a1917">
 <link rel="canonical" href="https://kuangketongxue.github.io/ai-daily/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="每日AI日报">
@@ -17,82 +17,264 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 <style>
-/* 2026-12-07：AI 热点（AIHOT 经 AI 归类处理后）取代外部日报卡片作为首页主内容，
-   避免「AI 早报」和「AI 热点」两处讲同一批新闻。往期回顾(#recent)保留。 */
-#today, #overview-slot, #stale, #empty { display: none !important; }
+/* ══════════════════════════════════════════════════════════════════════
+   首页版式（2026-12-08 重做）：照 daily.juya.uk 的骨架 —— 左边一条固定侧栏
+   （报头 / 今日·搜索·首页 / 月历 / 主题 / 订阅），右边一列正文
+   （最新一期一张卡 + 最近更新一列）。深浅两套变量只换颜色，不动结构。
+   ══════════════════════════════════════════════════════════════════════ */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --hd-bg:#1a1917; --hd-nav:#1e1d1b; --hd-soft:#242220;
+  --hd-text:#d6d3cc; --hd-muted:#9b978f; --hd-line:rgba(224,221,214,.10);
+  --hd-line2:rgba(224,221,214,.18); --hd-hover:rgba(224,221,214,.07);
+  --hd-accent:#e2936e; --hd-cal-empty:rgba(224,221,214,.25);
+}
+html[data-theme="light"],html:not([data-theme]){
+  color-scheme:light;
+  --hd-bg:#fdfcfa; --hd-nav:#fdfcfa; --hd-soft:#f7f6f3;
+  --hd-text:#37352f; --hd-muted:#6e6d6a; --hd-line:rgba(55,53,47,.09);
+  --hd-line2:rgba(55,53,47,.16); --hd-hover:rgba(55,53,47,.06);
+  --hd-accent:#b5532f; --hd-cal-empty:rgba(55,53,47,.25);
+}
+body.pg-home{
+  margin:0;background:var(--hd-bg);color:var(--hd-text);
+  font:16px/1.75 "Sarasa Gothic SC","更纱黑体 SC","Noto Sans CJK SC",
+       "Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100dvh;
+}
+body.pg-home a{color:inherit;text-decoration:none}
+body.pg-home .wrap{max-width:none;padding:0;margin:0}
+
+/* ── 侧栏 ── */
+.hd-side{
+  position:sticky;top:0;align-self:start;height:100dvh;overflow-y:auto;
+  display:flex;flex-direction:column;gap:20px;
+  padding:22px 18px 26px;border-right:1px solid var(--hd-line);
+  background:var(--hd-nav);scrollbar-width:thin;
+}
+.hd-side::-webkit-scrollbar{width:5px}
+.hd-side::-webkit-scrollbar-thumb{background:var(--hd-line2);border-radius:3px}
+.hd-brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.02em}
+.hd-brand i{font-style:normal;color:var(--hd-accent)}
+.hd-collapse{margin-left:auto;border:0;background:none;color:var(--hd-muted);cursor:pointer;
+  font-size:15px;line-height:1;padding:4px}
+.hd-collapse:hover{color:var(--hd-text)}
+.hd-nav{display:flex;flex-direction:column;gap:2px;margin:2px 0 0}
+.hd-nav a,.hd-nav button{
+  display:flex;align-items:center;gap:9px;width:100%;
+  font:inherit;font-size:14px;color:var(--hd-muted);text-align:left;
+  background:none;border:0;cursor:pointer;
+  padding:7px 8px;border-radius:8px;transition:.15s}
+.hd-nav a:hover,.hd-nav button:hover{background:var(--hd-hover);color:var(--hd-text)}
+.hd-nav .is-on{color:var(--hd-text);font-weight:600;background:var(--hd-hover)}
+.hd-nav svg{flex:0 0 16px;opacity:.8}
+
+/* ── 月历 ── */
+.hd-cal{border-top:1px solid var(--hd-line);padding-top:16px}
+.hd-cal-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.hd-cal-title{flex:1;font-size:13px;font-weight:600;letter-spacing:.02em}
+.hd-cal-btn{width:24px;height:24px;border:0;background:none;color:var(--hd-muted);
+  cursor:pointer;border-radius:6px;font-size:13px;line-height:1}
+.hd-cal-btn:hover{background:var(--hd-hover);color:var(--hd-text)}
+.hd-cal-dow,.hd-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.hd-cal-dow span{font-size:10.5px;color:var(--hd-muted);text-align:center;padding:3px 0;line-height:1}
+.hd-cal-grid{border-top:1px solid var(--hd-line);padding-top:4px}
+.hd-cal-grid b{display:block;font-size:11.5px;font-weight:400;text-align:center;
+  line-height:22px;height:22px;border-radius:6px;color:var(--hd-cal-empty);
+  font-variant-numeric:tabular-nums}
+/* 有日报的日子只把字压实，不给底色 —— 连着几天都有的话，一排色块会看成条纹 */
+.hd-cal-grid a{display:block;font-size:11.5px;text-align:center;line-height:22px;height:22px;
+  border-radius:6px;color:var(--hd-text);font-weight:600;
+  font-variant-numeric:tabular-nums;transition:.15s}
+.hd-cal-grid a:hover{background:var(--hd-hover)}
+/* 最新一期那一天：实心块，一眼能认出「在看的是哪一期」 */
+.hd-cal-grid a.today{background:var(--hd-text);color:var(--hd-bg);font-weight:700}
+.hd-cal-grid a.today:hover{background:var(--hd-text);opacity:.9}
+
+/* ── 侧栏底部 ── */
+.hd-side-foot{margin-top:auto;display:flex;flex-direction:column;gap:2px;
+  border-top:1px solid var(--hd-line);padding-top:14px}
+.hd-side-foot a,.hd-side-foot button{display:flex;align-items:center;gap:9px;
+  font:inherit;font-size:13px;color:var(--hd-muted);background:none;border:0;
+  text-align:left;cursor:pointer;padding:6px 8px;border-radius:8px}
+.hd-side-foot a:hover,.hd-side-foot button:hover{background:var(--hd-hover);color:var(--hd-text)}
+.hd-theme{display:flex;gap:4px;padding:4px 8px 10px}
+.hd-theme button{flex:1;font:inherit;font-size:11.5px;padding:5px 0;border-radius:6px;
+  border:1px solid var(--hd-line);background:none;color:var(--hd-muted);cursor:pointer}
+.hd-theme button[aria-pressed="true"]{color:var(--hd-text);border-color:var(--hd-line2);
+  background:var(--hd-hover);font-weight:600}
+.hd-cloud{font-size:11.5px}
+.hd-cloud .cloud-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;
+  border-radius:8px;color:var(--hd-muted)}
+.hd-cloud .cloud-dot{width:6px;height:6px;border-radius:50%;background:var(--hd-muted);flex:0 0 6px}
+.hd-cloud .cloud-bar.is-ok .cloud-dot{background:#5aa77a}
+.hd-cloud .cloud-bar.is-bad .cloud-dot{background:#c4633f}
+.hd-cloud .cloud-link{margin-left:auto;color:var(--hd-accent);white-space:nowrap}
+
+/* ── 正文列 ── */
+.hd-main{min-width:0;padding:40px 32px 72px;display:flex;justify-content:center}
+.hd-col{width:100%;max-width:720px}
+.hd-site{font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-.01em;margin:0 0 26px}
+.hd-label{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--hd-muted);
+  display:flex;align-items:center;gap:8px;margin:0 0 8px}
+
+.hd-latest{display:block;background:var(--hd-soft);border-radius:20px;
+  padding:18px 20px 16px;margin:0 0 30px;transition:.15s}
+.hd-latest:hover{background:var(--hd-hover)}
+.hd-latest-t{font-size:17px;font-weight:700;line-height:1.4;margin:0 0 6px}
+.hd-latest-s{font-size:14px;line-height:1.75;color:var(--hd-muted);margin:0;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hd-latest-more{margin-top:10px;font-size:13px;color:var(--hd-accent);font-weight:600}
+
+.hd-up{font-size:15px;font-weight:700;margin:0 0 10px}
+.hd-list{display:flex;flex-direction:column}
+.hd-item{display:flex;align-items:baseline;gap:16px;padding:11px 2px;
+  border-bottom:1px solid var(--hd-line);transition:.15s}
+.hd-item:hover{background:var(--hd-hover)}
+.hd-item .n{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd-item .d{flex:0 0 auto;font-size:13px;color:var(--hd-muted);
+  font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.hd-all{display:inline-block;margin-top:14px;font-size:13px;color:var(--hd-accent);font-weight:600}
+.hd-note{margin-top:34px;font-size:12px;line-height:1.9;color:var(--hd-muted)}
+.hd-note a{color:var(--hd-accent)}
+.hd-loading,.hd-empty{font-size:14px;color:var(--hd-muted);padding:24px 0}
+.hd-stale{margin:0 0 16px;padding:10px 14px;border-radius:10px;font-size:13px;
+  background:var(--hd-soft);border-left:2px solid var(--hd-accent);color:var(--hd-text)}
+
+/* 原来的板块速览接在「最近更新」下面：能力不丢，只是不再顶在第一屏 */
+#overview-slot{margin-top:34px}
+#overview-slot .ov{margin:0;background:none;border:0;border-radius:0;padding:0}
+#overview-slot .ov-title{margin:0 0 10px;font-size:15px;font-weight:700;
+  color:var(--hd-text);letter-spacing:0}
+#overview-slot .ov-group{margin:0 0 18px}
+#overview-slot .ov-group-title{font-size:12px;font-weight:600;letter-spacing:.06em;
+  color:var(--hd-muted);margin:0 0 6px;gap:8px}
+#overview-slot .ov-n{font-size:11px;color:var(--hd-muted);background:var(--hd-soft);padding:1px 7px}
+#overview-slot .ov-list{display:block;list-style:none;margin:0;padding:0;gap:0}
+#overview-slot .ov-item{padding:6px 0;font-size:13.5px;line-height:1.7;border-bottom:1px solid var(--hd-line)}
+#overview-slot .ov-item:before{display:none}
+#overview-slot .ov-item a{color:var(--hd-text)}
+#overview-slot .ov-src{color:var(--hd-accent);margin-left:4px}
+
+@media (max-width:900px){
+  body.pg-home{display:block}
+  .hd-side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--hd-line);
+    padding:14px 16px}
+  .hd-nav{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .hd-nav a,.hd-nav button{width:auto;padding:6px 10px}
+  .hd-cal{display:none}
+  .hd-main{padding:24px 16px 56px}
+  .hd-site{font-size:22px}
+  .hd-item .n{font-size:13.5px}
+}
 </style>
+<script>
+/* 主题：auto（跟系统）/ light / dark。只改 <html data-theme>，不碰结构。
+   head 里同步执行，避免刷新时先白闪一下。 */
+(function(){
+  try{
+    var t = localStorage.getItem('aidaily_theme') || 'auto';
+    var dark = t === 'dark' || (t === 'auto' && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme-pref', t);
+  }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+})();
+</script>
 </head>
-<body>
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="index.html">每日<span class="dot">AI</span>日报</a>
-    <nav class="nav" aria-label="主导航">
-      <a class="is-on" href="index.html">今日</a>
-      <a href="archive.html">往期回顾</a>
-      <a href="favorites.html">☆ 收藏夹</a>
-      <a href="sync.html">同步设置</a>
-    </nav>
-    <div id="cloud-slot"></div>
-  </div>
-</header>
+<body class="pg-home">
 
-<section class="hero">
-  <div class="wrap hero-in">
-    <p class="hero-kicker">AI Daily · 每天一期</p>
-    <h1 class="hero-title">每日AI日报<span class="en">Read the whole AI day, in one page</span></h1>
-    <p class="hero-sub">汇总 AIHOT 与橘鸦早报，按板块归类、合并重复，每条一句话讲清发生了什么。<br class="br-wide">右侧给每条打分，分数越高，以后这类越优先推给你。</p>
-    <div class="hero-fav">
-      <a class="hero-fav-link" href="archive.html">往期回顾（最近 7 期）</a>
-      <a class="hero-fav-link" href="favorites.html">☆ 我的收藏夹</a>
-    </div>
-  </div>
-</section>
-
-<main class="wrap">
-  <div class="loading" id="loading" role="status">正在读取今天的日报<span class="dots"></span></div>
-  <noscript><style>#loading{display:none}</style><p class="empty">本站需要启用 JavaScript 才能读取日报。</p></noscript>
-  <div class="stale" id="stale" hidden></div>
-
-  <article class="today" id="today" hidden>
-    <div class="today-meta">
-      <span class="issue-date" id="t-date"></span>
-      <span class="issue-sep" aria-hidden="true"></span>
-      <span id="t-count">正在统计</span>
-    </div>
-    <h2 class="today-title" id="t-title"></h2>
-    <p class="today-oneliner" id="t-oneliner"></p>
-    <div class="today-tags" id="t-tags"></div>
-    <div class="today-actions">
-      <a class="read-btn" id="t-link" href="article.html">阅读全文<span class="go" aria-hidden="true">→</span></a>
-    </div>
-  </article>
-
-  <div class="empty" id="empty" hidden>
-    <p class="big" aria-hidden="true">☁</p>
-    <p>暂时读不到日报，源站可能还没更新或网络不稳。</p>
-    <p class="empty-hint">稍后刷新重试；<a href="archive.html">到往期回顾</a>看最近 7 期。</p>
+<aside class="hd-side">
+  <div class="hd-brand">
+    <a href="index.html">每日<i>AI</i>日报</a>
+    <button class="hd-collapse" id="sideCollapse" type="button" aria-label="收起侧栏" title="收起侧栏">▤</button>
   </div>
 
-  <div id="overview-slot"></div>
+  <nav class="hd-nav" aria-label="主导航">
+    <a class="is-on" href="index.html">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 12.5h12M4 9.5l3-3.2 2.2 2.1L13 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      今日
+    </a>
+    <button type="button" id="sideSearch">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      搜索往期内容
+    </button>
+    <a href="index.html">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 7.4 8 2.8l5.5 4.6M4 6.6V13h8V6.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      首页
+    </a>
+  </nav>
 
-  <section class="recent" id="recent" hidden aria-labelledby="recent-heading">
-    <div class="recent-head">
-      <h2 class="recent-title" id="recent-heading">最近往期</h2>
-      <a class="recent-all" id="recent-all" href="archive.html">查看全部 →</a>
+  <div class="hd-cal" id="calBox" hidden>
+    <div class="hd-cal-head">
+      <span class="hd-cal-title" id="calTitle">—</span>
+      <button class="hd-cal-btn" id="calPrev" type="button" aria-label="上个月">‹</button>
+      <button class="hd-cal-btn" id="calNext" type="button" aria-label="下个月">›</button>
     </div>
-    <div class="recent-list" id="recent-list"></div>
-    <p class="recent-note">只列最近 7 期。更早的某一天若你收藏过，仍可从收藏夹按日期打开。</p>
-  </section>
+    <div class="hd-cal-dow" aria-hidden="true">
+      <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+    </div>
+    <div class="hd-cal-grid" id="calGrid"></div>
+  </div>
 
-  <p class="desc-note">内容来自 <a href="https://daily.juya.uk/" target="_blank" rel="noopener noreferrer">橘鸦AI早报</a>，本站仅作阅读与检索，每期均标注原文出处；内容由 AI 辅助生成，请以原始信息出处和官方信息为准。</p>
+  <div class="hd-side-foot">
+    <a href="archive.html">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      往期回顾
+    </a>
+    <a href="favorites.html">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.6l1.7 3.5 3.8.5-2.8 2.6.7 3.8L8 11.3l-3.4 1.7.7-3.8L2.5 6.6l3.8-.5L8 2.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      收藏夹
+    </a>
+    <a href="https://daily.juya.uk/rss.xml" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="4.4" cy="11.6" r="1.4" fill="currentColor"/><path d="M3 7.2a5.8 5.8 0 0 1 5.8 5.8M3 3.4A9.6 9.6 0 0 1 12.6 13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      订阅 RSS
+    </a>
+    <div class="hd-theme" role="group" aria-label="主题">
+      <button type="button" data-theme-set="auto">自动</button>
+      <button type="button" data-theme-set="light">亮色</button>
+      <button type="button" data-theme-set="dark">暗色</button>
+    </div>
+    <div class="hd-cloud"><div id="cloud-slot"></div></div>
+  </div>
+</aside>
+
+<main class="hd-main">
+  <div class="hd-col">
+    <h1 class="hd-site">每日AI日报</h1>
+
+    <div class="hd-loading" id="loading" role="status">正在读取本期日报<span class="dots"></span></div>
+    <noscript><p class="hd-empty">本站需要启用 JavaScript 才能读取日报。</p></noscript>
+    <div class="hd-stale" id="stale" hidden></div>
+
+    <p class="hd-label" id="latestLabel" hidden>最新一期</p>
+
+    <a class="hd-latest" id="today" href="article.html" hidden>
+      <h2 class="hd-latest-t" id="t-title">—</h2>
+      <p class="hd-latest-s" id="t-oneliner"></p>
+      <div class="hd-latest-more">阅读全文 →</div>
+    </a>
+
+    <div class="hd-empty" id="empty" hidden>
+      <p>暂时读不到日报，源站可能还没更新或网络不稳。</p>
+      <p class="hd-note">稍后刷新重试；也可以 <a href="archive.html">去往期回顾</a>。</p>
+    </div>
+
+    <section id="recent" hidden aria-labelledby="recent-heading">
+      <h2 class="hd-up" id="recent-heading">最近更新</h2>
+      <div class="hd-list" id="recent-list"></div>
+      <a class="hd-all" id="recent-all" href="archive.html">查看全部归档 →</a>
+    </section>
+
+    <div id="overview-slot"></div>
+
+    <p class="hd-note">内容来自
+      <a href="https://daily.juya.uk/" target="_blank" rel="noopener noreferrer">橘鸦AI早报</a>，
+      本站只做阅读与检索，每期标注原文出处；资讯由 AI 辅助生成，可能出错，请以原始出处为准。
+    </p>
+  </div>
 </main>
-
-<footer class="foot">
-  <div class="wrap foot-row">
-    <p>现场读取源站 RSS 与单期全文 · 不镜像正文 · 收藏可同步到你的 GitHub 私有仓</p>
-    <p class="credit"><a href="sync.html">同步设置</a> · <a href="https://daily.juya.uk/" target="_blank" rel="noopener noreferrer">原站 ↗</a></p>
-  </div>
-</footer>
 
 <script src="data/dates.js"></script>
 <script src="js/cloud-favorites.js"></script>
@@ -109,76 +291,140 @@
 
   if (FavUI) FavUI.mountStatusBar($('cloud-slot'));
 
+  /* ── 主题 ── */
+  function applyTheme(p) {
+    var dark = p === 'dark' || (p === 'auto' && window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme-pref', p);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === p ? 'true' : 'false');
+    });
+  }
+  var pref = 'auto';
+  try { pref = localStorage.getItem('aidaily_theme') || 'auto'; } catch (e) {}
+  applyTheme(pref);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'), function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-theme-set');
+      try { localStorage.setItem('aidaily_theme', v); } catch (e) {}
+      applyTheme(v);
+    });
+  });
+
+  /* 搜索：站内检索在 archive.html，这颗按钮直接跳过去 */
+  $('sideSearch').addEventListener('click', function () {
+    location.href = 'archive.html';
+  });
+  /* 收起侧栏：窄屏手动开关 */
+  $('sideCollapse').addEventListener('click', function () {
+    var side = document.querySelector('.hd-side');
+    var off = side.classList.toggle('is-tight');
+    side.style.width = off ? '56px' : '';
+    document.body.style.gridTemplateColumns = off ? '56px minmax(0,1fr)' : '';
+  });
+
+  /* ── 月历：只有「真的有日报」的日子可以点 ── */
+  var CAL = { y: 0, m: 0, set: {}, latest: '' };
+  function calRender() {
+    var grid = $('calGrid');
+    if (!grid) return;
+    $('calBox').hidden = false;
+    $('calTitle').textContent = CAL.y + ' 年 ' + (CAL.m + 1) + ' 月';
+    var first = new Date(CAL.y, CAL.m, 1);
+    var lead = (first.getDay() + 6) % 7;               /* 周一为第一列 */
+    var days = new Date(CAL.y, CAL.m + 1, 0).getDate();
+    var html = '', i;
+    for (i = 0; i < lead; i++) html += '<b aria-hidden="true"></b>';
+    for (i = 1; i <= days; i++) {
+      var ds = CAL.y + '-' + ('0' + (CAL.m + 1)).slice(-2) + '-' + ('0' + i).slice(-2);
+      if (CAL.set[ds]) {
+        html += '<a href="article.html?d=' + encodeURIComponent(ds) + '"' +
+          (ds === CAL.latest ? ' class="today"' : '') + ' title="AI 早报 ' + ds + '">' + i + '</a>';
+      } else {
+        html += '<b>' + i + '</b>';
+      }
+    }
+    grid.innerHTML = html;
+  }
+  $('calPrev').addEventListener('click', function () {
+    CAL.m--; if (CAL.m < 0) { CAL.m = 11; CAL.y--; } calRender();
+  });
+  $('calNext').addEventListener('click', function () {
+    CAL.m++; if (CAL.m > 11) { CAL.m = 0; CAL.y++; } calRender();
+  });
+
   function show(id) {
     $('loading').hidden = true;
-    $(id).hidden = false;
+    var el = $(id); if (el) el.hidden = false;
   }
 
   function paint(list) {
-    // 每次重绘先清掉上一轮的过期提示：首屏用本地轻量索引可能只有旧一期，
-    // 会显示「今天还没生成」。后台 RSS 校正到新一期后 onUpdate 会二次重绘，
-    // 此时若不清除，就会出现「提示说没生成、正文却是今天」的自相矛盾
-    // （2026-11-27 实撞）。判定为旧期时下方会重新显示，无需担心误清。
+    /* 每次重绘先清过期提示：首屏只有本地索引时可能判成「今天没有」，
+       后台 RSS 校正后要能撤掉，不然正文是新的、头上还挂着旧判断。 */
     $('stale').hidden = true;
     $('stale').textContent = '';
     if (!list.length) { show('empty'); return; }
-    var latest = list[0];
 
-    $('t-date').textContent = latest.date;
+    var latest = list[0];
+    var today = D.beijingToday();
+
     $('t-title').textContent = 'AI 早报 ' + latest.date;
     $('t-oneliner').textContent = latest.description || '正在读取本期正文…';
-    $('t-link').href = 'article.html?d=' + encodeURIComponent(latest.date);
+    $('today').href = 'article.html?d=' + encodeURIComponent(latest.date);
+    $('latestLabel').hidden = false;
 
-    // 不能把旧一期冒充成今天的
-    var today = D.beijingToday();
+    /* 🔴 一期的名字是「生成日」，内容覆盖前一天。所以不许把最新一期喊成「今日」：
+       不是今天生成的，就直说这是哪一期。 */
     if (latest.date !== today) {
-      $('stale').textContent = '今天（' + today + '）的日报还没生成，下面这期是 ' + latest.date + ' 的。';
+      $('stale').textContent = '今天（' + today + '）这一期还没生成，下面是 ' + latest.date + ' 那一期。';
       $('stale').hidden = false;
     }
+
+    /* 月历：把有日报的日子标出来，默认停在最新一期那个月 */
+    CAL.set = {};
+    CAL.latest = latest.date;
+    list.forEach(function (it) { if (it && it.date) CAL.set[it.date] = 1; });
+    var ym = latest.date.split('-');
+    CAL.y = parseInt(ym[0], 10);
+    CAL.m = parseInt(ym[1], 10) - 1;
+    calRender();
+
     show('today');
     renderRecent(list.slice(1), list.length);
 
     return D.issue(latest.date).then(function (iss) {
-      var tags = $('t-tags');
-      tags.textContent = '';
-      for (var i = 0; i < iss.sections.length; i++) {
-        var s = document.createElement('span');
-        s.className = 'tag';
-        s.textContent = iss.sections[i].name;
-        tags.appendChild(s);
-      }
-      $('t-count').textContent = M.itemCount(iss) + ' 条新闻 · ' + iss.sections.length + ' 个板块';
       $('overview-slot').innerHTML = M.renderOverview(iss);
     }).catch(function () {
-      $('t-count').textContent = '全文暂时读不到，速览未显示';
+      $('overview-slot').innerHTML =
+        '<p class="hd-note">本期的板块速览暂时读不到，可以直接看全文。</p>';
     });
   }
 
-  // 源站若有更新的一期，recentFast 会回调这里重绘（首屏已经用本地轻量索引先出来了）
   D.onUpdate = function (fresh) { paint(fresh); };
-
   D.recentFast().then(paint).catch(function () {
     $('loading').textContent = '日报读取失败，请检查网络后刷新重试。';
   });
 
+  /* 最近更新：一行一期，左边名字、右边日期（照 juya 的排法） */
   function renderRecent(past, total) {
     if (!past.length) return;
     var box = $('recent-list');
     box.textContent = '';
     past.forEach(function (p) {
       var a = document.createElement('a');
-      a.className = 'recent-item';
+      a.className = 'hd-item';
       a.href = 'article.html?d=' + encodeURIComponent(p.date);
-      var d = document.createElement('span');
-      d.className = 'recent-date';
-      d.textContent = p.date.slice(5);
       var n = document.createElement('span');
-      n.className = 'recent-name';
-      n.textContent = p.description || ('AI 早报 ' + p.date);
-      a.append(d, n);
+      n.className = 'n';
+      n.textContent = 'AI 早报 ' + p.date;
+      var d = document.createElement('span');
+      d.className = 'd';
+      d.textContent = p.date;
+      a.append(n, d);
       box.appendChild(a);
     });
-    $('recent-all').textContent = '查看全部 ' + total + ' 期 →';
+    $('recent-all').textContent = '查看全部归档 →';
     $('recent').hidden = false;
   }
 })();

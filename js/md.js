@@ -227,7 +227,10 @@
   function renderOverview(issue, opts) {
     var o = opts || {};
     if (!issue.overview.length) return '';
-    var html = '<section class="ov" id="overview"><h2 class="ov-title">今日速览</h2>';
+    /* 2026-12-08：原来写死「今日速览」，但一期的名字是生成日、内容覆盖前一天，
+       昨天那期挂上「今日」就是撒谎。改成「本期速览 · <日期>」，说清是哪一期。 */
+    var html = '<section class="ov" id="overview"><h2 class="ov-title">本期速览'
+      + (issue.date ? ' · ' + esc(issue.date) : '') + '</h2>';
     for (var i = 0; i < issue.overview.length; i++) {
       var g = issue.overview[i];
       if (!g.items.length) continue;
