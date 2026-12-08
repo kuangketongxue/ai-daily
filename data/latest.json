@@ -1,8 +1,13 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "source": "https://daily.juya.uk/rss.xml",
   "count": 7,
   "items": [
+    {
+      "date": "2026-12-08",
+      "description": "阿里发布 HappyWan：单次 45 秒、支持 70 个参考；Qoder 限时免费开放 MiniMax M4，每日提供免费额度；OpenAI 等公司发起 Interoperable Context 工作组；Vidu AI 团队发布并开源 Vidu S3 模型；Cohere 发布并开源语音识别模型 Transcribe 2；Mistral 发布并开源 Mi…",
+      "link": "https://daily.juya.uk/issues/2026-12-08/"
+    },
     {
       "date": "2026-12-07",
       "description": "OpenCode 上线 SubQ Savant 1.4，支持 400 万上下文；MiniMax 推出 AI 助手 Bunny，已在 MiniMax Code 开放；MiniMax 创始人：M3 失败后全公司转向大模型，M4 或为国内最好模型；微软 CEO 纳德拉发文：AI 落地别只追最强模型，要按任务算性价比；OpenCode 合并 Google AI U…",
@@ -32,11 +37,6 @@
       "date": "2026-12-02",
       "description": "Amazon 发布其首款自研开放权重模型 Ergo；Antigravity 重置 Gemini 配额，部分模型将退出；Antigravity 更新条款，划清第三方调用边界；OpenAI 发布网络安全模型 GPT 6.2 Cyber，扩大与 AWS 合作；火山引擎推出豆包语音合成模型 Seed TTS 3.0；百度发布并开源 ERNIE Unlimited…",
       "link": "https://daily.juya.uk/issues/2026-12-02/"
-    },
-    {
-      "date": "2026-12-01",
-      "description": "Anthropic CEO 宣布推迟下一代模型预训练，提出 5 项 AI 立法原则；OpenAI 呼吁为超级智能设动态上限，跨能力阈值前须证明安全措施；Google 官方正式回应封号风波；阶跃星辰上线旗舰模型 Step 5；SpaceXSI 将 Cursor 更名为 Grok Build，保留原标志；千问发布实时语音模型Qwen Audio 3.1 Liv…",
-      "link": "https://daily.juya.uk/issues/2026-12-01/"
     }
   ]
 }
