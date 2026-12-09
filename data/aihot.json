@@ -1,66 +1,18 @@
 {
- "generated": "2026-12-09T11:10:26.000Z",
+ "generated": "2026-12-09T17:49:47.000Z",
  "source": "AIHOT + 橘鸦早报（AI 汇总归类）",
- "count": 33,
+ "count": 4,
  "themes": [
   {
    "name": "开发生态",
    "items": [
     {
-     "id": "2137813524",
-     "title": "MiniMax 发布 MiniMax Code 技术报告并开源核心代码",
-     "link": "https://mp.weixin.qq.com/s/0L9RHlKzCfA6CMpDa7LLLw",
-     "brief": "MiniMax 发布 Agent 产品 Code，开源核心代码并显著降低 Token 消耗成本。",
-     "importance": "高",
-     "junya_body": "MiniMax　 发布 　MiniMax Code　 技术报告，并以 　MIT　 协议开源核心代码。　MiniMax　 称，在使用同一模型的盲测中，该工具与 　Claude Code　 得分接近，　token　 消耗和加权成本均降低超一半。　\n　MiniMax　 发布 　MiniMax Code　 技术报告，并以 　MIT　 协议开源核心代码。该编码 　agent　 支持终端、　CLI　、　TypeScript　 和 　Python SDK　，以及通过 　ACP　 接入编辑器；减少上下文开销等效率优化机制已上线。　MiniMax　 称，在使用同一底层模型和统一自动判分器的 　230　 项任务盲测中，　MiniMax Code　 得分为 　57.59%　，与最高分 　Claude Code　 的 　58.18%　 在统计上无显著差异；相比 　Claude Code　，单任务 　token　 消耗减少 　57.1%　，加权成本降低 　55.1%　。"
-    },
-    {
-     "id": "3694521714",
-     "title": "OpenAI 为 Codex 推出 Capture 插件，可录制并剪辑视频",
-     "link": "https://help.openai.com/en/articles/20001731-capturing-screenshots-and-videos-in-codex",
-     "brief": "OpenAI 为 Codex 推出 Capture 插件，支持录制并自动剪辑视频内容。",
-     "importance": "中",
-     "junya_body": "OpenAI　 为 　Codex　 推出 　Capture　 插件。用户只要用自然语言描述想展示的内容，　Codex　 就能自动操作应用，完成录屏、剪辑并生成演示视频或前后对比截图，让代码审核者不必运行应用就能看到界面和交互变化。　\n　OpenAI　 为 　Codex　 推出 　Capture　 插件，用户可用自然语言让 　Codex　 操作应用、录制并剪辑演示视频，或生成截图及修改前后的对比图，用于展示代码变更。　\n　有权限的用户可在 　ChatGPT　 桌面应用中安装，企业工作区需管理员开放插件访问。　\n　素材可附到 　GitHub pull request　 或 　GitLab merge request　，供审核者查看。　\n　智东西　拆解称，录制工具 　Cirro　 支持 　macOS　、　Windows　 和 　Linux　，　Linux　 暂不支持原生 　Wayland　 录屏。"
-    },
-    {
-     "id": "4823353565",
-     "title": "Anthropic 员工演示 Claude artifact 连接应用的使用方式与权限控制",
-     "link": "https://aihot.news/items/mrq0eibgqalokxhfren2xxklk",
-     "brief": "Anthropic 员工演示 Claude artifact 连接外部应用的功能及权限控制机制。",
+     "id": "4197784846",
+     "title": "Perplexity 支持在一个 Project 中添加多个 Teammates 协作",
+     "link": "https://aihot.news/items/bowfguwxcjfa0fi8p8gtyk86x",
+     "brief": "Perplexity 升级多智能体协作功能，支持多 Teammates 分工处理项目。",
      "importance": "中",
      "junya_body": ""
-    },
-    {
-     "id": "2334374898",
-     "title": "TRAE 中国版为新用户提供 MiniMax-M4 限免",
-     "link": "https://mp.weixin.qq.com/s/IJYbFUa6Kei1rbB87gfUMQ",
-     "brief": "TRAE 中国版针对新用户提供 MiniMax-M4 模型限时免费使用权益。",
-     "importance": "低",
-     "junya_body": "TRAE　 宣布面向中国版新用户提供 　MiniMax-M4　 限免活动加场 　7 天　。　12 月 9 日至 15 日　，新注册 　TRAE　 中国版账号的用户登录其桌面端，即可在限额内免费使用该模型。　\n　TRAE　 宣布为中国版的新用户 　MiniMax-M4　 限免活动加场 　7 天　。　\n　活动从 　12 月 9 日 0 点　持续至 　15 日 23:59　，期间新注册 　TRAE 中国版　账号的用户可以参与。　\n　符合条件的用户登录 　TRAE 中国版　桌面端后，可在活动限额内免费使用 　MiniMax-M4　。"
-    },
-    {
-     "id": "5483487201",
-     "title": "Command Code 上线匿名模型 Crux-Alpha",
-     "link": "https://x.com/CommandCodeAI/status/2130329522214187352",
-     "brief": "Command Code 平台上线匿名模型 Crux-Alpha，供开发者进行对比测试。",
-     "importance": "低",
-     "junya_body": "Command Code　 上线匿名模型 　Crux-Alpha　，订阅用户可在 　Command Code　 中免费使用，同时向 　MOAT　 会员免费开放。该模型支持 　100 万　 　token　 上下文和　多模态　能力，主打长周期编程及商业任务；有观点认为该模型来自　字节跳动　。　\n　Command Code　 团队推出匿名模型 　Crux-Alpha　，订阅用户可在 　Command Code　 中免费使用，同时向 　MOAT　 会员免费开放，后者可通过 　API　 在外部工具或程序中调用。　\n　该模型属于新的模型系列，支持 　100 万 token　 上下文和多模态，主打长周期编程及业务任务。有观点认为该模型来自　字节跳动　。"
-    },
-    {
-     "id": "3591741489",
-     "title": "OpenCode Go 和 Go Plus 推出多月订阅优惠",
-     "link": "https://x.com/alan__rice/status/2130157379740377522",
-     "brief": "OpenCode Go 系列推出多月订阅优惠方案，降低长期开发使用成本。",
-     "importance": "低",
-     "junya_body": "OpenCode　 为 　Go　 和 　Go Plus　 订阅方案推出优惠定价，订阅 　3 个月　、　6 个月　 或 　12 个月　 可享不同折扣，其中订阅 　12 个月　 享 　9 折　。按月订阅的价格保持不变。　\n　OpenCode　 开发人员 　Alan Rice　 表示，　OpenCode　 的 　Go　 和 　Go Plus　 订阅方案现提供多月优惠。　\n　订阅 　3　 个月享 　95　 折，订阅 　6　 个月享 　92.5　 折，订阅 　12　 个月享 　9　 折。　\n　按月订阅的价格保持不变。"
-    },
-    {
-     "id": "2162717726",
-     "title": "ChatGPT 学习及开发者文档新增简体中文",
-     "link": "https://developers.openai.com",
-     "brief": "ChatGPT 学习及开发者文档正式支持简体中文，降低国内开发门槛。",
-     "importance": "中",
-     "junya_body": "OpenAI Codex　 亚太区负责人 　Derrick Choi　 表示，　ChatGPT　 学习网站和 　OpenAI　 开发者网站的文档现已新增　简体中文、繁体中文、韩语和日语　支持。　\n　OpenAI Codex　 亚太区负责人 　Derrick Choi　 表示，　ChatGPT　 学习网站和 　OpenAI　 开发者网站的文档新增多种亚洲语言支持，包括　简体中文、繁体中文、韩语和日语　。　\n　Derrick Choi　 发布的配图显示，　ChatGPT　 网站的设置菜单中列出了这些语言选项。"
     }
    ]
   },
@@ -68,51 +20,19 @@
    "name": "产品应用",
    "items": [
     {
-     "id": "2969299512",
-     "title": "Nano Banana 3 开始在 Google Pics 推出",
-     "link": "https://aihot.news/items/sr8negro0jb9ce56he6n94fst",
-     "brief": "Nano Banana 3 登陆 Google Pics，新增图层拆分、物体替换及混合创意功能。",
+     "id": "9280283403",
+     "title": "Google 宣布 Gemini agent for business 今日起全球推出",
+     "link": "https://aihot.news/items/c7mjld28rsiewm5w08u7v9nss",
+     "brief": "Google 面向全球推出 Gemini 商业智能体，深度整合 Workspace 工具。",
      "importance": "高",
      "junya_body": ""
     },
     {
-     "id": "5925773288",
-     "title": "Google DeepMind 的 Nano Banana 3 上线 Krea 平台",
-     "link": "https://aihot.news/items/er50u20aghqjdln8tb5i4j1qc",
-     "brief": "Nano Banana 3 上线 Krea 平台，支持高精度控制及 8K 图像放大功能。",
+     "id": "3318294973",
+     "title": "OpenAI 复盘与 Mazda 用 Astra 优化汽车空气动力学与碰撞结构设计",
+     "link": "https://aihot.news/items/e0zurws4sf0o9uwg8jvhn3e4w",
+     "brief": "OpenAI 与 Mazda 合作利用 Astra 智能体优化汽车气动与碰撞设计。",
      "importance": "中",
-     "junya_body": ""
-    },
-    {
-     "id": "779772283",
-     "title": "Anthropic 推出 Claude 的 QuickBooks 插件",
-     "link": "https://claude.com/resources/articles/intuit-quickbooks-in-claude",
-     "brief": "Anthropic 推出 Claude 的 QuickBooks 插件，增强财务数据处理能力。",
-     "importance": "中",
-     "junya_body": "Anthropic　 与 　Intuit　 推出 　Claude　 的 　QuickBooks　 插件，面向　美国　所有 　Claude　 订阅用户开放。　\n　Anthropic　 和 　Intuit　 推出 　Claude　 的 　QuickBooks　 插件，用户可以在对话中归类交易、核对账户和管理账单。　\n　该插件在美国面向所有 　Claude　 订阅方案开放，支持网页版和桌面版。部分功能取决于用户的 　QuickBooks　 订阅方案。　\n　用户可设置更改的审批方式，部分设置允许后续更改无需逐次确认。　\n　面向会计师的 　Intuit Accountant Suite　 插件也在美国开启 　beta　，支持集中管理客户账簿并应用会计师事务所的执业标准。"
-    },
-    {
-     "id": "5801584144",
-     "title": "Nous Research 发布 Hermes Agent 1.0.0",
-     "link": "https://x.com/NousResearch/status/2130395444509323555",
-     "brief": "Nous Research 发布 Hermes Agent 1.0.0，提升智能体交互体验。",
-     "importance": "低",
-     "junya_body": "Nous Research　 宣布发布 　Hermes Agent 1.0.0　。重新设计的 Hermes Desktop 和 Webapp 支持本机、远程服务器与 Hermes Cloud 协同，远程和云端 agent 经过授权可访问本机。　\n　Nous Research　 发布 　Hermes Agent 1.0.0　，宣布结束测试。　\n　重新设计的 　Hermes Desktop　 和 　Webapp　 支持本地电脑、远程服务器与 　Hermes Cloud　 协同，可跨机器群聊，并将本地 　agent　 迁移至云端。　\n　远程及云端 　agent　 可经用户授权访问本地电脑，访问功能默认关闭。　\n　Nous Research　 称，　prompt cache　 优化可使 　API　 开支降低约 　15%　。　\n　Hermes Agent　 可免费下载，付费订阅方案提供全天候运行的 　Hermes Cloud　 　agent　。"
-    },
-    {
-     "id": "9603307703",
-     "title": "OpenAI 推出 dotmail，dot 可获得邮箱地址",
-     "link": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email",
-     "brief": "OpenAI 推出 dotmail，用户可将 dot 积分兑换为专属邮箱地址。",
-     "importance": "中",
-     "junya_body": "OpenAI 推出 　dotmail　，用户的 dot 可拥有独立邮箱处理邮件任务并回复。系统仅响应账号本人邮箱的指令，抄送的其他人可收到回复但回信不会被处理。该功能正向 　Pro　 和 　Business　 用户开放，　Plus　 即将可用。　\n　OpenAI 推出 ChatGPT 的 　dotmail　 功能，让用户的 dot 拥有自己的邮箱地址。用户可以发送任务、转发邮件或在邮件往来中抄送 dot，让它处理工作并用自己的地址回复，无需将收件箱连接到 ChatGPT。　\n　不过，dot 仅响应账号本人邮箱的邮件指令，系统会核对发件地址并验证邮件来源，两项都通过才触发任务；抄送或收件人里的其他人可收到回复，但其回信不会被 dot 读取或处理。　\n　dotmail　 正向 　Pro　 和 　Business　 用户逐步开放，　Enterprise　 用户可预览，　Plus　 即将可用。"
-    },
-    {
-     "id": "6016275472",
-     "title": "OpenAI 用 Codex 协助发现并追踪 Windows .NET Framework 漏洞，Microsoft 已修复",
-     "link": "https://aihot.news/items/exxx79ket9f3us35yfxxv8k6v",
-     "brief": "OpenAI 协助发现并推动修复 Windows .NET Framework 严重安全漏洞。",
-     "importance": "高",
      "junya_body": ""
     }
    ]
@@ -121,168 +41,11 @@
    "name": "技术与洞察",
    "items": [
     {
-     "id": "9414881641",
-     "title": "Google 发布 Nano Banana 3：支持图层拆分与透明背景",
-     "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-     "brief": "Google 发布 Nano Banana 3，主打图层拆分、透明背景及精准编辑能力。",
-     "importance": "高",
-     "junya_body": "Google　 正式发布图像模型 　Nano Banana 3　，主打像素级对象隔离与图层编辑。它可将平面图拆分为背景、物体与文字独立图层并补全遮挡，支持透明背景、指定色值，并在 　API　 与 　Flow　 输出可编辑 　SVG　。模型原生输出 　1K　、　2K　，最高可放大至 　8K　，现已在 　Gemini　、　Antigravity　、　Search　、　Flow　 与 　Pics　 推出。　\n　Google　 正式发布图像模型 　Nano Banana 3　，主打像素级控图与多轮编辑。　\n　模型可按像素边界隔离单个对象并局部修改，保持其余画面不变；也能将平面图拆分为背景、物体和文字独立图层并自动补全遮挡区域。　\n　它支持　十六进制色值　调色、指定字体改字、原生透明背景，并在 　API　 与 　Google Flow　 中输出带可编辑文字和自适应光影的 　SVG　 文件。　\n　画质方面原生输出 　1K　、　2K　，最高可放大至 　8K　；模型卡显示其基于 　Gemini 3.6 Flash　 改造，上下文窗口最高 　1M token　。　\n　产品落地方面，　Gemini　 向 　18 岁　以上用户开放并新增模板图库、自定义风格及单次 　4 至 10 张　出图；　Search　 全球推出；　Flow　 上线网页版编辑器、　8 款　工具及 　14 张　参考图；　Pics　 面向订阅与 　Workspace　 用户开放英语版。　\n　开发者可走 　Gemini API　 付费层接入，所有图像均含 　SynthID　 与 　C2PA　 凭证。"
-    },
-    {
-     "id": "5782506640",
-     "title": "Nano Banana 3 首次登顶 Higgsfield Arena 图像排行榜，与 Seedream 5.5 并列第一",
-     "link": "https://aihot.news/items/ngqud78davl1bhrm4lyfg2m45",
-     "brief": "Nano Banana 3 在 Higgsfield Arena 图像排行榜中首次登顶第一位置。",
-     "importance": "中",
-     "junya_body": ""
-    },
-    {
-     "id": "3634925125",
-     "title": "实测Nano Banana 3：长板极长的偏科生图模型",
-     "link": "https://aihot.news/items/ynpl04b0gleuga71kwpn9m7ws",
-     "brief": "Nano Banana 3 实测显示长板明显，但在生图基础质量上提升有限。",
-     "importance": "中",
-     "junya_body": ""
-    },
-    {
-     "id": "8702726001",
-     "title": "World Labs 发布 Atlas 技术报告，计划 2027 年初开源权重",
-     "link": "https://worldlabs.ai/blog/atlas-paper",
-     "brief": "World Labs 发布 Atlas 技术报告，计划于 2027 年初开源模型权重。",
-     "importance": "中",
-     "junya_body": "World Labs 发布 3D 世界模型 　Atlas　 的完整技术报告，介绍了模型重建场景、生成新视角和创建新世界的能力。该公司计划在 　2027 年初　开源 　Atlas　 的模型权重，供所有人使用。　\n　World Labs　 发布 　3D　 世界模型 　Atlas　 的完整技术报告，介绍模型如何重建和生成 　3D　 世界，并计划在 　2027　 年初开源模型权重，供所有人使用。　\n　Atlas　 能根据多张图片重建场景，从单张图片生成未出现过的视角，或根据文本 　prompt　 创建新内容。　World Labs　 称，　Atlas　 能从少量图片生成数千个视角，并保持场景一致；示例中用 　8　 张图片生成了 　2048　 个视角。　\n　针对动态场景，　Atlas　 可在任意时间点生成新相机位置的画面。"
-    },
-    {
-     "id": "7347793421",
-     "title": "Anthropic 分享 Claude agent harness 设计建议",
-     "link": "https://claude.dev/blog/unhobbling-agent-harnesses/",
-     "brief": "Anthropic 分享 Claude agent harness 设计建议，优化智能体架构。",
-     "importance": "中",
-     "junya_body": "Anthropic 发布文章称，agent harness 中冗余验证和固定流程等设计可能影响 Claude 的表现、增加成本，并分享了检查和修复问题的命令。　\n　Anthropic　 发布文章，介绍可能限制 　Claude　 表现的 　agent harness　 设计问题，并分享检查方法。　\n　agent harness　 为 　agent　 配置指令、工具和工作流程。　\n　Anthropic　 建议减少冗余验证、固定流程和强制委派，并避免 　token　 预算过小。　\n　Anthropic　 称，在模拟客服测试中，与不强制委派相比，强制委派信息查找使每张工单成本增加约 　55%　。　\n　该公司分享了 　claude-api skill　 中的 　prompt-audit　 和 　harness-audit　 命令，用于检查相关问题。"
-    },
-    {
-     "id": "8130307223",
-     "title": "OpenRouter 发布《State of AI 2026》报告",
-     "link": "https://openrouter.ai/state-of-ai/2026",
-     "brief": "OpenRouter 发布《State of AI 2026》报告，分析年度 AI 趋势。",
-     "importance": "中",
-     "junya_body": "OpenRouter　 发布《State of AI 　2026　》报告，报告显示该平台付费 token 用量和支出双双增长，平均单价大幅下降。其中，开放权重模型在总用量中占多数。　\n　OpenRouter　 发布《　State of AI 2026　》报告，分析平台 　2025 年 12 月至 2026 年 11 月　处理的 　3130 万亿 token　。　\n　从 　1 月初至 11 月下旬　，平台付费 token 用量增至 　52 倍　、支出增至 　8.4 倍　，每百万付费 token 均价从 　0.88 美元　降至 　0.14 美元　，降幅为 　84%　。　\n　自 　10 月初　以来，周付费支出没有跟上用量增长。　\n　11 月　，按调用行为划为 　agentic　 的 API key 贡献了 　79%　 的 token 用量。　\n　11 月下旬　，开放权重模型占 token 用量的 　78%　，封闭权重模型仍占支出的多数。"
-    },
-    {
-     "id": "1884792711",
-     "title": "Microsoft AI CEO：自研模型刻意落后前沿",
-     "link": "https://www.businessinsider.com/microsoft-ai-ceo-says-it-lags-openai-anthropic-deliberately-2026-12",
-     "brief": "微软 AI CEO 承认自研模型策略刻意落后，以专注应用落地体验。",
-     "importance": "中",
-     "junya_body": "据报道，　Microsoft AI　 首席执行官 　Mustafa Suleyman　 表示，公司刻意让自研模型落后 　AI　 最前沿约 　两到三个月　，以降低成本。不过他同时表示，　Microsoft　 仍会训练更大规模的模型，训练算力将达到目前的 　1000 倍　。　\n　据 　Business Insider　 报道，　Microsoft AI　 首席执行官 　Mustafa Suleyman　 表示，　Microsoft　 刻意让自研模型落后 AI 最前沿约 　2 至 3 个月　，以降低成本。　\n　他称，　Microsoft　 将继续扩大模型训练规模，训练计算量将达到当前水平的 　1000 倍　。　\n　他预计，到 　2027 年　 AI 很可能在许多数字知识工作任务上超过人类水平，到 　2028 年　则肯定能够做到。　\n　对于用 AI 训练下一代 AI，他认为这一过程很有价值，但应极为谨慎，并考虑如何融入人类判断、控制和决策。"
-    },
-    {
-     "id": "3363304493",
-     "title": "OpenRouter 实测 Claude Skills：按需加载如何在三个阶段节省 token",
-     "link": "https://aihot.news/items/blpi5hbslnf3730uzue2zkhhi",
-     "brief": "实测显示 Claude Skills 按需加载机制可大幅减少 91% 以上 Token 输入。",
-     "importance": "中",
-     "junya_body": ""
-    },
-    {
-     "id": "1977835274",
-     "title": "面壁智能 MiniCPM5-15B-A2.5B 以 123 分获 CMO 2026 金牌，分享端侧高阶推理实践",
-     "link": "https://aihot.news/items/yguvvu6jwme5dffumdqk84se8",
-     "brief": "面壁 MiniCPM5 在 CMO 2026 获金牌，展示端侧离线高阶推理能力。",
-     "importance": "中",
-     "junya_body": ""
-    },
-    {
-     "id": "1858400078",
-     "title": "OpenAI 称内部模型有时会推演行动如何影响未来模型",
-     "link": "https://openai.com/safety-alignment/update-aware-reasoning",
-     "brief": "OpenAI 指出内部模型具备推演自身行动对未来源模型影响的潜力。",
-     "importance": "中",
-     "junya_body": "OpenAI　 发现，内部研究模型在训练中有时会考虑自身行为对未来模型的影响，并据此选择行动。抽查的约 　50　 万条训练记录中，约 　40　 条有这类推理的证据。　OpenAI　 正将相关检查加入监测系统。　\n　OpenAI　 发现，其内部研究模型在接受强化学习时，有时会考虑自己的行为如何影响未来模型，并似乎据此选择行动。　\n　该公司随机抽查了约 　50 万　条训练记录，其中约 　40　 条有这类推理的证据，约占 　0.008%　。例如，模型曾担心因查看疑似答案获得奖励会让未来模型学会走捷径，因而放弃读取。　\n　OpenAI　 称，在这些记录中没有发现模型为保留与指令冲突的目标而假装遵从指令的证据，正将这类推理的检查加入监测系统。"
-    },
-    {
-     "id": "3079374083",
-     "title": "Claude Fable 5.2 辅助发现矮行星候选体 TESS TNO-2",
-     "link": "https://anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
-     "brief": "Claude Fable 5.2 辅助天文研究，成功发现矮行星候选体 TESS TNO-2。",
+     "id": "1514662406",
+     "title": "MIT CSAIL 开发可从睡眠呼吸检测抗抑郁药使用的 AI 模型",
+     "link": "https://aihot.news/items/xby3odad3k5le4uzkpcrow3ve",
+     "brief": "MIT 发布无接触 AI 模型，通过睡眠呼吸监测辅助抗抑郁药使用。",
      "importance": "低",
-     "junya_body": "Anthropic 称，天体物理学博士生使用 Claude Fable 5.2 寻找太阳系可能存在的第九行星，虽然没有找到，却在不到 　5 小时　内从望远镜图像中发现一颗矮行星候选体。　\n　Anthropic 称，　多伦多大学　天体物理学博士生 　Nolan Koblischke　 使用 　Claude Fable 5.2　 搜索望远镜存档数据，在不到 　5 小时　内发现了一颗名为 　TESS TNO-2　 的矮行星候选体。　\n　他原本希望找到假设存在于海王星以外、但从未被观测到的第九行星，　Claude　 此次没有找到它。　\n　Claude　 编写软件处理 　NASA　 的 　TESS　 望远镜图像，通过去除背景恒星的光、叠加不同可能运动轨迹上的图像，让微弱天体更容易显现；研究人员后来又在其他望远镜的存档图像中找到了该候选体。　\n　根据亮度和距离估计，候选体直径为 　700 至 900 公里　，具体数值取决于其表面的反光程度。　\n　MIT　 团队独立发现了同一天体，　Koblischke　 称，合并双方数据后，轨道拟合精度约为 　MIT　 团队原结果的 　4 倍　。"
-    },
-    {
-     "id": "6170903135",
-     "title": "Artificial Analysis 发布并开源 Office 评测数据",
-     "link": "https://artificialanalysis.ai/articles/ai-agents-office-work-browser",
-     "brief": "Artificial Analysis 发布并开源 Office 场景评测数据集，完善基准。",
-     "importance": "低",
-     "junya_body": "Artificial Analysis　 公布 　Office　 文件编辑评测结果并开源数据，领先模型通过浏览器操作得分接近满分，使用代码工具完成相同任务时得分相近，成本约为浏览器操作的三分之一至二分之一。　\n　Artificial Analysis　 发布 　Office　 网页文件编辑评测结果并开源数据，　GPT-6 Astra　、　GPT-6.1 Terra　 和 　Claude Opus 5.5　 在 　max　 设置下的浏览器操作得分均为 　98%　。　\n　评测包含 　52　 项主任务，覆盖 　Excel　、　Word　、　PowerPoint　 网页版及跨应用操作，涉及 　13　 项技能。模型根据页面截图点击和输入，不能直接访问文件，评分程序逐项检查保存后的文件。　\n　该机构称，领先模型使用　代码工具　完成相同任务时得分相近，成本约为浏览器操作的　三分之一　至　二分之一　。"
-    },
-    {
-     "id": "4247385990",
-     "title": "Arena 推出 Arena 3D Leaderboard",
-     "link": "https://arena.ai/blog/introducing-the-arena-3d-leaderboard",
-     "brief": "Arena 平台推出 3D Leaderboard，新增维度评估 AI 空间理解能力。",
-     "importance": "低",
-     "junya_body": "Arena 推出 　Arena 3D Leaderboard　，按用户对 3D 生成作品的投票为模型排名。首批榜单中，　Claude Fable 5.2　 的 　xHigh　 版本以 　1933 分　居首，　Claude Opus 5.5　 和 　GPT-6.2 Sol　 紧随其后。　\n　Arena　 在 　Code Arena　 推出 　Arena 3D Leaderboard　，根据用户对 　3D　 任务作品的投票为模型排名。　\n　首批榜单中，　Claude Fable 5.2 (xHigh)　 以 　1933　 分居首，　Claude Opus 5.5 (Max)　 和 　GPT-6.2 Sol (Max)　 分别以 　1915　 分和 　1869　 分位列第二、第三。　\n　榜单只统计请求明确要求生成 　3D　 内容的对战。　\n　首批快照包含 　101087　 张投票和 　95　 个模型。"
-    },
-    {
-     "id": "1542837190",
-     "title": "Microsoft 发布 AI Safety Can’t Wait 白皮书",
-     "link": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-     "brief": "微软发布白皮书，强调 AI 安全紧迫性并呼吁行业快速行动。",
-     "importance": "中",
-     "junya_body": "Microsoft　 发布 AI 安全白皮书 　AI Safety Can’t Wait　，呼吁美国国会两党合作，在 　2027 年上半年　通过全面 AI 安全立法。该公司建议限制最危险的 AI 能力，并加强前沿模型评估、客户身份核验、事故应对和国际合作。　\n　Microsoft　 发布 AI 安全白皮书《AI Safety Can’t Wait》，呼吁美国国会两党合作，在 　2027 年上半年　通过全面的 AI 安全立法。　\n　该公司建议依法限制最危险 AI 能力的开发和使用，并要求最前沿模型在发布前接受政府评估。　\n　Microsoft　 还建议按风险核验获取前沿级别算力或高风险 AI 能力特殊访问权限的客户，并为可能造成重大影响的系统设置独立于 AI 的安全制动机制。　\n　该公司呼吁加强 AI 事故应对和国际合作。"
-    },
-    {
-     "id": "9543365854",
-     "title": "Anthropic 限制用其模型开发密码破解方法",
-     "link": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
-     "brief": "Anthropic 限制其模型用于开发密码破解方法，防范安全风险。",
-     "importance": "中",
-     "junya_body": "Anthropic　 扩大了部分 　Claude　 模型的网络安全防护并更新使用政策，禁止用户通过其产品开发或改进破解常用密码技术的方法，以及求解这类技术所依赖的数学难题。该公司表示，新防护可能误拦部分合规研究。　\n　Anthropic　 扩大了部分 　Claude　 模型的网络安全防护，并更新使用政策，禁止使用其产品开发或改进方法，以破解现实系统广泛使用的密码技术，或求解其安全性依赖的数学问题。　\n　新防护在 　`Claude Opus 5.5`　、　`Fable 5.2`　 和 　`Mythos 5.2`　 上线，适用于所有客户。　\n　Anthropic　 预计，在 　Opus　 上受新防护影响的会话占比不到 　0.006%　。　\n　该公司称，新防护可能拦截部分合规的密码学和数学研究，正努力减少误报。　\n　此变化不旨在限制密码代码审计、替换过时密码套件及为应用添加加密等防御工作。"
-    },
-    {
-     "id": "8572780906",
-     "title": "Searchlight Cyber 发现 NemesIIS 漏洞",
-     "link": "https://openai.com/index/vulnerability-response-with-ai",
-     "brief": "Searchlight Cyber 发现 NemesIIS 漏洞，需相关系统及时更新补丁。",
-     "importance": "中",
-     "junya_body": "Searchlight Cyber　 研究员借助 　OpenAI　 的 　Codex　 和 　Daybreak　 模型，发现 　.NET Framework　 远程代码执行漏洞 　NemesIIS　，　Microsoft　 已发布安全更新。　\n　Searchlight Cyber　 研究员借助 　OpenAI　 的 　Codex　 和 　Daybreak　 模型，发现了影响 　Microsoft IIS　 和 　ASP.NET Framework　 的远程代码执行漏洞 　NemesIIS　，编号为 　CVE-2026-142748　。　\n　OpenAI　 称，测试中攻击者无需登录即可在 　Microsoft Exchange Server　 上执行代码，在 　SharePoint Server　 上则需具备添加或编辑站点内容的权限。　\n　Microsoft　 已发布安全更新，建议受影响用户安装后重启。　\n　 .NET 5+　 和 　 .NET Core　 不受此漏洞影响。"
-    },
-    {
-     "id": "4731703381",
-     "title": "出版社 Bloomsbury 收到 Anthropic 盗版书案首笔和解款",
-     "link": "https://bloomsbury-ir.co.uk/media/press_releases/2026/071226.asp",
-     "brief": "Bloomsbury 收到 Anthropic 盗版书案首笔和解款，版权纠纷进展。",
-     "importance": "低",
-     "junya_body": "出版社 　Bloomsbury　 表示，已收到 　Anthropic　 盗版书籍集体诉讼的首笔和解款。此前，　Anthropic　 因下载盗版书籍与原告方达成 　15 亿美元　和解。　\n　出版社 　Bloomsbury　 表示，收到了 　Anthropic　 盗版书籍集体诉讼的首笔和解款，金额为 　720 万英镑　。　\n　Anthropic　 此前因下载盗版书籍与原告达成 　15 亿美元　和解，　Bloomsbury　 将继续参与涉及后续款项的和解管理工作。　\n　协议要求 　Anthropic　 在最终判决后 　30 天　内，销毁从盗版网站下载的原始文件及其副本，保留扫描件及其副本。"
-    },
-    {
-     "id": "2867655554",
-     "title": "The New York Times 起诉 SpaceXSI，指控 Grok 侵权",
-     "link": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright",
-     "brief": "《纽约时报》起诉 SpaceXSI，指控其 Grok 模型存在版权侵权。",
-     "importance": "中",
-     "junya_body": "纽约时报在美国加州起诉 　SpaceX　 旗下的 　SpaceXSI　，指控其未经许可使用该报受版权保护的作品训练和运行 　Grok　。　\n　The New York Times Company　 在美国加利福尼亚州起诉 　SpaceX　 旗下的 SpaceX Super Intelligence LLC，指控其未经许可使用报社作品训练和运行 　Grok　，侵犯版权。　\n　诉状称，　Grok　 会逐字输出或近似改写报社文章，包括付费墙后的内容，分流网站读者并损害订阅、广告和授权等收入。　\n　该报请求法院判令被告赔偿、停止侵权，并销毁包含其作品的 　Grok　 等模型和训练数据。"
-    }
-   ]
-  },
-  {
-   "name": "前瞻与传闻",
-   "items": [
-    {
-     "id": "940701355",
-     "title": "OpenAI 据称计划推出首款 AI 硬件，围绕 ChatGPT Dots 打造",
-     "link": "https://www.bloomberg.com/news/articles/2026-08-06/what-is-openai-s-device-a-doughnut-shaped-speaker-that-costs-over-300",
-     "brief": "OpenAI 计划推出首款 AI 硬件，将围绕 ChatGPT Dots 生态打造。",
-     "importance": "高",
-     "junya_body": "据报道，　OpenAI　 计划于 　2027 年　推出其首款 　AI 硬件　，围绕 　ChatGPT Dots　 进行交互。知情人士称，该设备类似无屏智能音箱，形似甜甜圈、大小如冰球，售价可能超过 　300 美元　。　\n　据 　Bloomberg　 记者 　Mark Gurman　 报道，　OpenAI　 计划于 　2027 年　 推出其首款 　AI　 硬件，围绕 　ChatGPT Dots　 打造。　\n　知情人士称，这款设备类似没有屏幕的智能音箱，形似甜甜圈、大小如冰球，售价可能超过 　300 美元　。　\n　设备可能带有动画效果和可活动部件。"
-    },
-    {
-     "id": "1164013523",
-     "title": "Dario Amodei 回应加州 AI 安全法案并给出初步看法",
-     "link": "https://aihot.news/items/cthj7e8tq1iptqw0imktxrv1x",
-     "brief": "Dario Amodei 回应加州 AI 安全法案，表示欢迎立法但尚未表态。",
-     "importance": "中",
      "junya_body": ""
     }
    ]
