@@ -1,8 +1,13 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "source": "https://daily.juya.uk/rss.xml",
   "count": 7,
   "items": [
+    {
+      "date": "2026-12-10",
+      "description": "Google 启动 Google AI Ultra 第三方编程工具接入试点；Google 修复 Antigravity 的 system proxy 问题；OpenAI 披露未发布内部模型，仿真任务得分较前代翻倍；Kimi Code 计划于 12 月 18 日下架 K3、K3 256k 服务；南北阁实验室发布并开源 Nanbeige4.3 3B；Ideog…",
+      "link": "https://daily.juya.uk/issues/2026-12-10/"
+    },
     {
       "date": "2026-12-09",
       "description": "Google 发布 Nano Banana 3：支持图层拆分与透明背景；OpenAI 推出 dotmail，dot 可获得邮箱地址；MiniMax 发布 MiniMax Code 技术报告并开源核心代码；Command Code 上线匿名模型 Crux Alpha；TRAE 中国版为新用户提供 MiniMax M4 限免；OpenCode Go 和 Go…",
@@ -32,11 +37,6 @@
       "date": "2026-12-04",
       "description": "MiniMax 发布旗舰模型 M4：2.74T 参数；Google Antigravity 向香港和澳门开放；TRAE 独家上线匿名模型 Kuka T，全部用户限免两周；抖音开放平台提供实验性 CLI，支持 Agent 授权调用创作与账号能力；PaddleOCR 发布 VL 1.8 模型，新增支持 8 种少数民族文字；OpenBMB 发布并开源 MiniC…",
       "link": "https://daily.juya.uk/issues/2026-12-04/"
-    },
-    {
-      "date": "2026-12-03",
-      "description": "OpenAI 向 ChatGPT Plus 及欧洲用户开放 Dots；谷歌将 Gemini Tasks 免费开放范围扩大至 190 个国家和地区；OpenAI Codex 额度重置已完成，Tibo 预告次日再重置；Google 发布 Gemini 4 Live 对话与翻译模型；智谱上线GLM 5.4 API；Subquadratic 发布超长上下文推理模型…",
-      "link": "https://daily.juya.uk/issues/2026-12-03/"
     }
   ]
 }
