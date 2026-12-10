@@ -9,7 +9,7 @@
      - 页面骨架 → 先用缓存，后台更新
      - 任何带 Authorization 的请求（GitHub API）一律不缓存、不拦截
    ========================================================================== */
-const SHELL_VER = 'v2';
+const SHELL_VER = 'v3';
 const SHELL = 'ai-daily-shell-' + SHELL_VER;
 const BODY = 'ai-daily-body-v1';
 const SHELL_FILES = [
