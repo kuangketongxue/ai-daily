@@ -55,6 +55,14 @@ body.pg-home .wrap{max-width:none;padding:0;margin:0}
 }
 .hd-side::-webkit-scrollbar{width:5px}
 .hd-side::-webkit-scrollbar-thumb{background:var(--hd-line2);border-radius:3px}
+/* 收起态：窄成图标条，隐去文字与日历/主题/云端，避免 56px 宽还硬塞标题 */
+.hd-side.is-tight{padding-left:10px;padding-right:10px}
+.hd-side.is-tight .hd-brand a,
+.hd-side.is-tight .hd-nav a,.hd-side.is-tight .hd-nav button,
+.hd-side.is-tight .hd-side-foot a,.hd-side.is-tight .hd-side-foot button{
+  font-size:0;gap:0;justify-content:center}
+.hd-side.is-tight .hd-cal,.hd-side.is-tight .hd-theme,
+.hd-side.is-tight .hd-cloud,.hd-side.is-tight .hd-brand i{display:none}
 .hd-brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.02em}
 .hd-brand i{font-style:normal;color:var(--hd-accent)}
 .hd-collapse{margin-left:auto;border:0;background:none;color:var(--hd-muted);cursor:pointer;
@@ -159,6 +167,7 @@ body.pg-home .wrap{max-width:none;padding:0;margin:0}
 
 @media (max-width:900px){
   body.pg-home{display:block}
+  .hd-collapse{display:none}      /* 窄屏侧栏已变成顶栏，收起没意义 */
   .hd-side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--hd-line);
     padding:14px 16px}
   .hd-nav{flex-direction:row;flex-wrap:wrap;gap:6px}
