@@ -1,26 +1,34 @@
 {
- "generated": "2026-12-11T20:43:35.000Z",
+ "generated": "2026-12-12T11:28:58.000Z",
  "source": "AIHOT + 橘鸦早报（AI 汇总归类）",
- "count": 6,
+ "count": 15,
  "themes": [
   {
    "name": "开发生态",
    "items": [
     {
-     "id": "5238250058",
-     "title": "OpenAI 为 Codex 和 API 推出持久模式，GPT-6.3 Astra 可不间断执行任务",
-     "link": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq",
-     "brief": "OpenAI 在 Codex 和 API 中推出持久模式，使 GPT-6.3 Astra 支持不间断任务执行。",
-     "importance": "高",
-     "junya_body": ""
+     "id": "3497050778",
+     "title": "Thinking Machines 开源 Inkling 2 Mini Base",
+     "link": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+     "brief": "Thinking Machines 开源 Inkling 2 Mini Base 模型供开发者使用。",
+     "importance": "中",
+     "junya_body": "Thinking Machines　 发布并开源多模态基础模型 　Inkling 2 Mini Base　，供研究者探索模型性格、对齐和后训练方法。该模型总参数为 　26.4B　，激活参数为 　5.4B　。　\n　Thinking Machines　 发布并开源多模态基础模型 　Inkling 2 Mini Base　，供研究者探索模型性格、对齐和后训练方法。该模型接受文本和图像输入，输出文本，总参数为 　26.4B　，激活参数为 　5.4B　，训练时使用的上下文窗口最高为 　512K token　。　\n　模型权重以 　Apache 2.0　 许可证通过 　Hugging Face　 提供下载，　Tinker　 支持 　LoRA　 微调和文本续写采样。该模型未经安全后训练，　Thinking Machines　 不建议将其直接部署为面向用户的聊天助手。"
     },
     {
-     "id": "9713533678",
-     "title": "Anthropic 员工讲解 Claude Code 内置 computer-use MCP 服务器的开启与调用顺序",
-     "link": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
-     "brief": "Claude Code 内置 computer-use MCP 服务器，允许用户通过指令启用后台桌面操作。",
+     "id": "4910398930",
+     "title": "ACE-Music-V1-Flash 发布，代码开源、权重开放下载",
+     "link": "https://acemusic.ai/acemusic-v1-flash/",
+     "brief": "ACE-Music-V1-Flash 模型发布，代码与权重全面开放下载。",
      "importance": "中",
-     "junya_body": ""
+     "junya_body": "音乐模型 　ACE-Music-V1-Flash　 已发布并开源。该模型能在本地生成最长 　10 分钟　的歌曲。模型权重采用社区许可，部分商用场景需另行授权。　\n　音乐生成模型 　ACE-Music-V1-Flash　 已发布，代码已开源，模型权重可从 Hugging Face 下载。用户只需描述想要的曲风，就能在自己的电脑上生成最长 　10 分钟　的歌曲，也可以填入自己写的歌词。　\n　模型支持用 　30 种语言　演唱，也能生成纯音乐。歌曲可以边生成边听。据项目文档，在 　RTX 5090　 上，用户约 　4.4 秒　就能听到第一段音乐，在 　M5 Max　 上则需约 　10.7 秒　。配备 　8 GB　 显存的笔记本电脑也能运行该模型。　\n　源码采用 　Apache 2.0　 许可，模型权重采用社区许可，部分商业用途需另行授权。"
+    },
+    {
+     "id": "4697968770",
+     "title": "商汤科技发布并开源 SenseNova-Realita",
+     "link": "https://nia.sensetime.com/",
+     "brief": "商汤科技发布并开源多模态大模型 SenseNova-Realita。",
+     "importance": "中",
+     "junya_body": "商汤科技　发布并开源数字人模型 　SenseNova-Realita　，可根据单张参考图生成连续音视频，并在生成过程中用语音或文本控制角色动作。　\n　商汤科技　发布并开源实时交互数字人模型 　SenseNova-Realita　，公开模型权重和代码，并提供 API。　\n　该模型可根据单张参考图生成连续音视频，用户能通过语音或文本实时控制角色动作；在 　24 fps　 下，动作指令最快每 　17 帧　更新一次。　\n　商汤科技　称，模型在测试中经一次初始化可连续生成超过 　24 小时　，且没有视觉漂移。使用 　LightX2V　 加速时，模型在 　8 张 RTX 5090　 显卡上以 　768p　 分辨率达到 　25.34 fps　。"
     }
    ]
   },
@@ -28,20 +36,68 @@
    "name": "产品应用",
    "items": [
     {
-     "id": "3882355338",
-     "title": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用",
-     "link": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm",
-     "brief": "OpenAI 发布新旗舰模型 GPT-6.3 Astra，显著提升用量并全面开放各档用户试用。",
+     "id": "3519384268",
+     "title": "OpenAI 发布 GPT-6.3 Astra，支持原生音视频理解与持续推理",
+     "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
+     "brief": "OpenAI 发布旗舰模型 GPT-6.3 Astra，支持音视频与长时推理。",
+     "importance": "高",
+     "junya_body": "OpenAI　 发布了其新一代旗舰模型 　GPT-6.3 Astra　。该模型提升了编程、视觉设计与专业工作能力，并支持原生音视频理解，可直接识别语气、背景声与画面动作。在官方给出的编程、科研与专业工作等基准测试数据中，　GPT-6.3 Astra　 整体领先且成本更低。同时 　Codex　 与 　Responses API　 为该模型引入持续推理模式。新模型正向付费用户分批开放，订阅用户在该模型的可用额度提至前代的 　3 倍　，API 提速 　25%　 且定价不变。　\n　OpenAI　 发布旗舰模型 　GPT-6.3 Astra　，重点提升编程、视觉设计与专业工作能力。在日常中等推理强度下，Astra 在代码迁移、命令行编程、科学研究、法律与金融分析等多项官方基准测试中表现领先，单任务平均成本显著低于同类竞品；在通用能力与部分前沿编程测试中略逊于部分竞品，但成本优势明显。　\n　该模型首次支持原生音视频理解，可直接将声音作为 token 处理以识别语气和背景声，并通过帧联合压缩与 　video_read　 工具按需对关键视频片段提高采样帧率。Codex 与 Responses API 同步推出 　persistent mode　，单轮任务最长可运行 　24 小时　，在复杂数学研究与计算内核测试中较常规最高推理强度明显提升，但可能增加 token 用量与费用。　\n　目前模型正向 ChatGPT 与 Codex 的订阅用户分阶段开放，Plus、Pro 和 Business 额度提升至上代的 　3 倍　；API 服务速度提升 　25%　，每百万 token 输入 　8 美元　、cached input 　0.4 美元　、输出 　40 美元　，定价不变，但不支持 Pro 与 Ultrafast 模式。"
+    },
+    {
+     "id": "1544884105",
+     "title": "OpenAI 高管演示 GPT-6.3 Astra 可按时间要求调整回答节奏",
+     "link": "https://aihot.news/items/poebb6bm0hcue3hgggn2th2b8",
+     "brief": "OpenAI 高管演示 GPT-6.3 Astra 可根据时间要求灵活调整回答。",
+     "importance": "中",
+     "junya_body": ""
+    },
+    {
+     "id": "1999355417",
+     "title": "作者为 GPT-6.3 Astra 持久模式手搓自我打分提示语",
+     "link": "https://aihot.news/items/l838nwkh4c0nd0x9o15ws8vl4",
+     "brief": "开发者为 GPT-6.3 Astra 持久模式手写提示语实现自我打分。",
+     "importance": "中",
+     "junya_body": ""
+    },
+    {
+     "id": "8482977740",
+     "title": "OpenAI 发布 GPT-6.3 Astra，实测原生音视频感知与24小时持续模式",
+     "link": "https://aihot.news/items/ta7rvstzvsicvx64u69gu3054",
+     "brief": "OpenAI 将 GPT-6.3 Astra 全面推送至多平台，提升生成速度。",
      "importance": "高",
      "junya_body": ""
     },
     {
-     "id": "1314039079",
-     "title": "Anthropic 演示 Claude 后台 computer use：在桌面应用后台工作",
-     "link": "https://aihot.news/items/wh2o9rnwu6cwffg9pmlw568nk",
-     "brief": "Anthropic 展示 Claude 后台 computer use 功能，实现桌面应用静默操作且不打扰用户。",
-     "importance": "高",
-     "junya_body": ""
+     "id": "3853069405",
+     "title": "OpenAI Codex 将重置订阅用户使用额度",
+     "link": "https://x.com/thsottiaux/status/2131494304573215049",
+     "brief": "OpenAI 宣布重置 Codex 订阅用户的月度使用额度限制。",
+     "importance": "中",
+     "junya_body": "OpenAI Codex　 负责人 　Tibo　 宣布，为庆祝订阅用户的 　GPT-6.3 Astra　 用量为上代的 　3 倍　以及 　OpenAI　 成立 　十一周年　，团队将在太平洋标准时间当晚 　八点前　（即北京时间今日中午 　12 点前　）重置订阅用户的使用额度。　\n　OpenAI Codex　 负责人 　Tibo　 宣布，　OpenAI　 将为订阅用户重置一次使用额度。重置将于太平洋标准时间 　12 月 11 日 20 时　（东八区时间 　12 月 12 日 12 时　）前生效。　\n　据 　Tibo　 介绍，此次重置旨在庆祝 　OpenAI　 成立 　11 周年　及 　GPT-6.3 Astra　 用量上限提升。在同一档订阅套餐下，　GPT-6.3 Astra　 的用量上限为上一代 　GPT-6.2 Astra　 的 　3 倍　。"
+    },
+    {
+     "id": "6219161216",
+     "title": "DeepSeek Harness 预发布版新增聊天模式",
+     "link": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-alpha.1",
+     "brief": "DeepSeek 发布 Harness 预发布版，新增交互式聊天模式。",
+     "importance": "中",
+     "junya_body": "DeepSeek Harness　 预发布版新增了聊天模式。用户登录 　DeepSeek　 账号后，可以导入官网的历史对话。聊天模式支持思考和联网搜索，不读写工作区文件或运行命令。　\n　DeepSeek Harness　 在 　v0.3.0-alpha.1　 预发布版中新增了聊天模式。用户可以新建会话，也可以导入 　DeepSeek　 官网的历史对话，接着之前的话题提问。聊天模式支持思考和联网搜索，用户能查看思考过程和搜索记录。　\n　导入旧对话时，可以直接登录 　DeepSeek　 账号，也可以上传从官网导出的 　ZIP　 文件。每次默认最多导入最近更新的 　1000　 个对话，官网后续的新对话不会自动同步。　\n　聊天模式不会读写工作区文件或运行命令。如果需要模型执行这些操作，可以选择标准模式。对于导入的对话，发出第一条新消息后就不能再切换模式了。"
+    },
+    {
+     "id": "6690413929",
+     "title": "OpenCode Go 订阅支持赠送",
+     "link": "https://x.com/opencode/status/2131442151129018728",
+     "brief": "OpenCode 推出 Go 订阅，支持用户之间互相赠送订阅权益。",
+     "importance": "低",
+     "junya_body": "OpenCode　 宣布现已支持礼品功能，用户可把 　OpenCode Go　 订阅送给他人。　\n　开源 　AI　 编程工具 　OpenCode　 支持把 　OpenCode Go　 订阅送给他人。　\n　团队发布的短片以朋友过生日的场景开场，片中一条通知显示，收礼人获赠了 　3 个月　的 　OpenCode Go　 订阅。"
+    },
+    {
+     "id": "2882193672",
+     "title": "Earendil 正式开放 Pi 配套服务 Radius 并推出会员",
+     "link": "https://docs.earendil.com/radius/latest/membership",
+     "brief": "Earendil 正式开放 Pi 配套服务 Radius，并推出会员计划。",
+     "importance": "中",
+     "junya_body": "编程工具 　Pi　 的开发商 　Earendil　 宣布，　Pi　 的配套商业服务平台 　Radius　 结束内测正式开放。首款产品 　Radius Inference　 提供多模型推理、路由与预算控制，已推出月费 　15 至 195 美元　等多档会员并赠免费额度。　\n　编程工具 Pi 开发商 　Earendil　 宣布，为开源 AI 编程 Agent 工具 Pi 打造的商业配套服务平台 　Radius　 结束数月内测，正式全面开放并推出月度会员。　\n　Radius　 为 Pi 提供可选付费增值能力，首款产品 　Radius Inference　 则是专为 Pi 打造的原生推理引擎，借助 　OpenRouter　 提供精选语言、图像和决策模型，并支持在 Pi 内创建虚拟模型、设置路由规则与预算管控。　\n　Radius　 会员月费 　15 至 195 美元　，每消费 　5 美元　会员额度可获 　1 美元　免费额度，同时也支持按量付费。"
     }
    ]
   },
@@ -49,20 +105,36 @@
    "name": "技术与洞察",
    "items": [
     {
-     "id": "4650260712",
-     "title": "GPT-6.3 Astra 上线 OpenRouter，速度较 GPT-6.2 提升 25%",
-     "link": "https://aihot.news/items/r7fvv9qzg0g94mzh7n2cxmmjx",
-     "brief": "GPT-6.3 Astra 登陆 OpenRouter，标准与快速模式响应速度较前代提升 25%。",
-     "importance": "中",
-     "junya_body": ""
+     "id": "1501840278",
+     "title": "MiniMax 内部模型 MIM 开启小范围内测",
+     "link": "https://platform.minimax.cn/activity/MIM_Companies_Institutions",
+     "brief": "MiniMax 启动内部模型 MIM 的小范围封闭内测。",
+     "importance": "低",
+     "junya_body": "MiniMax　 宣布，其内部模型 　MIM　（　MiniMax Internal Model　）面向受信任的机构、企业和研究人员开启小范围内测。　MiniMax　 称，　MIM　 保留了部分领域的前沿能力，而公开的 　M4　 正式版限制了部分前沿能力。　\n　MiniMax　 宣布，内部模型 　MiniMax Internal Model（MIM）　 向受信任的机构、企业和研究人员开放小范围内测。　\n　MiniMax　 称，　MIM　 保留了部分领域的前沿能力，而公开的 　MiniMax M4　 正式版限制了部分前沿能力，以防技术滥用。　\n　内测期间，　MiniMax　 将持续迭代模型并完善防护措施。申请人须接受审核，并在开通前完成身份核验；国内企业、机构和个人研究者可分别提交申请。"
     },
     {
-     "id": "7617666186",
-     "title": "GPT-6.3 Astra 上架 Arena，Agent Arena 测试与评分即将推出",
-     "link": "https://aihot.news/items/osf1vxi7amwf5gh5h9njgwk2p",
-     "brief": "GPT-6.3 Astra 进入 Arena 测试平台，通过真实长程智能体任务评测模型综合表现。",
+     "id": "5218182727",
+     "title": "Meta 推出个人 AI 助手评测基准 PSIVal",
+     "link": "https://research.meta.ai/blog/psival",
+     "brief": "Meta 推出个人 AI 助手评测基准 PSIVal 评估助手能力。",
      "importance": "中",
-     "junya_body": ""
+     "junya_body": "Meta　 推出个人 　AI　 助手评测基准 　PSIVal　。它模拟数周到数月的日常生活，考察助手能否记住并跟进用户交代的事。　\n　Meta Superintelligence Labs　 推出个人 AI 　agent　 评测基准 　PSIVal　，在持续数周至数月的模拟生活场景中考察 　agent　 完成用户目标的能力。　\n　PSIVal　 包含 　37　 个场景，评估 　agent　 的记忆、适应变化和处理信息的谨慎程度，并将任务完成情况、隐私和权限等因素纳入评分。　\n　Meta　 称，在 　5　 款 　Muse　 模型的测试中，　Muse Wonder Full　 的平均通过率最高，为 　27.6%　。　\n　PSIVal　 的场景、评分器和测试记录等对 　Meta　 的训练团队及其 　agent　 保持隔离。"
+    },
+    {
+     "id": "9628675780",
+     "title": "OpenAI 设立全资子公司奥链（上海）供应链管理有限公司",
+     "link": "https://zhidx.com/p/619606.html",
+     "brief": "OpenAI 在设立全资子公司奥链（上海）供应链管理有限公司。",
+     "importance": "低",
+     "junya_body": "据报道，　OpenAI　 在中国设立了首家全资子公司，名称为　奥链（上海）供应链管理有限公司　。企业登记信息显示，这家公司的经营范围包括供应链管理、软件开发和货物进出口，由外国法人 　OAI International, Inc　 全资持有。　\n　据《财经》报道，　OpenAI　 在中国设立了首家全资子公司　奥链（上海）供应链管理有限公司　，注册地位于　上海自贸试验区　。　\n　企业登记信息显示，该公司认缴资本为 　50 万元　；企查查股权穿透数据显示，　OAI International, Inc.　 持股 　100%　。　\n　奥链的经营范围包括供应链管理、软件开发、货物进出口和电子产品销售等。目前，　OpenAI　 的 　ChatGPT　 服务尚未对中国大陆开放。"
+    },
+    {
+     "id": "5177380755",
+     "title": "Anthropic 联合创始人 Tom Brown 宣布向美国儿童赠送股份",
+     "link": "https://x.com/NotTomBrown/status/2131402783832056235",
+     "brief": "Anthropic 联合创始人 Tom Brown 宣布向美国儿童赠送股份。",
+     "importance": "低",
+     "junya_body": "Anthropic　 联合创始人 　Tom Brown　 宣布，他和妻子将拿出个人持有的公司股份，赠给近 　2000 万　名美国儿童。　\n　Anthropic　 联合创始人 　Tom Brown　 宣布，他和妻子 　Michelle　 将把个人持有的部分 　Anthropic　 股份赠给近 　2000 万　名美国儿童。按 　Brown　 的说法，　2022 年至 2026 年　出生的孩子将通过各自的 　Trump Accounts　 收到股份。他说，这只是夫妻俩捐赠的开始，希望更多人参与。"
     }
    ]
   }
