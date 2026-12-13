@@ -35,7 +35,10 @@ jobs:
       - name: 生成日期索引与首屏轻量索引
         run: python scripts/build-dates.py
 
+      # v6（2026-12-13）：热点是附属内容，不能拖垮当天的日期索引。
+      # 实测近 100 次运行有 24 次在这一步 HTTPError 失败 → 索引与部署一并丢失。
       - name: 拉 AI 热点（AIHOT）并按主题处理
+        continue-on-error: true
         env:
           AI_API_KEY: ${{ secrets.AIHOT_AI_KEY }}
           AI_BASE_URL: ${{ secrets.AIHOT_AI_BASE }}
