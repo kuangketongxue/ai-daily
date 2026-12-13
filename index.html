@@ -266,7 +266,7 @@ body.pg-home .wrap{max-width:none;padding:0;margin:0}
     </a>
 
     <div class="hd-empty" id="empty" hidden>
-      <p>暂时读不到日报，源站可能还没更新或网络不稳。</p>
+      <p id="empty-reason">正在确认读不到的原因…</p>
       <p class="hd-note">稍后刷新重试；也可以 <a href="archive.html">去往期回顾</a>。</p>
     </div>
 
@@ -411,7 +411,17 @@ body.pg-home .wrap{max-width:none;padding:0;margin:0}
   }
 
   D.onUpdate = function (fresh) { paint(fresh); };
+  /* v6（2026-12-13）：把「源站今天还没发」和「我这边取不到」分开说 ——
+     原先两者都写成「暂时读不到日报」，早上打开会以为站点坏了。 */
+  function explainEmpty(){
+    var box = document.getElementById('empty-reason');
+    if(!box) return;
+    if(!navigator.onLine){ box.textContent = '网络断开了，联网后刷新即可。'; return; }
+    var today = new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});
+    box.textContent = '源站今天（' + today + '）还没发新一期，稍后再来。';
+  }
   D.recentFast().then(paint).catch(function () {
+    explainEmpty();
     $('loading').textContent = '日报读取失败，请检查网络后刷新重试。';
   });
 
