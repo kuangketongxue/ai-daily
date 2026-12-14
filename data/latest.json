@@ -1,8 +1,13 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-14",
   "source": "https://daily.juya.uk/rss.xml",
   "count": 7,
   "items": [
+    {
+      "date": "2026-12-14",
+      "description": "Google Antigravity 被指高强度写盘，反复重写后台日志；OpenAI 员工确认 GPT 6.3 Astra 三倍用量政策将长期生效；Google 员工称 Gemni 4 Neon 很快提供持久模式；MiniMax 为 M Plan 上线 DeepSeek V4.1 Flash；Anthropic 明确跨对话审查，Claude 安卓新版现新检…",
+      "link": "https://daily.juya.uk/issues/2026-12-14/"
+    },
     {
       "date": "2026-12-13",
       "description": "OpenAI 发布 12 篇数学手稿，涉及 abc 猜想和广义黎曼猜想；OpenAI：GPT 6.3 Astra 使用增长迅速，一度掉速，已恢复；OpenAI 工作人员称 GPT 6.3 Astra 可按时间要求调整回答；Anthropic 更新 Claude 状态页统计方式；网传 Gemini 开放中国大陆实为旧标注，仅限 Workspace 网页版；G…",
@@ -32,11 +37,6 @@
       "date": "2026-12-08",
       "description": "阿里发布 HappyWan：单次 45 秒、支持 70 个参考；Qoder 限时免费开放 MiniMax M4，每日提供免费额度；OpenAI 等公司发起 Interoperable Context 工作组；Vidu AI 团队发布并开源 Vidu S3 模型；Cohere 发布并开源语音识别模型 Transcribe 2；Mistral 发布并开源 Mi…",
       "link": "https://daily.juya.uk/issues/2026-12-08/"
-    },
-    {
-      "date": "2026-12-07",
-      "description": "OpenCode 上线 SubQ Savant 1.4，支持 400 万上下文；MiniMax 推出 AI 助手 Bunny，已在 MiniMax Code 开放；MiniMax 创始人：M3 失败后全公司转向大模型，M4 或为国内最好模型；微软 CEO 纳德拉发文：AI 落地别只追最强模型，要按任务算性价比；OpenCode 合并 Google AI U…",
-      "link": "https://daily.juya.uk/issues/2026-12-07/"
     }
   ]
 }
