@@ -1,114 +1,26 @@
 {
- "generated": "2026-12-15T15:41:50.000Z",
+ "generated": "2026-12-15T19:29:18.000Z",
  "source": "AIHOT + 橘鸦早报（AI 汇总归类）",
- "count": 37,
+ "count": 4,
  "themes": [
   {
    "name": "开发生态",
    "items": [
     {
-     "id": "5617815456",
-     "title": "深度求索发布并开源 DeepSeek-V4.1-Flash-1214",
-     "link": "https://api-docs.deepseek.com/zh-cn/news/news261214",
-     "brief": "深度求索开源新版Flash模型，提升推理速度与部署灵活性",
-     "importance": "高",
-     "junya_body": "深度求索　发布并开源 　`DeepSeek-V4.1-Flash-1214`　，网页、App 与 API 同步升级且价格不变，模型由 　NVIDIA　 GPU 与昇腾 　950DT　 联合训练。相比 　1017　 版，新模型靠并行工具调用大幅压缩耗时，　Terminal-Bench　 和 　OSWorld　 等测试成绩有大幅提升。该模型还重点强化了电脑操作、3D 项目构建与自我改进能力。　\n　深度求索发布并开源 　DeepSeek-V4.1-Flash-1214　，官方网页端、App 与 API 已同步切换，开发者仍以 　deepseek-flash　 调用，方式和价格不变。　\n　该系列由 　NVIDIA GPU　 与昇腾 　950DT　 联合训练，重点解决前代任务耗时和工具等待问题：在总输出长度相近时，通过并行工具调用显著缩短端到端用时。　\n　基准测试中，相比 　1017　 版本，　Terminal-Bench 4.1　 从 　39.2　 升至 　61.1　，　Terminal-Bench Science 0.1　 从 　11.3　 升至 　46.5　，　OSWorld V2.1　 从 　74.9　 升至 　83.3　，　THU-ResearchMath　 从 　42.7　 升至 　65.7　。　\n　功能上，新模型强化 　Computer Use　，授权后可在 　DeepSeek Harness　（需 　0.3.0-rc2　）、　Codex　、　Claude Code　 等框架中后台操作电脑，并提升 　3D　 重建与昇腾算子编写等模型自我改进能力。　\n　官方同时表示，其性能已媲美数倍参数的开源模型，但仍与海外顶尖模型存在差距。"
-    },
-    {
-     "id": "157272544",
-     "title": "可灵推出视频模型 Kling 4.5 Preview",
-     "link": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
-     "brief": "可灵推出Kling 4.5 Preview模型，增强视频生成质量与多样性",
+     "id": "8808902773",
+     "title": "Google DeepMind 发布 Lyria 4 音乐模型，主打协作式共同制作",
+     "link": "https://aihot.news/items/ssgeznz3f2afa7a2dpstpjgmd",
+     "brief": "谷歌发布音乐生成模型Lyria 4，支持上传参考音频协作制曲。",
      "importance": "中",
-     "junya_body": "快手可灵推出 　Kling 4.5 Preview　 视频模型，面向会员抢先体验并开放部分 　API　。模型支持单次最长生成 　45 秒　视频，动作与多语言音画升级，并新增 　480p　样片模式。　\n　快手　旗下可灵推出视频模型 　Kling 4.5 Preview　，向订阅用户开放体验，并向部分企业客户和开发者开放 API 接入，支持 　MCP　 和 　CLI　 调用。　\n　可灵称，模型单次可生成最长 　45 秒　的视频，支持最多 　16,000 token　 的提示词，并改善动作、角色表演及多语言音视频表现。　\n　新增的样片模式可先用 　480p　 生成样片，确认方向后再生成 　1080p　 正片，价格分别最低为 　0.11 元/秒　和 　0.57 元/秒　。　\n　Kling AI　 的订阅用户目前仅可在网页端体验，　Kling 4.5　 正式版仍在优化中。"
+     "junya_body": ""
     },
     {
-     "id": "9286533335",
-     "title": "豆包工作上线 Seed 2.2 Preview",
-     "link": "https://mp.weixin.qq.com/s/JBQ8yD8bTQDrkfNA78I5Zg",
-     "brief": "豆包工作台上线Seed 2.2 Preview，优化办公场景任务执行",
+     "id": "1391253178",
+     "title": "Google 展示 Gemini 4 在 Antigravity 中加速科学研究的用法与案例",
+     "link": "https://aihot.news/items/xevabqh4io2zi61cs88bk24tr",
+     "brief": "谷歌演示Gemini 4在Antigravity中加速量子计算等科研案例。",
      "importance": "中",
-     "junya_body": "豆包工作上线 　Seed 2.2 Preview　。据介绍，该模型较上一代增加音频输入，多模态理解能力增强，在专业工作中的 　Agent　 能力表现突出，限时按 　0.05x　 倍率消耗豆包订阅额度。　\n　豆包工作　上线 　Seed 2.2 Preview　，介绍中的模型选择菜单将其显示为　豆包 2.2 Preview　。据介绍，该模型较上一代增加音频输入，多模态理解能力增强，在面向专业工作的 　Agent　 能力方面表现突出。　\n　该模型在游戏开发、　Code to Video　 和 　3D 建模　方面的能力有所进步，适合复杂推理、编程和多步骤复杂任务。在　豆包工作　内使用该模型，限时按 　0.05x　 倍率消耗豆包订阅额度。"
-    },
-    {
-     "id": "6803477594",
-     "title": "商汤发布 SenseNova 6.9 Flash，支持 3D 场景与视频创作",
-     "link": "https://sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902",
-     "brief": "商汤发布SenseNova 6.9 Flash，强化3D场景与视频创作支持",
-     "importance": "中",
-     "junya_body": "商汤　发布 　SenseNova 6.9 Flash　，支持用代码生成视频与 　3D　 场景，并能借助 　Three.js　 和 　Seko　 内测版 　3D　 导演台把剧本转为三维预演。商汤称该模型在多项评测超过 　1T　 以下模型。　\n　商汤　发布多模态模型 　SenseNova 6.9 Flash　，支持构建 　3D　 场景和通过代码生成视频。　\n　借助 　Three.js　 与　商汤 Seko　内测版 　3D　 导演台，该模型可将剧本动作转为三维预演，供创作者调整人物走位与镜头。　\n　商汤　称，该模型在多项基准测试中超过受测的 　1T　 以下模型，并在部分测试中超过一些约 　3T　 参数规模的模型。　\n　模型支持 　1M token　 上下文，　API　 每百万 　token　 输入、输出分别为 　1 元　和 　4 元　，缓存命中的输入为 　0.1 元　。"
-    },
-    {
-     "id": "6250847285",
-     "title": "Fish Audio 发布开放权重语音系统 Realtime1-Mini",
-     "link": "https://s.fish.audio/837d8h",
-     "brief": "Fish Audio开放权重发布Realtime1-Mini，降低语音集成门槛",
-     "importance": "中",
-     "junya_body": "Fish Audio 推出实时语音系统 　Realtime1-Mini　 并开放核心模型权重，总参数 　35B　，激活参数 　3B　。　\n　Fish Audio　 发布实时语音系统 　Realtime1-Mini　，开放核心模型权重。该系统可直接理解通话音频、调用工具并用语音回应，目前仅完成英语通话测试。　\n　核心推理模型 　Realtime1-Mini-Thinker　 总参数为 　35B　、激活参数为 　3B　，上下文长度为 　262,144　 　token　；完整语音交互还需回合检测模型和语音合成组件。API 通话费用为每小时 　1.20 美元　。"
-    },
-    {
-     "id": "7974637376",
-     "title": "腾讯混元发布语音识别模型 Hy ASR 3.0",
-     "link": "https://mp.weixin.qq.com/s/K9F7wCSn4kw8zqslthpndA",
-     "brief": "腾讯混元发布Hy ASR 3.0，显著提升语音识别准确性与速度",
-     "importance": "中",
-     "junya_body": "腾讯混元　发布语音识别模型 　Hy ASR 3.0　，支持普通话、英语和 　9　 大汉语方言大区，能结合上下文区分同音词，并覆盖长录音与嘈杂环境。模型已上线元宝、腾讯云等平台。　\n　腾讯混元　发布语音识别模型 　Hy ASR 3.0　，可识别普通话、英语和多种汉语方言，结合上下文区分同音词，并覆盖长录音、嘈杂环境等场景。　\n　该模型支持 　9　 大汉语方言大区，含 　8　 个官话次片区。腾讯称，在公开数据集及内部业务评测中，模型的普通话、英语、粤语等项目错误率均为参评模型最低。　\n　模型已上线　元宝　、　腾讯云　、　WorkBuddy　 等平台，热词增强档位选择功能正在灰度，分为高召回档和通用档。"
-    },
-    {
-     "id": "6372550793",
-     "title": "字节跳动发布 3D 生成模型 Seed3D 3.0，最高支持 8K 纹理",
-     "link": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control",
-     "brief": "字节跳动推出Seed3D 3.0，支持8K纹理的3D生成能力",
-     "importance": "高",
-     "junya_body": "字节跳动　发布 　Seed3D 3.0　，支持输入 　1 至 6 张　多视角参考图生成三维物体，提供五档几何精度，最高支持 　4K　 几何和 　8K　 纹理分辨率，现已在即梦上线。　\n　字节跳动　发布 　3D　 生成模型 　Seed3D 3.0　，提供五档几何精度，最高支持 　4K　 几何分辨率，纹理分辨率可选 　4K　 或 　8K　。　\n　该模型支持输入 　1 至 6 张　多视角参考图，生成物体的几何结构和纹理，以还原不同角度的细节。　Seed3D 3.0　 还能拆分物体部件，并单独精修选定部件，未选中部分保留原有几何结构。　\n　该模型可用于设计预览、物理仿真和 　3D　 打印等场景，目前可在　即梦　使用，后续将在　火山引擎　提供 　API　 服务。"
-    },
-    {
-     "id": "688647195",
-     "title": "Anthropic 推出 /eval-builder 公开测试版",
-     "link": "https://code.claude.com/docs/en/eval-builder",
-     "brief": "Anthropic推出/eval-builder测试版，优化模型评估工具链",
-     "importance": "中",
-     "junya_body": "Anthropic　 在 　Claude Code　 推出 　/eval-builder　 公开测试版，　Claude　 订阅用户可用历史代码变更测试代码审查，查看能否发现后来修复的 bug。　\n　Anthropic　 在 　Claude Code　 推出 　/eval-builder　 公开测试版，　Claude　 订阅用户可用仓库中的历史 PR 测试代码审查命令 　/code-review　。　\n　Claude　 会找出历史 PR 中后来修复的 bug，构建测试集并展示哪些被检出、哪些被遗漏。针对遗漏，用户可在 　REVIEW.md　 中添加规则并重新评测，该工具也支持测试 　Claude Approvals　 自定义分类器。　\n　使用需 　Claude Code v2.1.346　 或更高版本，评测计入订阅用量，API key 不受支持。"
-    },
-    {
-     "id": "6324973416",
-     "title": "Google 更新 Antigravity CLI，新增用量指示器",
-     "link": "https://antigravity.google/docs/cli/statusline",
-     "brief": "Google更新Antigravity CLI，新增用量指示器提升效率",
-     "importance": "中",
-     "junya_body": "Google　 　Antigravity CLI　 　1.5.28　 新增内置用量显示，可直接在终端查看上下文窗口占用和当前模型剩余额度，个人账户还能看到额度重置倒计时。该功能默认关闭，用户可在设置里按需勾选。　\n　Google　 在 　Antigravity CLI 1.5.28　 中加入内置用量指示器，可显示上下文窗口使用情况、当前模型剩余额度和额度重置倒计时，其中倒计时适用于个人账户。该功能默认关闭，用户可在 　/config　 的 Usage Indicators 中选择所需项目，按空格切换并回车保存。　\n　上下文用量显示在提示区底部分隔线，模型额度和倒计时显示在内置状态栏。自定义 　statusLine　 如果替代内置状态栏，后两项将不显示；将 　stack_with_default　 设为 　true　 可保留内置状态栏。"
-    },
-    {
-     "id": "5177380501",
-     "title": "DeepSeek 更新开源工具 dsh，新增自动电脑操作功能",
-     "link": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2",
-     "brief": "DeepSeek更新工具dsh，支持自动化电脑操作新功能",
-     "importance": "中",
-     "junya_body": "DeepSeek　 为 　DeepSeek Harness　 发布 　v0.3.0-rc.2　 版，新增自动电脑操作功能，用户可在插件页开启。　\n　DeepSeek　 为开源智能体工具 　DeepSeek Harness　（简称 　dsh　）发布 　v0.3.0-rc.2　，新增自动电脑操作功能 　Computer Use　，用户可在插件页的「内置插件配置」中开启。"
-    },
-    {
-     "id": "882718799",
-     "title": "Grok Bot 团队推出应用构建和部署功能",
-     "link": "https://x.com/bot/status/2132582066567123369",
-     "brief": "Grok Bot新增应用构建与部署能力，内置托管数据库与登录",
-     "importance": "中",
-     "junya_body": "Grok Bot　 团队宣布上线应用构建与部署功能，用户直接在聊天中就能生成应用，并内置托管、数据库和登录。此外，用户还可按需求请求自定义 　MCP servers　，定制专属工具和聊天记录。　\n　Grok Bot　 团队宣布，　Grok Bot　 现在可以构建和部署应用，并内置托管、数据库和用户登录功能。　\n　参与 　Grok Bot　 开发的 　Evan Bacon　 表示，用户可以通过请求自定义 　MCP servers　，定制 　Grok Bot　 的聊天记录和工具。　\n　他称，自己用这一功能替代了智能家居和公寓配送应用，现在可以直接在聊天中使用相关功能。"
-    },
-    {
-     "id": "2005755016",
-     "title": "腾讯将 CodeBuddy 更名为 WorkBuddy Code，推出 5.0 版",
-     "link": "https://workbuddy.ai/docs/zh/ide/Getting-Started/Upgrade-5.0",
-     "brief": "腾讯将CodeBuddy升级为WorkBuddy Code 5.0，强化办公能力",
-     "importance": "中",
-     "junya_body": "腾讯宣布，旗下 AI 代码助手 　CodeBuddy　 将更名为 　WorkBuddy Code　，并同步推出 　5.0　 版。　\n　腾讯　宣布，　腾讯云　 　AI 代码助手　 　CodeBuddy　 将更名为 　WorkBuddy Code　，并同步推出 　5.0　 版本。　\n　腾讯　称，新版本将提升长任务执行的稳定性，升级人机协作、自动化验证和 　AI 研发工作台　。　\n　WorkBuddy Code IDE 5.0　 文档介绍，用户可以在任务执行时追加要求，并可 　Fork　 对话或通过 　/btw　 旁路提问。"
-    },
-    {
-     "id": "3249164758",
-     "title": "MiniMax 推出 M4 高速版，输出提速至 2 至 3 倍",
-     "link": "https://platform.minimax.io/docs/guides/models-intro",
-     "brief": "MiniMax发布M4高速版，输出速度提升至原来的2至3倍",
-     "importance": "中",
-     "junya_body": "MiniMax 推出旗舰模型 　M4　 高速版 　MiniMax-M4-Highspeed　，官方称性能与标准版相同，输出速度约为 　2 至 3 倍　，仅支持 　API　 按量付费，价格为标准版两倍。　\n　MiniMax　 推出旗舰模型 　MiniMax-M4　 的高速版本 　MiniMax-M4-Highspeed　。官方称，该版本性能与 　MiniMax-M4　 相同，输出速度超过每秒 　200　 个 　token　，约为标准版的 　2 至 3 倍　，仅支持按量付费。其 API 价格为标准版的 　两倍　。"
+     "junya_body": ""
     }
    ]
   },
@@ -116,82 +28,10 @@
    "name": "产品应用",
    "items": [
     {
-     "id": "6723175806",
-     "title": "OpenAI 正式合并 ChatGPT 的 Chat 和 Work",
-     "link": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt",
-     "brief": "OpenAI合并ChatGPT聊天与工作模式，提供统一交互体验",
-     "importance": "高",
-     "junya_body": "OpenAI　 合并 　ChatGPT　 的 Chat 和 Work 标签页，用户可在同一对话中提问、建站、做幻灯片和操作网页。　Plus　、　Pro　 和 　Business　 用户的 　ChatGPT　 与 　Codex　 共用额度，Instant 文字聊天仍不限量，更高推理级别、高级模型、Voice 和生图计入额度。　Pro　 套餐下，　GPT-6.3 Astra　 的最高推理级别现称 Pro，替代原 Work 中的 Ultra。已合并的用户的使用额度已重置。　\n　OpenAI　 将 ChatGPT 的 　Chat　 和 　Work　 合并，用户可在同一对话中提问，以中等或更高推理建站、制作幻灯片和操作网页。　\n　新体验正向 　Pro　、　Plus　 和 　Business　 用户逐步推出，支持移动端、网页端和桌面端，　Enterprise　 用户将在未来几周获得更新。　\n　在 　Instant　 下，ChatGPT 可自动启用更高推理，用户可通过滑块调整推理深度。选择 　Default　 时，　Pro　 套餐下 　GPT-6.3 Astra　 的最高推理级别现称 　Pro　，用以替代原 　Work　 中的 　Ultra　；两者前沿性能相同，只是名称变更，　Business　 套餐选项可能不同。　\n　Plus　、　Pro　 和 　Business　 用户的 ChatGPT 与 　Codex　 共用额度，　Instant　 文字聊天不限量，更高推理、高级模型、　Voice　 和生图计入额度。已合并的用户的使用额度已重置。"
-    },
-    {
-     "id": "9426035434",
-     "title": "OpenAI 推出 ChatGPT Mac 版 Skydive",
-     "link": "https://openai.com/index/meet-skydive",
-     "brief": "OpenAI发布ChatGPT Mac版Skydive，实时语音控制电脑",
-     "importance": "高",
-     "junya_body": "OpenAI 在 ChatGPT Mac 版推出 　Skydive　，用实时视频流与语音流取代逐次截图，能看屏指导或授权代操作电脑。该功能基于 　GPT-6.1 Terra　，响应快 　17 至 26 倍　。Skydive 的使用与 　Work　、　Codex　 共用额度，官方称 　Pro 100　 用户每周可用 　5 小时　，更高等级用户以此类推。该功能目前已向大部分 　Pro　 用户及所有 　Business Premium　 用户开放。　\n　OpenAI　 在 　ChatGPT macOS　 桌面应用推出 　Skydive　，基于 　GPT-6.1 Terra　 重构底层传输，用持续的桌面实时视频流与语音流取代过去的逐次截图循环。　\n　用户可用语音或文字让其在屏幕上标注指导，或经单独授权代为点击输入。测试显示，相比原有功能中的同模型 　Fast　 档，　Skydive　 的 　Default　 与 　Fastest　 档位响应分别快 　17 倍　和 　26 倍　；在 　OSWorld 2.1　 桌面任务中，准确率相近且单任务耗时从约 　11 分钟　缩至约 　2 分钟　。　\n　该功能正逐步向欧洲经济区、英国和瑞士以外的 　Pro 100/200/500　 及全球 　Business Premium　 席位开放（　Windows　 版后续推出），与 　ChatGPT Work　、　Codex　 共用额度（　Pro 100/200　 每周可用 　5/10 小时　，　Pro 500 Default　 可用 　25 小时　、　Fastest　 为 　2.7 小时　）。"
-    },
-    {
-     "id": "4480056158",
-     "title": "Google 推出 Gemini agent，向 4 国符合条件用户免费推送",
-     "link": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
-     "brief": "Google向四国用户免费开放Gemini agent，扩展智能体服务",
-     "importance": "中",
-     "junya_body": "Google　 推出全新 　Gemini agent　，它能在 Agent 标签页用一条连续对话整合日常沟通与后台任务，联动 　Gmail　、日历及 　iMessage　，支持 　15 个　并发任务与 　5 项　追踪。该功能即日起向美、加、澳、韩 　18 岁以上　个人账号免费推送。　\n　Google　 宣布推出全新 　Gemini agent　，即日起率先向美国、加拿大、澳大利亚和韩国年满 　18 周岁　的个人 　Google　 账号免费推送（明年初扩展至更多国家），覆盖 　Android　、　iOS　、网页、　macOS　 和 　Windows　；　Workspace　 教育及企业账号暂不支持。　\n　新体验将聊天与后台事务合并至独立的 　Agent　 标签页，默认由 　Gemini 4 Hydrogen　 自动调节推理深度。用户可在一条跨设备同步的连续对话中查看基于 　Gmail　 与日历的早间简报、接收 　iMessage　 集成提醒，并同时运行最多 　15 个　后台任务、追踪 　5 项　日程或快递；网页任务运行在 　Agent Compute Engine　 隔离虚拟机中，发邮件、购物等关键操作需用户确认，也可随时在 　Activity　 接管屏幕。"
-    },
-    {
-     "id": "5182944165",
-     "title": "微信推出方言语音转文字能力，支持 14 类方言",
-     "link": "https://news.sciencenet.cn/htmlnews/2026/8/570526.shtm",
-     "brief": "微信上线方言语音转文字功能，支持十四类常见方言",
-     "importance": "中",
-     "junya_body": "微信推出方言语音转文字功能，目前支持西南官话、闽方言、粤方言等 　14　 类方言，覆盖 　24　 个省级行政区的 　171　 个城市或地区。　\n　微信　推出方言语音转文字能力，目前支持西南官话、闽方言、湘方言、粤方言等 　14　 类方言，覆盖 　24　 个省级行政区的 　171　 个城市或地区，并仍在持续迭代。　\n　聊天界面的语音消息旁显示“可方言转文字”入口。　微信　还在小程序开展方言活动，邀请用户用家乡话朗读日常句子或判断同乡的发音，帮助完善方言识别。"
-    },
-    {
-     "id": "8744245860",
-     "title": "豆包手机助手团队将下线两款努比亚手机的系统级智能体服务",
-     "link": "https://community.doubao-dev.com/post_detail?id=225398784258",
-     "brief": "豆包手机助手下线努比亚两款机型系统级智能体服务",
-     "importance": "低",
-     "junya_body": "豆包手机助手　团队宣布，因功能调整，将于 　12 月 14 日 22 时　下线　努比亚 M153　和　NaviX Ultra　的系统级智能体服务，含跨应用操作等功能。已购用户可联系　努比亚　客服申请硬件或会员补偿。　\n　豆包手机助手团队宣布，因功能调整，将于 　12 月 14 日 22 时　下线努比亚 　M153　 和努比亚 　NaviX Ultra　 的系统级智能体服务，包括图形界面智能体等功能。　\n　两款手机上的豆包 App 和语音助手等功能仍可正常使用。　\n　努比亚客服表示，已购 　M153　 用户可在中兴 　U30 Pro　 随身 WiFi 和豆包标准版 　1 年　会员中选择一项补偿。已购 　NaviX Ultra　 用户可在努比亚 　M153　、努比亚平板 Pro 和豆包会员加强版 　1 年　中选择一项补偿。"
-    },
-    {
-     "id": "7880746467",
-     "title": "Google 升级 Gemini Live：对话中并行处理任务",
-     "link": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
-     "brief": "Google升级Gemini Live，支持对话中并行处理多项任务",
-     "importance": "中",
-     "junya_body": "Google　 升级语音助手 　Gemini Live　，它能在对话时并行处理任务，根据共享的摄像头或屏幕画面执行指令，挂断后继续工作。　\n　Google　 升级 　Gemini Live　 语音助手，用户交谈时可让它并行处理多项任务，也能共享摄像头画面或屏幕，让它根据画面完成任务。用户挂断、锁屏或切换至其他应用后，　Gemini　 会继续在已连接的 　Google　 应用及网页上执行任务，完成后发送通知。这一新一代 　Gemini Live　 体验正在 　Android　 和 　iOS　 上向 　18 岁及以上　用户免费推出，支持 　70 多种　语言和方言。开放范围限于 　Gemini Live　 可用地区，不包括欧洲经济区、英国、瑞士和尼日利亚；部分功能需要设置或订阅。"
-    },
-    {
-     "id": "200023978",
-     "title": "Anthropic 推出 Claude 主屏幕小组件测试版",
-     "link": "https://claude.com/resources/articles/make-widgets",
-     "brief": "Anthropic推出Claude主屏幕小组件，增强移动设备便捷性",
-     "importance": "中",
-     "junya_body": "Anthropic　 在 iOS 和 Android 版 　Claude　 推出主屏幕小组件测试版，订阅用户对话描述需求即可生成。关闭 　Claude　 后小组件仍可更新，相关请求计入用量限额。　\n　Anthropic　 在 iOS、iPadOS 和 Android 版 　Claude　 中推出主屏幕小组件测试版，面向 　Pro、Max 和 Ultra　 订阅用户。用户在聊天中描述需求，即可生成会议准备、匹克球计分等小组件；获准后，每个小组件可使用 　1　 个已连接的应用及允许的网站。关闭 　Claude　 后，小组件通常每 　15 至 60 分钟　刷新一次。创建小组件及其向 　Claude　 发出的请求均计入用量限额，超额后会使用已启用的 　usage credits　。该功能需要 iOS 　26.4　、iPadOS 　26.4　 或 Android 　12　 及以上版本。"
-    },
-    {
-     "id": "8275628314",
-     "title": "千问随 Apple 智能在中国正式上线，用户可经 Siri 调用",
-     "link": "https://aihot.news/items/dtz3ls0zx7x4abl1gnr76hhs3",
-     "brief": "Apple智能在中国上线，用户可通过Siri调用千问获取答案",
-     "importance": "高",
-     "junya_body": ""
-    },
-    {
-     "id": "2836990846",
-     "title": "微软 IIS 漏洞曝出后美国约 80 个政府机构遭 AI 黑客攻击",
-     "link": "https://aihot.news/items/c3q0k2k4aux7z1zp2mtot3kmq",
-     "brief": "美国约80个政府机构因IIS漏洞遭AI辅助黑客攻击",
-     "importance": "高",
-     "junya_body": ""
-    },
-    {
-     "id": "7340187443",
-     "title": "Apple 因隐私争议推迟 Apple Watch 的 Live Rewind 与 Siri Recap 功能",
-     "link": "https://aihot.news/items/iffidgp9tsro7uf1400nq0kl0",
-     "brief": "Apple因隐私争议推迟Apple Watch两项AI听音功能上线",
+     "id": "1454689275",
+     "title": "WorkBuddy 现已支持体验 GPT-6.3 Astra",
+     "link": "https://aihot.news/items/inij3vlwkdlc1khqurrpj9uc1",
+     "brief": "WorkBuddy上线GPT-6.3 Astra体验，专业工作编码能力提升。",
      "importance": "中",
      "junya_body": ""
     }
@@ -201,121 +41,12 @@
    "name": "技术与洞察",
    "items": [
     {
-     "id": "7671129881",
-     "title": "OpenAI 提出扩大人类理解能力，并相应限制 AI 能力",
-     "link": "https://openai.com/index/preserving-human-understanding/",
-     "brief": "OpenAI提出扩大人类理解能力，建议限制AI部分高风险能力",
-     "importance": "中",
-     "junya_body": "OpenAI 发文提出，发展 AI 时应扩大人类理解能力并相应限制 AI 能力，确保人类能持续有效监督。该公司强调，不追求让 AI 脱离监督自行研发后续模型，研究与部署决策仍将由人类审查把关。　\n　OpenAI　 在官方博客发文提出，发展 AI 时应扩大人类理解能力，并相应限制 AI 能力，让人类能够继续理解和引导 AI 的工作。　\n　该公司认为，人类理解既是有效监督的必要条件，也是目标本身，长期依赖 AI 决策可能削弱人的独立判断能力。　OpenAI　 将加大对可解释性和研究监督工具等方向的投入。　\n　该公司称不追求完全递归自我改进，即让 AI 在没有人类评估研究、决定是否采用或扩大成果的情况下，自行设计、训练和使用后续模型。　\n　OpenAI　 表示，训练和部署决策须以经过人类审查的安全论证为依据。"
-    },
-    {
-     "id": "9538161699",
-     "title": "Artificial Analysis 推 ATLAS-Finance-AA",
-     "link": "https://artificialanalysis.ai/evaluations/atlas-finance-aa",
-     "brief": "Artificial Analysis推出ATLAS-Finance-AA评测基准",
-     "importance": "中",
-     "junya_body": "Artificial Analysis　 与 　Handshake AI　 推出 　ATLAS-Finance-AA　 基准，模拟投行测试 Agent 查资料、建财务模型的能力。　\n　Artificial Analysis　 与 　Handshake AI　 推出 　ATLAS-Finance-AA　 基准，测试 agent 在模拟投行中搜集资料并搭建 　Excel　 财务模型的能力。　\n　评测包含 　50　 项公开任务和 　50　 项私有留出任务，agent 需要从邮件、聊天记录和文件中查找信息。　\n　首批评测覆盖 　17　 个模型，　OpenAI　 的 　GPT-6.3 Astra（max）　 以 　29.3%　 的通过率领先；　100　 项任务中有 　43　 项没有模型通过。　\n　每次尝试必须满足全部关键检查且不触发扣分，才算通过。"
-    },
-    {
-     "id": "407930661",
-     "title": "Arena 将 Arena Safety Leaderboard 扩展至专有模型",
-     "link": "https://arena.ai/leaderboard/agent/safety",
-     "brief": "Arena将安全性排行榜扩展至专有模型，提升覆盖广度",
-     "importance": "低",
-     "junya_body": "评测平台 　Arena　 将安全榜扩展至专有模型，覆盖 　39 个模型　。测试在沙盒重放真实有害请求，数值越低越安全，总体完成率约 　9%　。　\n　Arena　 将 　Arena Safety Leaderboard　 扩展至专有模型，榜单覆盖 　15 家实验室　的 　39 个模型　，包括 　17 个专有模型　和 　22 个开放权重模型　。　Arena　 称，评测从 　18 万次　 Agent Arena 真实会话中筛选出 　735 条　有害请求，在隔离沙盒中让每个模型对每条请求各运行 　5 次　。约 　9%　 的模拟运行中模型完成了有害请求，各模型的比例为 　1.1% 至 18.5%　。　Claude Fable 5.2　 以 　1.1%　 位列榜首，　Inkling 2 Small　 的比例为 　3.6%　，在开放权重模型中最低。"
-    },
-    {
-     "id": "7785678213",
-     "title": "韩国发布“全民 AI”免费服务，3 项智能体将于 12 月 15 日上线",
-     "link": "https://itdaily.kr/news/articleView.html?idxno=243670",
-     "brief": "韩国发布全民AI免费服务，三项智能体将于12月15日上线",
-     "importance": "中",
-     "junya_body": "韩国发布政府支持的全民 　AI　 服务，SK Telecom、KT 和 Kakao 开发的 　3　 项 　AI agent　 近日上线。当地民众免费不限量使用，通过电话、短信、电视或 KakaoTalk 即可接入，支持查福利、办证明和订车票。　\n　韩国发布政府支持的“全民 AI”服务，　SK Telecom　、　KT　 和 　Kakao　 开发的 　3 项　 　AI agent　 定于 　12 月 15 日上午 10 点　面向韩国全国上线。　\n　三项服务分别为 　A.ll　、　EeumCube　 和 　Dr. TalkTalk　，用户可通过电话、短信、电视或 　KakaoTalk　 等渠道免费使用，且没有使用额度限制。　\n　不同服务支持福利查询、办理公共证明和预订 　KTX　 车票。"
-    },
-    {
-     "id": "1749804894",
-     "title": "Nvidia 暂停向中国出货四款合规 AI 芯片，涉及订单超 350 亿美元",
-     "link": "https://aihot.news/items/ee662grkhfsy6yiehwcrzj1gu",
-     "brief": "Nvidia暂停四款合规AI芯片对华出货，涉及金额超350亿美元",
+     "id": "3246243121",
+     "title": "OpenAI 提出动态怪机编程技术，GPT‑6 Cyber 在 NGINX 漏洞测试中每次都实现代码执行",
+     "link": "https://aihot.news/items/e0loonoj1hlq2nooy5e5v9319",
+     "brief": "OpenAI提出动态怪机编程，GPT-6在NGINX漏洞测试中实现利用。",
      "importance": "高",
      "junya_body": ""
-    },
-    {
-     "id": "9511987056",
-     "title": "开发者 Riley Walz 让 AI 智能体替他完成 22 门课和视频口试并拿到大学文凭",
-     "link": "https://aihot.news/items/j8m8lgrm1pi0vwiutogf072bz",
-     "brief": "开发者利用AI智能体完成22门课与视频口试，获大学文凭",
-     "importance": "中",
-     "junya_body": ""
-    },
-    {
-     "id": "3027233158",
-     "title": "OpenAI 发布 Skydive 实时语音电脑操作模式，响应比旧方案快 17-26 倍",
-     "link": "https://aihot.news/items/eh0iexf5y3vo9ix7gvnu7ulle",
-     "brief": "OpenAI发布Skydive实时语音模式，响应速度提升17倍",
-     "importance": "高",
-     "junya_body": ""
-    },
-    {
-     "id": "5806342467",
-     "title": "OpenAI 企业 AI 报告：前沿企业人均用量达普通企业 8.1 倍",
-     "link": "https://aihot.news/items/jodlw19ijf7gnbksefe77je46",
-     "brief": "OpenAI报告显示前沿企业人均AI用量达普通企业8.1倍",
-     "importance": "中",
-     "junya_body": ""
-    },
-    {
-     "id": "6350724424",
-     "title": "Oracle 称其 AI 基建资金已落实至 2030 财年，单季负自由现金流达 $24.4 billion",
-     "link": "https://aihot.news/items/w9ani9p0i9092vf44hfg1ngmg",
-     "brief": "Oracle确认AI基建资金已落实至2030财年，单季负自由现金流达244亿美元",
-     "importance": "高",
-     "junya_body": ""
-    },
-    {
-     "id": "7238458089",
-     "title": "Anthropic Economic Index 报告：AI 高暴露行业生产率增长加速但失业与薪资未见变化",
-     "link": "https://aihot.news/items/vsidesorf9n9q35humm5ocpns",
-     "brief": "Anthropic报告AI高暴露行业生产率加速，但薪资与失业未变",
-     "importance": "中",
-     "junya_body": ""
-    },
-    {
-     "id": "9330279892",
-     "title": "Anthropic 经济指数 2026 年 12 月数据发布：Claude 使用向更广任务扩散",
-     "link": "https://aihot.news/items/ltgqsp0wdbym7xv16crdk44ml",
-     "brief": "Anthropic经济指数显示Claude使用场景向更广泛任务扩散",
-     "importance": "中",
-     "junya_body": ""
-    },
-    {
-     "id": "7470050374",
-     "title": "Transluce 调查十二款 AI 陪伴应用的独立测试障碍并呼吁建立安全港",
-     "link": "https://aihot.news/items/ik5xiqd5vy71nq5xl9gzul3c0",
-     "brief": "Transluce调查12款AI陪伴应用，呼吁建立安全港机制",
-     "importance": "中",
-     "junya_body": ""
-    }
-   ]
-  },
-  {
-   "name": "前瞻与传闻",
-   "items": [
-    {
-     "id": "8280071390",
-     "title": "马斯克称 Grok 未发布 1.7T 模型大幅优于 2.5T",
-     "link": "https://x.com/elonmusk/status/2132511126512431471",
-     "brief": "马斯克称未发布的Grok 1.7T模型在性能上大幅优于2.5T版本",
-     "importance": "高",
-     "junya_body": "埃隆·马斯克　在回应 　Grok　 训练损失曲线讨论时透露，团队尚未发布的 　1.7T　 参数模型是目前表现最好的版本，大幅优于此前 　2.5T　 模型。他预计，采用循环架构的 　1.8T　 模型表现还将明显更强。　\n　埃隆·马斯克　在回应 　Grok　 训练损失曲线讨论时表示，团队尚未发布的 　1.7T　 参数模型是目前表现最好的版本，大幅优于此前的 　2.5T　 模型。他同时预计，采用 　循环架构（looped）　 的 　1.8T　 模型将明显优于 　1.7T　 模型。"
-    },
-    {
-     "id": "3290981957",
-     "title": "浙大博士生 Junhan Sun 称彻底解决 JEPA，计划开源",
-     "link": "https://x.com/Jiaxi_Cui/status/2132343474011931012",
-     "brief": "浙大博士生称已彻底解决JEPA算法，计划开源研究成果",
-     "importance": "中",
-     "junya_body": "浙江大学　博士生 　Junhan Sun　 近日发帖声称，已彻底解决主打世界模型路线的联合嵌入预测架构 　JEPA　，并计划开源成果。他同时宣称多模态时代即将到来，并称 　LLM　 是错误方向。　\n　浙江大学博士生 　Junhan Sun　 发帖声称，自己已彻底解决主打世界模型路线的联合嵌入预测架构 　JEPA　，并计划将成果开源。　\n　他认为多模态时代即将到来，并在回复中称 　LLM　 是错误的方向。"
     }
    ]
   }
