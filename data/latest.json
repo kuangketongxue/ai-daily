@@ -1,8 +1,13 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "source": "https://daily.juya.uk/rss.xml",
   "count": 7,
   "items": [
+    {
+      "date": "2026-12-15",
+      "description": "深度求索发布并开源 DeepSeek V4.1 Flash 1214；OpenAI 正式合并 ChatGPT 的 Chat 和 Work；OpenAI 推出 ChatGPT Mac 版 Skydive；Google 推出 Gemini agent，向 4 国符合条件用户免费推送；可灵推出视频模型 Kling 4.5 Preview；豆包工作上线 Seed…",
+      "link": "https://daily.juya.uk/issues/2026-12-15/"
+    },
     {
       "date": "2026-12-14",
       "description": "Google Antigravity 被指高强度写盘，反复重写后台日志；OpenAI 员工确认 GPT 6.3 Astra 三倍用量政策将长期生效；Google 员工称 Gemni 4 Neon 很快提供持久模式；MiniMax 为 M Plan 上线 DeepSeek V4.1 Flash；Anthropic 明确跨对话审查，Claude 安卓新版现新检…",
@@ -32,11 +37,6 @@
       "date": "2026-12-09",
       "description": "Google 发布 Nano Banana 3：支持图层拆分与透明背景；OpenAI 推出 dotmail，dot 可获得邮箱地址；MiniMax 发布 MiniMax Code 技术报告并开源核心代码；Command Code 上线匿名模型 Crux Alpha；TRAE 中国版为新用户提供 MiniMax M4 限免；OpenCode Go 和 Go…",
       "link": "https://daily.juya.uk/issues/2026-12-09/"
-    },
-    {
-      "date": "2026-12-08",
-      "description": "阿里发布 HappyWan：单次 45 秒、支持 70 个参考；Qoder 限时免费开放 MiniMax M4，每日提供免费额度；OpenAI 等公司发起 Interoperable Context 工作组；Vidu AI 团队发布并开源 Vidu S3 模型；Cohere 发布并开源语音识别模型 Transcribe 2；Mistral 发布并开源 Mi…",
-      "link": "https://daily.juya.uk/issues/2026-12-08/"
     }
   ]
 }
