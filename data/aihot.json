@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-15T19:29:18.000Z",
+ "generated": "2026-12-16T00:14:07.000Z",
  "source": "AIHOT + 橘鸦早报（AI 汇总归类）",
- "count": 4,
+ "count": 6,
  "themes": [
   {
    "name": "开发生态",
    "items": [
     {
-     "id": "8808902773",
-     "title": "Google DeepMind 发布 Lyria 4 音乐模型，主打协作式共同制作",
-     "link": "https://aihot.news/items/ssgeznz3f2afa7a2dpstpjgmd",
-     "brief": "谷歌发布音乐生成模型Lyria 4，支持上传参考音频协作制曲。",
+     "id": "1391253178",
+     "title": "Google 展示 Gemini 4 在 Antigravity 中加速科学研究的用法与案例",
+     "link": "https://aihot.news/items/xevabqh4io2zi61cs88bk24tr",
+     "brief": "Google 发布 Gemini 4 科研加速工具，助力量子计算与蛋白设计",
      "importance": "中",
      "junya_body": ""
     },
     {
-     "id": "1391253178",
-     "title": "Google 展示 Gemini 4 在 Antigravity 中加速科学研究的用法与案例",
-     "link": "https://aihot.news/items/xevabqh4io2zi61cs88bk24tr",
-     "brief": "谷歌演示Gemini 4在Antigravity中加速量子计算等科研案例。",
-     "importance": "中",
+     "id": "1454689275",
+     "title": "WorkBuddy 现已支持体验 GPT-6.3 Astra",
+     "link": "https://aihot.news/items/inij3vlwkdlc1khqurrpj9uc1",
+     "brief": "WorkBuddy 接入 GPT-6.3 Astra，提供编码与视觉设计前沿体验",
+     "importance": "低",
      "junya_body": ""
     }
    ]
@@ -28,10 +28,26 @@
    "name": "产品应用",
    "items": [
     {
-     "id": "1454689275",
-     "title": "WorkBuddy 现已支持体验 GPT-6.3 Astra",
-     "link": "https://aihot.news/items/inij3vlwkdlc1khqurrpj9uc1",
-     "brief": "WorkBuddy上线GPT-6.3 Astra体验，专业工作编码能力提升。",
+     "id": "4606853205",
+     "title": "ChatGPT dotmail 向 Plus 用户开放，dot 可收发邮件代你处理任务",
+     "link": "https://aihot.news/items/ao74grk99lajqn93fjqds0ape",
+     "brief": "ChatGPT 向付费用户开放 dotmail，支持 AI 代理自动收发邮件处理任务",
+     "importance": "高",
+     "junya_body": ""
+    },
+    {
+     "id": "5314334297",
+     "title": "实测分享 GPT-6.3 Astra 的 5 种多模态玩法，从笔迹还原到自动配音",
+     "link": "https://aihot.news/items/bg38c13zwbppoy0q57ac0qlma",
+     "brief": "实测 GPT-6.3 Astra 多模态能力，实现笔迹还原、视频解说及配音",
+     "importance": "中",
+     "junya_body": ""
+    },
+    {
+     "id": "8808902773",
+     "title": "Google DeepMind 发布 Lyria 4 音乐模型，主打协作式共同制作",
+     "link": "https://aihot.news/items/ssgeznz3f2afa7a2dpstpjgmd",
+     "brief": "DeepMind 发布 Lyria 4 音乐模型，支持协作共制、风格转换及歌词翻译",
      "importance": "中",
      "junya_body": ""
     }
@@ -44,7 +60,7 @@
      "id": "3246243121",
      "title": "OpenAI 提出动态怪机编程技术，GPT‑6 Cyber 在 NGINX 漏洞测试中每次都实现代码执行",
      "link": "https://aihot.news/items/e0loonoj1hlq2nooy5e5v9319",
-     "brief": "OpenAI提出动态怪机编程，GPT-6在NGINX漏洞测试中实现利用。",
+     "brief": "OpenAI 提出动态怪机编程技术，GPT-6 Cyber 在漏洞测试中成功执行代码",
      "importance": "高",
      "junya_body": ""
     }
