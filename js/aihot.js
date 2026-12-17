@@ -43,6 +43,14 @@
 
   function impStars(v) { return v === '高' ? '高' : (v === '中' ? '中' : (v === '低' ? '低' : '')); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* 2026-12-17：链接只允许 http(s) 绝对地址（与 js/md.js 的 safeUrl 同口径）。
+     esc 只转义 HTML 实体、不拦 javascript: 协议；AIHOT 数据若含 javascript: 链接，
+     点一下就在本站同源执行、可窃取 localStorage 里的令牌。非法链接返回空串，
+     调用方降级为纯文本标题（不加 href）。 */
+  function safeUrl(u) {
+    var s = String(u == null ? '' : u).trim().replace(/[\u0000-\u001f\u007f]/g, '');
+    return /^https?:\/\//i.test(s) ? esc(s) : '';
+  }
 
   fetch('data/aihot.json?t=' + Date.now())
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -72,15 +80,18 @@
           var imp = it.importance ? '<span class="ah-imp ' + esc(it.importance) + '">' + impStars(it.importance) + '</span>' : '';
           var hasBody = !!it.junya_body;
           /* 有橘鸦介绍：点标题先展开正文；没有：直接开原文（新窗口） */
+          var linkHref = safeUrl(it.link);
           var titleHtml = hasBody
             ? '<a class="ah-title ah-toggle" href="javascript:void(0)">' + esc(it.title) + imp + '</a>'
-            : '<a class="ah-title" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title) + imp + '</a>';
+            : (linkHref
+                ? '<a class="ah-title" href="' + linkHref + '" target="_blank" rel="noopener">' + esc(it.title) + imp + '</a>'
+                : '<span class="ah-title">' + esc(it.title) + imp + '</span>');
           var body = document.createElement('div');
           body.className = 'ah-body';
           body.innerHTML = titleHtml
             + (it.brief ? '<p class="ah-brief">' + esc(it.brief) + '</p>' : '')
             + (hasBody ? '<div class="ah-detail" hidden><p>' + esc(it.junya_body) + '</p>'
-                + '<a class="ah-src" href="' + esc(it.link) + '" target="_blank" rel="noopener">查看原文 ↗</a></div>' : '');
+                + (linkHref ? '<a class="ah-src" href="' + linkHref + '" target="_blank" rel="noopener">查看原文 ↗</a>' : '') + '</div>' : '');
           if (hasBody) {
             body.querySelector('.ah-toggle').addEventListener('click', function () {
               var dd = body.querySelector('.ah-detail');
