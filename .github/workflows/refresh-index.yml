@@ -35,21 +35,14 @@ jobs:
       - name: 生成日期索引与首屏轻量索引
         run: python scripts/build-dates.py
 
-      # v6（2026-12-13）：热点是附属内容，不能拖垮当天的日期索引。
-      # 实测近 100 次运行有 24 次在这一步 HTTPError 失败 → 索引与部署一并丢失。
-      - name: 拉 AI 热点（AIHOT）并按主题处理
-        continue-on-error: true
-        env:
-          AI_API_KEY: ${{ secrets.AIHOT_AI_KEY }}
-          AI_BASE_URL: ${{ secrets.AIHOT_AI_BASE }}
-          AI_MODEL: ${{ secrets.AIHOT_AI_MODEL }}
-        run: python scripts/process-aihot.py
+      # 2026-12-17：AI 热点（AIHOT）整条流水线已砍掉（内容与早报重复、引入 AI key 与多个失败点）。
+      # 现在只保留「看 juya 日报 + 收藏单条到 GitHub 仓库」两件核心事。
 
       - name: 有变化才提交
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/dates.js data/dates.json data/latest.json data/aihot.json data/aihot-seen.json
+          git add data/dates.js data/dates.json data/latest.json
           if git diff --staged --quiet; then
             echo "索引无变化，跳过提交"
           else
