@@ -4,6 +4,11 @@
   "count": 7,
   "items": [
     {
+      "date": "2026-12-18",
+      "description": "Anthropic 公开 Claude 参与提出的数百项生物学猜想，资助科学家验证；Claude 测试电脑端跨应用语音输入和手机端双向翻译；Mistral 联合 NVIDIA 推出 Mistral 5 Flash 与 Nano 预览版权重；腾讯发布 Hy Image3.5 正式版，新增视觉指代、透明图与组图生成；千问 AI 平台上线 HappyWan 4K…",
+      "link": "https://daily.juya.uk/issues/2026-12-18/"
+    },
+    {
       "date": "2026-12-17",
       "description": "Google 推出网络安全模型 Gemini Titanium；Google 发布 Gemini Live 1 和 Live Duplex 1；Google 更新 Windows 版 Gemini，支持连接本地文件夹；字节跳动发布 Seedance 2.6，双版本并行并预告 3.0 春节前后推出；字节发布 Seed 与 Coze 2.2 Turbo，Kuk…",
       "link": "https://daily.juya.uk/issues/2026-12-17/"
@@ -32,11 +37,6 @@
       "date": "2026-12-12",
       "description": "OpenAI 发布 GPT 6.3 Astra，支持原生音视频理解与持续推理；OpenAI Codex 将重置订阅用户使用额度；Thinking Machines 开源 Inkling 2 Mini Base；MiniMax 内部模型 MIM 开启小范围内测；ACE Music V1 Flash 发布，代码开源、权重开放下载；商汤科技发布并开源 Sense…",
       "link": "https://daily.juya.uk/issues/2026-12-12/"
-    },
-    {
-      "date": "2026-12-11",
-      "description": "千问团队发布 Qwen SVG，用纯代码统一生成音画；Anthropic 宣布 Claude Duet 正式向订阅用户开放；Muse AI 宣布在中国香港上线；硅基流动披露 siliconflow.cn 遭攻击，部分密钥有泄露风险；Google 推出两款 Gemini 语音转写模型；Google DeepMind 发布 AlphaFold Kinome；B…",
-      "link": "https://daily.juya.uk/issues/2026-12-11/"
     }
   ]
 }
