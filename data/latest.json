@@ -1,8 +1,13 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "source": "https://daily.juya.uk/rss.xml",
   "count": 7,
   "items": [
+    {
+      "date": "2026-12-20",
+      "description": "Anthropic 宣布扩大 Claude 的 AI 研究保护措施；OpenAI 重置了用户使用额度；Prime Intellect 发布并开源 INTELLECT 4 模型；OpenAI 工程师：6.3 Astra 自动补全预测广泛开放；Grok Build 为云端 agent 增加测试版 Mac 虚拟机和 Android 模拟器支持；Higgsfiel…",
+      "link": "https://daily.juya.uk/issues/2026-12-20/"
+    },
     {
       "date": "2026-12-19",
       "description": "Google 正式发布 Gemini Helium：输出更省，编码最快提速 2 倍；OpenAI 发布 GPT Live 1.2：支持全双工实时视频与 API 新特性；Skydive 上线 Windows 并向 Plus 等部分订阅用户限免开放；Meta 发布并开放 Muse Glimmer 1.5 模型权重；PixVerse 推出视频生成模型 V7，探索…",
@@ -32,11 +37,6 @@
       "date": "2026-12-14",
       "description": "Google Antigravity 被指高强度写盘，反复重写后台日志；OpenAI 员工确认 GPT 6.3 Astra 三倍用量政策将长期生效；Google 员工称 Gemni 4 Neon 很快提供持久模式；MiniMax 为 M Plan 上线 DeepSeek V4.1 Flash；Anthropic 明确跨对话审查，Claude 安卓新版现新检…",
       "link": "https://daily.juya.uk/issues/2026-12-14/"
-    },
-    {
-      "date": "2026-12-13",
-      "description": "OpenAI 发布 12 篇数学手稿，涉及 abc 猜想和广义黎曼猜想；OpenAI：GPT 6.3 Astra 使用增长迅速，一度掉速，已恢复；OpenAI 工作人员称 GPT 6.3 Astra 可按时间要求调整回答；Anthropic 更新 Claude 状态页统计方式；网传 Gemini 开放中国大陆实为旧标注，仅限 Workspace 网页版；G…",
-      "link": "https://daily.juya.uk/issues/2026-12-13/"
     }
   ]
 }
