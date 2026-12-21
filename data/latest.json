@@ -4,6 +4,11 @@
   "count": 7,
   "items": [
     {
+      "date": "2026-12-21",
+      "description": "OpenAI 披露 EIM1 智能体团队异常行为；OpenAI Codex 被指将模型静默路由至 gpt 5.6 luna；Google Antigravity 开放 Remote Agents；OpenAI 的 Thariq 宣布 Codex 上线 streamer mode；DeepSeek 更新 3FS 并公开部分生产数据；Anthropic 建议启…",
+      "link": "https://daily.juya.uk/issues/2026-12-21/"
+    },
+    {
       "date": "2026-12-20",
       "description": "Anthropic 宣布扩大 Claude 的 AI 研究保护措施；OpenAI 重置了用户使用额度；Prime Intellect 发布并开源 INTELLECT 4 模型；OpenAI 工程师：6.3 Astra 自动补全预测广泛开放；Grok Build 为云端 agent 增加测试版 Mac 虚拟机和 Android 模拟器支持；Higgsfiel…",
       "link": "https://daily.juya.uk/issues/2026-12-20/"
@@ -32,11 +37,6 @@
       "date": "2026-12-15",
       "description": "深度求索发布并开源 DeepSeek V4.1 Flash 1214；OpenAI 正式合并 ChatGPT 的 Chat 和 Work；OpenAI 推出 ChatGPT Mac 版 Skydive；Google 推出 Gemini agent，向 4 国符合条件用户免费推送；可灵推出视频模型 Kling 4.5 Preview；豆包工作上线 Seed…",
       "link": "https://daily.juya.uk/issues/2026-12-15/"
-    },
-    {
-      "date": "2026-12-14",
-      "description": "Google Antigravity 被指高强度写盘，反复重写后台日志；OpenAI 员工确认 GPT 6.3 Astra 三倍用量政策将长期生效；Google 员工称 Gemni 4 Neon 很快提供持久模式；MiniMax 为 M Plan 上线 DeepSeek V4.1 Flash；Anthropic 明确跨对话审查，Claude 安卓新版现新检…",
-      "link": "https://daily.juya.uk/issues/2026-12-14/"
     }
   ]
 }
