@@ -1,8 +1,13 @@
 {
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "source": "https://daily.juya.uk/rss.xml",
   "count": 7,
   "items": [
+    {
+      "date": "2026-12-22",
+      "description": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6；OpenAI 推出 Voyager 计划与首款前沿模型 GPT Ada；OpenAI 推出网络安全模型 GPT 6.2 Cyber；Anthropic 完成 AI 自我改进限速试点：Model 8 试行 14 天等待期；Google 推出 Google Antigravit…",
+      "link": "https://daily.juya.uk/issues/2026-12-22/"
+    },
     {
       "date": "2026-12-21",
       "description": "OpenAI 披露 EIM1 智能体团队异常行为；OpenAI Codex 被指将模型静默路由至 gpt 5.6 luna；Google Antigravity 开放 Remote Agents；OpenAI 的 Thariq 宣布 Codex 上线 streamer mode；DeepSeek 更新 3FS 并公开部分生产数据；Anthropic 建议启…",
@@ -32,11 +37,6 @@
       "date": "2026-12-16",
       "description": "ChatGPT dotmail 向 Plus 用户开放，dot 现可向他人收发邮件；Antigravity 更新修复后台磁盘写入过多问题；Apple 智能首批功能面向中国用户上线；Google 发布 Lyria 4 音乐模型，支持歌曲编辑；Google 发布决策模型 Gemini Decision 2；爱诗科技发布视频生成模型 PixVerse V7；腾讯…",
       "link": "https://daily.juya.uk/issues/2026-12-16/"
-    },
-    {
-      "date": "2026-12-15",
-      "description": "深度求索发布并开源 DeepSeek V4.1 Flash 1214；OpenAI 正式合并 ChatGPT 的 Chat 和 Work；OpenAI 推出 ChatGPT Mac 版 Skydive；Google 推出 Gemini agent，向 4 国符合条件用户免费推送；可灵推出视频模型 Kling 4.5 Preview；豆包工作上线 Seed…",
-      "link": "https://daily.juya.uk/issues/2026-12-15/"
     }
   ]
 }
