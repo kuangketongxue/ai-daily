@@ -4,6 +4,11 @@
   "count": 7,
   "items": [
     {
+      "date": "2026-12-23",
+      "description": "Kimi 发布首款 Flash 模型 Kimi K3.2 Flash；Claude 推出保存网站登录信息功能，默认需 passkey 批准；OpenAI 为 Dot 推出会议笔记功能，支持私密提问与自动跟进；Grok Bot 将所有用户每周用量上限翻倍，持续至 1 月 4 日；腾讯混元发布世界模型 Hy World 3，支持生成可编辑 3D 世界；Zyph…",
+      "link": "https://daily.juya.uk/issues/2026-12-23/"
+    },
+    {
       "date": "2026-12-22",
       "description": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6；OpenAI 推出 Voyager 计划与首款前沿模型 GPT Ada；OpenAI 推出网络安全模型 GPT 6.2 Cyber；Anthropic 完成 AI 自我改进限速试点：Model 8 试行 14 天等待期；Google 推出 Google Antigravit…",
       "link": "https://daily.juya.uk/issues/2026-12-22/"
@@ -32,11 +37,6 @@
       "date": "2026-12-17",
       "description": "Google 推出网络安全模型 Gemini Titanium；Google 发布 Gemini Live 1 和 Live Duplex 1；Google 更新 Windows 版 Gemini，支持连接本地文件夹；字节跳动发布 Seedance 2.6，双版本并行并预告 3.0 春节前后推出；字节发布 Seed 与 Coze 2.2 Turbo，Kuk…",
       "link": "https://daily.juya.uk/issues/2026-12-17/"
-    },
-    {
-      "date": "2026-12-16",
-      "description": "ChatGPT dotmail 向 Plus 用户开放，dot 现可向他人收发邮件；Antigravity 更新修复后台磁盘写入过多问题；Apple 智能首批功能面向中国用户上线；Google 发布 Lyria 4 音乐模型，支持歌曲编辑；Google 发布决策模型 Gemini Decision 2；爱诗科技发布视频生成模型 PixVerse V7；腾讯…",
-      "link": "https://daily.juya.uk/issues/2026-12-16/"
     }
   ]
 }
