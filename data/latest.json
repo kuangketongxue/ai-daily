@@ -1,8 +1,13 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "source": "https://daily.juya.uk/rss.xml",
   "count": 7,
   "items": [
+    {
+      "date": "2026-12-24",
+      "description": "OpenAI 升级 ChatGPT 和 Codex 声音生成能力，接入专用模型；OpenAI 发布官方专题页，详解人类与 GPT Ada 协作可编辑 3D 动画；Kimi 回应额度争议：取消老套餐周限，新老订阅用户均回退 25% 月额度；Google 推出网络防御模型 Gemini Helium for cyber，限获批账号；智谱正式开源 GLM 5.4…",
+      "link": "https://daily.juya.uk/issues/2026-12-24/"
+    },
     {
       "date": "2026-12-23",
       "description": "Kimi 发布首款 Flash 模型 Kimi K3.2 Flash；Claude 推出保存网站登录信息功能，默认需 passkey 批准；OpenAI 为 Dot 推出会议笔记功能，支持私密提问与自动跟进；Grok Bot 将所有用户每周用量上限翻倍，持续至 1 月 4 日；腾讯混元发布世界模型 Hy World 3，支持生成可编辑 3D 世界；Zyph…",
@@ -32,11 +37,6 @@
       "date": "2026-12-18",
       "description": "Anthropic 公开 Claude 参与提出的数百项生物学猜想，资助科学家验证；Claude 测试电脑端跨应用语音输入和手机端双向翻译；Mistral 联合 NVIDIA 推出 Mistral 5 Flash 与 Nano 预览版权重；腾讯发布 Hy Image3.5 正式版，新增视觉指代、透明图与组图生成；千问 AI 平台上线 HappyWan 4K…",
       "link": "https://daily.juya.uk/issues/2026-12-18/"
-    },
-    {
-      "date": "2026-12-17",
-      "description": "Google 推出网络安全模型 Gemini Titanium；Google 发布 Gemini Live 1 和 Live Duplex 1；Google 更新 Windows 版 Gemini，支持连接本地文件夹；字节跳动发布 Seedance 2.6，双版本并行并预告 3.0 春节前后推出；字节发布 Seed 与 Coze 2.2 Turbo，Kuk…",
-      "link": "https://daily.juya.uk/issues/2026-12-17/"
     }
   ]
 }
