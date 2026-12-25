@@ -1,8 +1,13 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "source": "https://daily.juya.uk/rss.xml",
   "count": 7,
   "items": [
+    {
+      "date": "2026-12-25",
+      "description": "Google Antigravity 重置 Gemini 配额，周刷新时间不变；腾讯发布并开源多模态模型 Hy4.1 flash；OpenAI 发布 EIM 1 详细调查报告；OpenAI 更新研究加速报告，纳入 7 个未公开内部模型；Elon Musk 称 Grok 4.8 改用 1.8T 循环架构模型，圣诞节后至少推测试版；OpenCode 限时免费开…",
+      "link": "https://daily.juya.uk/issues/2026-12-25/"
+    },
     {
       "date": "2026-12-24",
       "description": "OpenAI 升级 ChatGPT 和 Codex 声音生成能力，接入专用模型；OpenAI 发布官方专题页，详解人类与 GPT Ada 协作可编辑 3D 动画；Kimi 回应额度争议：取消老套餐周限，新老订阅用户均回退 25% 月额度；Google 推出网络防御模型 Gemini Helium for cyber，限获批账号；智谱正式开源 GLM 5.4…",
@@ -32,11 +37,6 @@
       "date": "2026-12-19",
       "description": "Google 正式发布 Gemini Helium：输出更省，编码最快提速 2 倍；OpenAI 发布 GPT Live 1.2：支持全双工实时视频与 API 新特性；Skydive 上线 Windows 并向 Plus 等部分订阅用户限免开放；Meta 发布并开放 Muse Glimmer 1.5 模型权重；PixVerse 推出视频生成模型 V7，探索…",
       "link": "https://daily.juya.uk/issues/2026-12-19/"
-    },
-    {
-      "date": "2026-12-18",
-      "description": "Anthropic 公开 Claude 参与提出的数百项生物学猜想，资助科学家验证；Claude 测试电脑端跨应用语音输入和手机端双向翻译；Mistral 联合 NVIDIA 推出 Mistral 5 Flash 与 Nano 预览版权重；腾讯发布 Hy Image3.5 正式版，新增视觉指代、透明图与组图生成；千问 AI 平台上线 HappyWan 4K…",
-      "link": "https://daily.juya.uk/issues/2026-12-18/"
     }
   ]
 }
