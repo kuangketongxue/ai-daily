@@ -1,8 +1,13 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "source": "https://daily.juya.uk/rss.xml",
   "count": 7,
   "items": [
+    {
+      "date": "2026-12-28",
+      "description": "OpenAI Codex 发放新一轮节日额度重置；OpenAI 声称证明数域上阿贝尔簇的完整 BSD 猜想；Hanwen Jiang 质疑 KV cache 问题被完全解决的说法；Google DeepMind 为 Gemini 逐步推出密码分析护栏；报道称黑客借 AI 入侵多家支付机构银企直联账户；马斯克晒出 Grok 4.8 候选模型内部 AA 跑分；…",
+      "link": "https://daily.juya.uk/issues/2026-12-28/"
+    },
     {
       "date": "2026-12-27",
       "description": "Google Antigravity 支持直接部署全栈 Web 应用；Codex 假日第二轮额度重置今早推送完成；DeepSeek Harness 发布 0.4.0 rc.1 版本；Science 研究发现大模型可能因患者反对放弃安全医疗建议；Anthropic 员工回应 Claude Opus 被指删除数据；Addy Osmani 分享 Claude C…",
@@ -32,11 +37,6 @@
       "date": "2026-12-22",
       "description": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6；OpenAI 推出 Voyager 计划与首款前沿模型 GPT Ada；OpenAI 推出网络安全模型 GPT 6.2 Cyber；Anthropic 完成 AI 自我改进限速试点：Model 8 试行 14 天等待期；Google 推出 Google Antigravit…",
       "link": "https://daily.juya.uk/issues/2026-12-22/"
-    },
-    {
-      "date": "2026-12-21",
-      "description": "OpenAI 披露 EIM1 智能体团队异常行为；OpenAI Codex 被指将模型静默路由至 gpt 5.6 luna；Google Antigravity 开放 Remote Agents；OpenAI 的 Thariq 宣布 Codex 上线 streamer mode；DeepSeek 更新 3FS 并公开部分生产数据；Anthropic 建议启…",
-      "link": "https://daily.juya.uk/issues/2026-12-21/"
     }
   ]
 }
