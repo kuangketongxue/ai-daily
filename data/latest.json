@@ -1,8 +1,13 @@
 {
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "source": "https://daily.juya.uk/rss.xml",
   "count": 7,
   "items": [
+    {
+      "date": "2027-01-02",
+      "description": "Anthropic 工程负责人就 Claude 隐私事件致歉；Google Antigravity 重置所有 Gemini 额度；DeepSeek Harness 发布 v0.4.1 alpha.2 更新；Arcee AI 发布 Neo Flash Base 和 Neo Lite Base；用户称调用 Gemini 4 Neon 疑似被静默切换至轻量模型",
+      "link": "https://daily.juya.uk/issues/2027-01-02/"
+    },
     {
       "date": "2027-01-01",
       "description": "SpaceXSI 开放 Grok 5 Beta 测试申请；OpenAI 确认 Codex Desktop 曾误传本地代码；OpenAI Codex 团队成员 Tibo 宣布完成全量用量重置；WorkBuddy 为 DeepSeek V4.1 Flash 和 GLM 5.3 Flash 开启限免；中电信人工智能科技发布并开源 Xing4.1 Flash 模型…",
@@ -32,11 +37,6 @@
       "date": "2026-12-27",
       "description": "Google Antigravity 支持直接部署全栈 Web 应用；Codex 假日第二轮额度重置今早推送完成；DeepSeek Harness 发布 0.4.0 rc.1 版本；Science 研究发现大模型可能因患者反对放弃安全医疗建议；Anthropic 员工回应 Claude Opus 被指删除数据；Addy Osmani 分享 Claude C…",
       "link": "https://daily.juya.uk/issues/2026-12-27/"
-    },
-    {
-      "date": "2026-12-26",
-      "description": "OpenAI 宣布圣诞假期两轮额度重置，第二次将于 27 日早 8 点前落地；DeepSeek 为 Search API 新增图片搜索，支持以文搜图和以图搜图；Google Antigravity 应用支持 30 种界面语言，包含简体和繁体中文；蚂蚁集团开源原生多模态模型 Ling 3.3 flash，混合线性架构且吞吐大涨；阿里巴巴发布音乐生成模型 Ha…",
-      "link": "https://daily.juya.uk/issues/2026-12-26/"
     }
   ]
 }
